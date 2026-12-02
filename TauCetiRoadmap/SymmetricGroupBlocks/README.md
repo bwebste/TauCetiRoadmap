@@ -83,8 +83,22 @@ core `(1)` and weight one, while `(2,1)` has weight zero.
 
 ### 1.1 Integral basis and coefficient change
 
-Use the polytabloid subrepresentation of the tabloid permutation module
-`M^λ_R`. Prove the standard basis theorem integrally. The signed Garnir
+Over any commutative ring `R`, realize the row Specht module as the
+image of a map of Young permutation modules. Fix a tableau `t` of shape
+`λ`, with column stabilizer `C_t` and row stabilizer `R_t` in `G = 𝔖_n`.
+Use the sign character on the column subgroup and the trivial character
+on the row subgroup. In the tabloid model of the target the map is
+
+    Ind_{C_t}^G sgn → Ind_{R_t}^G 1 = M^λ_R,
+    g ⊗ 1 ↦ g e_t,     e_t = Σ_{c ∈ C_t} sgn(c) {ct}.
+
+Prove well-definedness from `c e_t = sgn(c) e_t`. Its image is exactly
+the existing polytabloid subrepresentation: as `g` varies, `g e_t = e_{gt}`
+runs over all polytabloids. In partition notation the source is the
+signed Young permutation module `M^{λ′}_R ⊗ sgn`. The formula uses
+integral coefficients and commutes with scalar extension.
+
+Prove the standard basis theorem integrally. The signed Garnir
 shuffle relations straighten every polytabloid with integer coefficients.
 In the tabloid expansion of a standard polytabloid its own tabloid has
 coefficient one, and the other tabloids are strictly lower in tabloid

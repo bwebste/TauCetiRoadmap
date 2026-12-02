@@ -42,8 +42,16 @@ head L(λ), and ∇(λ) for its contravariant dual under matrix transpose.
 Identify these with the integral polynomial constructions after base
 change. In the range d ≥ n, identify F(∇(λ)) with the left row Specht
 module S^λ and F(Δ(λ)) with its contragredient dual. Give the comparison
-on multilinear tableaux and check that matrix transpose restricts to
-inversion on permutation matrices.
+on multilinear tableaux. Apply F to the Schur construction
+from the tensor product of column exterior powers to the tensor product
+of row symmetric powers. On multilinear vectors the source is the signed
+column permutation module and the target is the row tabloid module.
+Show that the column wedge tensor for a tableau t maps to its polytabloid
+with coefficient one on {t}, taking each wedge in top-to-bottom order.
+Exactness then identifies the multilinear image with the
+[Specht image in §1.1](../SymmetricGroupBlocks/README.md#11-integral-basis-and-coefficient-change).
+Check that matrix transpose restricts to inversion on permutation matrices
+to obtain the dual statement.
 
 Prove that F(L(λ)) survives exactly when λ is p-restricted, meaning
 λᵢ − λᵢ₊₁ < p for every i. For such λ the transpose λ′ is p-regular.
