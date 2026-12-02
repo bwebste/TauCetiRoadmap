@@ -114,6 +114,16 @@ extensions, and the form for which tabloids are orthonormal. In the standard
 basis the Gram matrix is the image of one integral matrix `G^λ`. Taking
 `R=ℤ` supplies the lattice used for reduction of the ordinary character.
 
+Inside the complex row Specht module, prove that the sign-isotypic
+subspace for the **column stabilizer** `C_t` is the line `ℂ e_t`.
+Indeed the column antisymmetrizer `b_t` sends any tabloid vector into
+`ℂ e_t` by §1.2, and acts on each column-sign vector by `|C_t|`.
+Normalize the generator by requiring coefficient one on the row tabloid
+`{t}`. The resulting vector is `e_t`: only the identity in `C_t`
+fixes `{t}`. Thus the integral tabloid lattice meets this line in
+`ℤ e_t`, and the integral Specht lattice inside its complexification
+is exactly `ℤ[𝔖_n] e_t`, by the orbit description above.
+
 ### 1.2 The invariant form, radical and quotient
 
 Restrict the tabloid form to `S^λ`. Inside the Specht module its radical is
