@@ -4,7 +4,9 @@
 induction and restriction for symmetric groups give the level-one affine
 type-A crystal on `p`-regular partitions. This roadmap identifies these
 functors with the cyclotomic KLR action and transports its grading to
-classical Specht modules. It specializes the affine Scopes chamber theorem
+classical Specht modules. It factors the level-one Hecke decomposition matrix
+in positive characteristic through its characteristic-zero root-of-unity counterpart.
+It specializes the affine Scopes chamber theorem
 to exact equivalences of symmetric-group blocks and obtains derived
 reflection equivalences for blocks in the same affine Weyl orbit.
 
@@ -80,6 +82,39 @@ theorem to the simple heads and socles, starting at the empty partition.
 `p = 3` the path to `(3)` has residues `0,1,2`; its negation ends at
 `(2,1)`, the sign label from SymmetricGroupBlocks §1.4.
 
+### Level-one Hecke adjustment matrices
+
+Fix a splitting modular system `(K, O, k)` with `O` a discrete valuation
+ring, fraction field of characteristic zero and residue field of
+characteristic `p`. Choose a primitive `e`th root `ζ ∈ O×`, `e ≥ 2`,
+whose reduction `ξ ∈ k×` has quantum characteristic `e` (the least
+positive `r` with `1 + ξ + ⋯ + ξ^(r−1) = 0`). Use the finite type-A
+Hecke algebra with `(T_i − ζ)(T_i + 1) = 0` over `O`, and its two
+scalar extensions. In both fibres use left row Specht modules and
+`e`-regular simple labels. In particular, taking `e = p` gives `ξ = 1`
+and identifies the residue algebra with `k[𝔖_n]` by `T_i ↦ (i,i+1)`.
+
+Construct the decomposition map on the ungraded `G₀` by reducing stable
+`O`-lattices, and prove independence of the lattice in `G₀`. Define
+`A_(ν,μ)` as the multiplicity of the residue-field simple `D_k^μ` in
+the reduction of the characteristic-zero Hecke simple `D_K^ν`.
+For each fibre `F`, put `D^F_(λ,μ) = [S_F^λ : D_F^μ]`. Prove that the
+integral Specht lattice specializes to these Specht modules on both sides.
+Applying the decomposition map to its class gives
+
+`D^k_(λ,μ) = Σ_ν D^K_(λ,ν) A_(ν,μ)`, hence `D^k = D^K A`.
+
+Prove that `A` has nonnegative integer entries, diagonal entries one,
+and `A_(ν,μ) = 0` unless `ν ⊴ μ` and the labels have the same `e`-core.
+For unitriangularity use the square submatrices on `e`-regular Specht
+rows. These also determine `A` uniquely from the two decomposition
+matrices. At `ξ = 1`, identify `D^k` with SymmetricGroupBlocks §1.4.
+
+**Check.** Take `n = 3`, `e = p = 3`. In row order `(3),(2,1),(1,1,1)`
+and simple order `(3),(2,1)`, compute both decomposition matrices as
+`[[1,0],[1,1],[0,1]]`. Thus `A = I₂` in this example even though both
+Hecke fibres are nonsemisimple.
+
 ## Layer 1: Scopes and RoCK blocks of symmetric groups
 
 Translate the support-root set `N_μ` and its Scopes hyperplanes
@@ -98,7 +133,7 @@ CategoricalKacMoodyActions Layer 5.
 ## Scope and ownership
 
 This roadmap owns residue branching for symmetric groups, its crystal and
-graded Specht comparisons, and the specialization of Scopes and RoCK theory.
+graded Specht comparisons, the level-one Hecke adjustment matrix, and the specialization of Scopes and RoCK theory.
 The classical modular classification and core/defect theorems belong to
 SymmetricGroupBlocks. General KLR isomorphisms, categorical actions and
 affine chamber theorems remain with their named suppliers.
@@ -149,6 +184,8 @@ Coordinate any code integration under the repository's porting policy.
   Symmetric Group*, Addison–Wesley, 1981.
 - J. Brundan and A. Kleshchev, *Representation theory of symmetric groups
   and their double covers*, for modular branching and the Mullineux map.
+- G. James, *The decomposition matrices of GLₙ(q) for n ≤ 10*,
+  Proc. London Math. Soc. (3) **60** (1990), 225–265, for adjustment matrices.
 - D. Scopes, *Cartan matrices and Morita equivalence for blocks of
   the symmetric groups*, J. Algebra 142 (1991), 441–455.
 - J. Chuang and R. Rouquier, *Derived equivalences for symmetric
