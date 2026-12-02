@@ -1,0 +1,83 @@
+# Schur algebras and modular Schur–Weyl duality
+
+For a field k of characteristic p > 0 let V = kᵈ. Construct the Schur
+algebra acting on its degree-n tensor power and identify the multilinear
+weight space functor on polynomial representations. The endpoint is a
+comparison of decomposition numbers with the row Specht convention of
+[SymmetricGroupBlocks](../SymmetricGroupBlocks/README.md).
+
+## Layer 0. Tensor space and its two centralizers
+
+Take d ≥ 1 and n ≥ 0. Put T = V^⊗n, with the right place action
+(v₁ ⊗ ⋯ ⊗ vₙ)σ = v_{σ(1)} ⊗ ⋯ ⊗ v_{σ(n)} using composition of
+permutations as multiplication. Define S = End_{kSₙ}(T), acting on the
+left. Construct the integral orbit basis of this endomorphism algebra by
+simultaneous permutation of pairs of basis words. Identify its dual
+coalgebra with degree-n coordinate polynomials on d-by-d matrices, by
+matching each orbit with the monomial of its matrix of letter-pair counts.
+Deduce the equivalence of left S-modules with homogeneous polynomial
+representations of degree n in the coalgebra sense, including over finite
+fields. For infinite k identify S with the span of the diagonal GL_d(k)
+action. Prove that the image of the right place action is the full
+commutant of S, recording the opposite algebra for right multiplication.
+In the stable range d ≥ n, the orbit of a word of distinct letters affords
+the regular representation, so this action is faithful.
+
+## Layer 1. The exact Schur functor
+
+For each composition α of n into d parts, construct the projector onto
+words of content α. For d ≥ n take e for α = (1,…,1,0,…,0) with n ones.
+Evaluation on the word (1,…,n) identifies eT with the right regular
+module. Prove that restriction identifies eSe with End_{kSₙ}(eT), and
+that left multiplication identifies the latter with kSₙ. Under this
+identification the permutation of the first n basis vectors induces the
+usual left action on multilinear vectors. Construct the exact functor
+F(M) = eM and its map on finite-dimensional Grothendieck groups.
+
+## Layer 2. Weyl modules, simple labels and decomposition numbers
+
+Use polynomial highest weights labelled by partitions λ of n with at most
+d parts, padding by zeros. Write Δ(λ) for the Weyl module with simple
+head L(λ), and ∇(λ) for its contravariant dual under matrix transpose.
+Identify these with the integral polynomial constructions after base
+change. In the range d ≥ n, identify F(∇(λ)) with the left row Specht
+module S^λ and F(Δ(λ)) with its contragredient dual. Give the comparison
+on multilinear tableaux and check that matrix transpose restricts to
+inversion on permutation matrices.
+
+Prove that F(L(λ)) survives exactly when λ is p-restricted, meaning
+λᵢ − λᵢ₊₁ < p for every i. For such λ the transpose λ′ is p-regular.
+Identify F(L(λ)) with D^{λ′} ⊗ sgn, where D is the row Specht form
+quotient. With the [Mullineux convention](../SymmetricGroupBranchingAndEquivalences/README.md#sign-twist-and-the-mullineux-involution)
+this label is m(λ′). By exactness, for each p-restricted μ prove
+
+    [∇(λ) : L(μ)] = [S^λ : D^{μ′} ⊗ sgn].
+
+Explain why each surviving simple occurs under exactly one label. This
+recovers the symmetric-group decomposition matrix from the indicated
+columns of the Schur-algebra matrix.
+
+**Checks.** The multilinear space of the exterior power labelled (1ⁿ)
+is the sign line, in agreement with D^(n) ⊗ sgn. For n = p and d ≥ p
+the simple L(p) is the Frobenius twist of the natural module. Every
+weight is p times a coordinate weight, so its multilinear space vanishes.
+At n = p = 3 check the dual convention on (2,1): the row Specht module
+is the sum-zero plane of the permutation module, with trivial submodule
+and sign quotient. Its dual has a sign submodule and trivial quotient.
+The simple socle of ∇(2,1) consequently maps to the trivial line.
+
+## Suppliers and references
+
+Use the tensor actions and ordinary comparison in
+[SchurWeyl, Layer 8](../RepresentationTheory/SchurWeyl/README.md),
+the polynomial and integral Weyl constructions in
+[IntegralRepresentationsOfGeneralLinearGroups](../ShortGRH/IntegralRepresentationsOfGeneralLinearGroups/README.md),
+and the simple labels and decomposition multiplicities in
+[SymmetricGroupBlocks, Layer 1](../SymmetricGroupBlocks/README.md).
+The sign-twist description of the surviving simples can be used before
+the combinatorial Mullineux formula is available.
+
+- J. A. Green, *Polynomial Representations of GLₙ*, for the Schur algebra,
+  its idempotent functor and the comparison with symmetric-group modules.
+- K. Akin, D. A. Buchsbaum and J. Weyman, *Schur functors and Schur
+  complexes*, for integral Schur and Weyl constructions.

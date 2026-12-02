@@ -342,6 +342,9 @@ ModularCharactersAndBlocks owns the general block theory. The branching and
 block-equivalence roadmap takes the labelled modules, additive elements
 `X_j` and projectors from here for categorical branching, the graded
 Hecke/KLR comparison and the Scopes and RoCK equivalences.
+[Modular Schur–Weyl duality](../ModularSchurWeyl/README.md) uses the row
+Specht modules and simple labels of Layer 1 to identify the multilinear
+parts of polynomial representations and compare decomposition numbers.
 
 ## Exact supplier contracts
 
