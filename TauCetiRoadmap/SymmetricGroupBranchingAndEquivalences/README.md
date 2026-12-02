@@ -64,6 +64,22 @@ respect the block decomposition. *Needs:* SymmetricGroupBlocks Layers 0–2;
 BrundanKleshchevIsomorphism Layers 2–4;
 CategoricalKacMoodyActions Layers 3–4; KacMoodyPartII Layer 4.
 
+### Sign twist and the Mullineux involution
+
+For a `p`-regular partition `μ`, choose a good-node path from the empty
+partition to `μ`, with successive residues `i₁,…,iₙ`. Prove that
+`−i₁,…,−iₙ` is a good-node path and that its endpoint `m(μ)` is
+independent of the chosen path. Identify this involution with tensoring
+by the sign representation: `D^μ ⊗ sgn ≅ D^{m(μ)}`. Indeed the sign
+automorphism sends each transposition to its negative, hence sends
+`X_j` to `−X_j`. Show that sign twist intertwines residue induction
+and restriction at `i` with those at `−i`, and apply the branching
+theorem to the simple heads and socles, starting at the empty partition.
+
+**Checks.** At `p = 2` sign is trivial and every label is fixed. At
+`p = 3` the path to `(3)` has residues `0,1,2`; its negation ends at
+`(2,1)`, the sign label from SymmetricGroupBlocks §1.4.
+
 ## Layer 1: Scopes and RoCK blocks of symmetric groups
 
 Translate the support-root set `N_μ` and its Scopes hyperplanes
@@ -131,6 +147,8 @@ Coordinate any code integration under the repository's porting policy.
   Lecture Notes in Math. 682, Springer, 1978.
 - G. James and A. Kerber, *The Representation Theory of the
   Symmetric Group*, Addison–Wesley, 1981.
+- J. Brundan and A. Kleshchev, *Representation theory of symmetric groups
+  and their double covers*, for modular branching and the Mullineux map.
 - D. Scopes, *Cartan matrices and Morita equivalence for blocks of
   the symmetric groups*, J. Algebra 142 (1991), 441–455.
 - J. Chuang and R. Rouquier, *Derived equivalences for symmetric

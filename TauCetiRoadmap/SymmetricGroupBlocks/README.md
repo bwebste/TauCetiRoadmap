@@ -194,6 +194,21 @@ and standard representations. In characteristic three the sum-zero plane in
 the three-point permutation module contains the constant line. Its quotient
 is the sign line `D^((2,1))`.
 
+### 1.5 James’s regularization theorem
+
+Number rows and columns from one. The ladders are the level sets of
+`r + (p−1)(c−1)`. Define `λʳᵉᵍ` by moving the nodes of each ladder to
+its highest available positions (smallest row indices). Prove that the
+result is a partition of the same size, is `p`-regular and equals `λ`
+when `λ` is already `p`-regular. With the row Specht modules of §1.2,
+prove James’s regularization theorem: `d_(λ,λʳᵉᵍ) = 1`, and
+`d_(λ,μ) ≠ 0 → λʳᵉᵍ ⊴ μ`. This identifies the least constituent label
+in dominance order even when the form quotient of `S^λ` vanishes.
+
+**Check.** At `p = 3` the bottom node of `(1,1,1)` moves from
+`(3,1)` to `(1,2)`, giving `(2,1)`. The sign Specht module therefore
+has the label `(2,1)`, as in the last row of the §1.4 matrix.
+
 ## Layer 2: Nakayama’s theorem and defect groups
 
 ### 2.1 Integral central characters
@@ -404,6 +419,8 @@ code from these projects. [Ellis](https://github.com/apellis/categorification-le
   (1978), §§4, 7–8, 10–12 and 17 for the submodule theorem, basis,
   simple labels, composition factors and a Specht series for a permutation
   module. [Book](https://doi.org/10.1007/BFb0067708)
+- G. James, *On the decomposition matrices of the symmetric groups. II*,
+  J. Algebra **43** (1976), 45–54, for regularization.
 - G. James and A. Kerber, *The Representation Theory of the Symmetric
   Group* (1981), pp. 76–78 for the abacus, and Theorem 6.2.39 for the
   defect subgroup.
