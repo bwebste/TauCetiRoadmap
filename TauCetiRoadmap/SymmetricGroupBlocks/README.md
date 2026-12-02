@@ -54,7 +54,8 @@ two diagrams.
 
 Compress each runner with `a_i` beads to the levels `0,…,a_i−1`. Show that
 successive moves remove `p` boxes each and that every maximal removal sequence
-ends at this same diagram `core_p(λ)`. The number of moves is its weight `w`.
+ends at this same diagram `core_p(λ)`. The number of moves is its **block weight** (or `p`-weight)
+`w = (|λ| − |core_p(λ)|)/p`.
 When the levels on runner `i` in decreasing order are `h₁,…,h_a`, its quotient
 partition has parts `h_j−(a−j)`. Adding one bead replaces the position set
 `B` by `{0} ∪ (B+1)` and rotates the runner labels by one. Take `p ∣ r`

@@ -60,8 +60,13 @@ the socle/head of the corresponding functors on simples. Identify
 the resulting good-node crystal on `p`-regular partitions with
 `B(Λ_0)` of KacMoodyPartII, and prove that the categorical
 `E_i,F_i` and the crystal operators agree under the cyclotomic KLR
-action. Compare block labels with affine weights
-`Λ_0 − Σ_i (# i-nodes) α_i` and prove that the residue functors
+action. For a partition `λ`, write `wt(λ) = Λ_0 − Σ_i (# i-nodes of λ) α_i`
+in the full affine weight lattice, retaining the null root `δ = Σ_i α_i`.
+If `κ` is the `p`-core and `w = (|λ| − |κ|)/p` is the integer block
+weight, prove `wt(λ) = wt(κ) − wδ`: the contents of a rim `p`-hook
+are consecutive, so it contains one node of each residue. Thus adding
+a rim `p`-hook at fixed core increases the block weight by one and
+lowers the affine weight by `δ`. Prove that the residue functors
 respect the block decomposition. *Needs:* SymmetricGroupBlocks Layers 0–2;
 BrundanKleshchevIsomorphism Layers 2–4;
 CategoricalKacMoodyActions Layers 3–4; KacMoodyPartII Layer 4.
