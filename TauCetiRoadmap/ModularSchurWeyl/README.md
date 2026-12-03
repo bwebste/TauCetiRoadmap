@@ -1,12 +1,39 @@
-# Schur algebras and modular Schur–Weyl duality
+# Roadmap: Schur algebras and modular Schur–Weyl duality
 
-For a field k of characteristic p > 0 let V = kᵈ. Construct the Schur
-algebra acting on its degree-n tensor power and identify the multilinear
-weight space functor on polynomial representations. The endpoint is a
-comparison of decomposition numbers with the row Specht convention of
-[SymmetricGroupBlocks](../SymmetricGroupBlocks/README.md).
+**Summary.** Let k be a field of characteristic p > 0 and V = kᵈ. The Schur
+algebra S = End_{kSₙ}(V^⊗n) acts on tensor space with the place permutations
+as its full commutant. For d ≥ n the multilinear weight space defines an
+exact functor F from polynomial representations of degree n to kSₙ-modules.
+It sends the costandard module ∇(λ) to the row Specht module S^λ, the Weyl
+module Δ(λ) to the dual Specht module S_λ, and the simple L(λ) to the simple
+D_λ when λ is p-restricted and to zero otherwise. Hence
+[∇(λ) : L(μ)] = [S^λ : D_μ] for every p-restricted μ.
 
-## Layer 0. Tensor space and its two centralizers
+SchurWeyl supplies the tensor actions and the ordinary comparison.
+IntegralRepresentationsOfGeneralLinearGroups supplies the polynomial and
+integral Weyl constructions. SymmetricGroupBlocks supplies the Specht
+modules, both simple labellings and the decomposition numbers.
+
+Layer 0 constructs the Schur algebra and its two centralizers. Layer 1
+constructs the exact Schur functor. Layer 2 computes it on Weyl,
+costandard and simple modules and compares decomposition numbers.
+
+## Conventions
+
+- Tensor space T = V^⊗n carries the right place action
+  (v₁ ⊗ ⋯ ⊗ vₙ)σ = v_{σ(1)} ⊗ ⋯ ⊗ v_{σ(n)}, with composition of
+  permutations as multiplication. The Schur algebra acts on the left.
+- Polynomial highest weights are partitions λ of n with at most d parts,
+  padded by zeros. Δ(λ) is the Weyl module with simple head L(λ), and ∇(λ)
+  is its contravariant dual under matrix transpose.
+- Symmetric-group modules are those of
+  [SymmetricGroupBlocks](../SymmetricGroupBlocks/README.md): S^λ is the row
+  Specht module, S_λ its contragredient dual, D^μ the head of S^μ for
+  p-regular μ, and D_λ the socle of S^λ for p-restricted λ, so that
+  D_λ ≅ D^{λ′} ⊗ sgn. A partition is p-restricted when λᵢ − λᵢ₊₁ < p for
+  every i.
+
+## Layer 0: Tensor space and its two centralizers
 
 Take d ≥ 1 and n ≥ 0. Put T = V^⊗n, with the right place action
 (v₁ ⊗ ⋯ ⊗ vₙ)σ = v_{σ(1)} ⊗ ⋯ ⊗ v_{σ(n)} using composition of
@@ -23,7 +50,7 @@ commutant of S, recording the opposite algebra for right multiplication.
 In the stable range d ≥ n, the orbit of a word of distinct letters affords
 the regular representation, so this action is faithful.
 
-## Layer 1. The exact Schur functor
+## Layer 1: The exact Schur functor
 
 For each composition α of n into d parts, construct the projector onto
 words of content α. For d ≥ n take e for α = (1,…,1,0,…,0) with n ones.
@@ -34,7 +61,7 @@ identification the permutation of the first n basis vectors induces the
 usual left action on multilinear vectors. Construct the exact functor
 F(M) = eM and its map on finite-dimensional Grothendieck groups.
 
-## Layer 2. Weyl modules, simple labels and decomposition numbers
+## Layer 2: Weyl modules, simple labels and decomposition numbers
 
 Use polynomial highest weights labelled by partitions λ of n with at most
 d parts, padding by zeros. Write Δ(λ) for the Weyl module with simple
@@ -81,19 +108,41 @@ The simple socle of ∇(2,1) consequently maps to the trivial line, which
 is D_(2,1) = D^(3). Without the sign twist the label would be D^(2,1),
 the sign line.
 
-## Suppliers and references
+## Scope and ownership
 
-Use the tensor actions and ordinary comparison in
-[SchurWeyl, Layer 8](../RepresentationTheory/SchurWeyl/README.md),
-the polynomial and integral Weyl constructions in
-[IntegralRepresentationsOfGeneralLinearGroups](../ShortGRH/IntegralRepresentationsOfGeneralLinearGroups/README.md),
-and the modules S^λ and S_λ, both simple labellings and the
-decomposition multiplicities in
-[SymmetricGroupBlocks, Layer 1](../SymmetricGroupBlocks/README.md).
-The lower labels D_λ name the surviving simples without the
-combinatorial Mullineux formula.
+This roadmap owns the Schur algebra as the endomorphism algebra of tensor
+space in characteristic p, its double centralizer statement, the Schur
+functor and the comparison of decomposition numbers. SchurWeyl owns the
+ordinary duality, IntegralRepresentationsOfGeneralLinearGroups the Weyl and
+Schur constructions, and SymmetricGroupBlocks the modular theory of
+symmetric groups. The Mullineux map is not used: the lower labels D_λ name
+the surviving simples.
+
+## Exact supplier contracts
+
+### From SchurWeyl
+
+[Layer 8](../RepresentationTheory/SchurWeyl/README.md) supplies the tensor
+actions and the ordinary comparison.
+
+### From IntegralRepresentationsOfGeneralLinearGroups
+
+[IntegralRepresentationsOfGeneralLinearGroups](../ShortGRH/IntegralRepresentationsOfGeneralLinearGroups/README.md)
+supplies the polynomial and integral Weyl constructions.
+
+### From SymmetricGroupBlocks
+
+[Layer 1](../SymmetricGroupBlocks/README.md) supplies the modules S^λ and
+S_λ, the map of §1.1 from the signed column permutation module, both simple
+labellings and the decomposition multiplicities.
+
+## References
 
 - J. A. Green, *Polynomial Representations of GLₙ*, for the Schur algebra,
   its idempotent functor and the comparison with symmetric-group modules.
 - K. Akin, D. A. Buchsbaum and J. Weyman, *Schur functors and Schur
   complexes*, for integral Schur and Weyl constructions.
+- A. Kleshchev and D. Nakano, *On comparing the cohomology of general
+  linear and symmetric groups*, Pacific J. Math. **201** (2001), 339–355,
+  §2.1, for the images of ∇(λ), Δ(λ) and L(λ) under the Schur functor.
+  [Article](https://doi.org/10.2140/pjm.2001.201.339)
