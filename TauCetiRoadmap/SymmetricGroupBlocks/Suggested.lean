@@ -82,7 +82,8 @@ theorem existsUnique_simple_label {V : Type*} [AddCommGroup V] [Module k V]
     ∃! μ : ↥(Nat.Partition.countRestricted n p),
       Nonempty (ρ.Equiv (formRadical k μ.val).quotient) := sorry
 
-/-- The row is an arbitrary ordinary label. Only the column is restricted. -/
+/-- The row is an arbitrary ordinary label. The column lies in `countRestricted`, so it is
+`p`-regular: an upper simple label in the sense of the README. -/
 noncomputable def decompositionNumber (ν : n.Partition) (μ : ↥(Nat.Partition.countRestricted n p)) :
     ℕ := by
   let A := MonoidAlgebra k (Equiv.Perm (Fin n))

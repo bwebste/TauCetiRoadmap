@@ -5,9 +5,11 @@ modules of `k[𝔖_n]` are indexed by partitions of `n` in which each part occur
 fewer than `p` times. For each such partition `μ`, the simple `D^μ` is the
 quotient of the row Specht module by the radical of its tabloid form. The
 multiplicity of `D^μ` in `S^λ` vanishes unless `μ` dominates `λ`, and is one
-on the diagonal. Two Specht modules belong to the same block exactly when
-their partitions have the same `p`-core. If the core has size `n−pw`, the
-defect groups are the conjugates of a Sylow `p`-subgroup of `𝔖_(pw)`.
+on the diagonal. The same simples are the socles `D_λ` of the `S^λ` with
+`λ_i − λ_(i+1) < p` for all `i`, and `D_λ ≅ D^{λ′} ⊗ sgn`. Two Specht
+modules belong to the same block exactly when their partitions have the
+same `p`-core. If the core has size `n−pw`, the defect groups are the
+conjugates of a Sylow `p`-subgroup of `𝔖_(pw)`.
 
 SchurWeyl supplies the ordinary Specht representations and their characters.
 ModularCharactersAndBlocks supplies Brauer’s count of simples, reduction of
@@ -16,10 +18,12 @@ the Cartan map and projective/simple pairing. Residue branching and Scopes
 equivalences use the actual labelled modules and block idempotents built here.
 
 Layer 0 constructs cores and ordered quotients on the abacus. Layer 1
-constructs integral Specht lattices, classifies the modular simples and
-identifies the decomposition and Cartan matrices. These two layers can
-be developed independently. Layer 2 identifies the blocks by their central
-characters and computes the Brauer images of their idempotents.
+constructs integral Specht lattices, classifies the modular simples in
+both labellings and identifies the decomposition and Cartan matrices.
+These two layers can be developed independently. Layer 2 identifies the
+blocks by their central characters, computes the Brauer images of their
+idempotents, and proves James’s regularization theorem from the residue
+weights of Specht modules.
 
 ## Conventions
 
@@ -32,13 +36,25 @@ characters and computes the Brauer images of their idempotents.
   uses `A_(n+1) ⊗_(A_n) M` for induction, as in Ellis's left-module convention.
 - A partition is a `Nat.Partition n` and its shape is `YoungDiagram.ofPartition λ`.
   Write `λ ⊴ μ` for `Nat.Partition.Dominates μ λ`. A box in row `a`, column `b`
-  has integral content `b−a` and residue its image in `ZMod p`. A simple label
-  belongs to `Nat.Partition.countRestricted n p`. The cycle types of
-  permutations of order prime to `p` have **no part divisible by** `p`.
-- `D^λ` denotes the form quotient for every partition and can be zero.
+  has integral content `b−a` and residue its image in `ZMod p`. The cycle
+  types of permutations of order prime to `p` have **no part divisible by** `p`.
+- A partition is `p`-**regular** when no positive part occurs `p` or more
+  times, and `p`-**restricted** when `λ_i − λ_(i+1) < p` for every `i ≥ 1`,
+  the last positive part included. Transposition exchanges the two
+  conditions. Mathlib’s `Nat.Partition.countRestricted n p` is the set of
+  `p`-**regular** partitions, despite its name.
+- An upper index is James’s: `S^λ` is the row Specht submodule of `M^λ`, and
+  `D^λ` is its form quotient, defined for every partition and nonzero exactly
+  for `p`-regular `λ`. A lower index is the dual one: `S_λ` is the
+  contragredient dual of `S^λ`, and `D_λ` is the socle of `S^λ` for
+  `p`-restricted `λ` (§1.5). Each family lists every simple once. These
+  index positions are those of Kleshchev–Nakano and Hemmer–Nakano.
+  Kleshchev–Mathas–Ram use the opposite ones: their row Specht module `S^λ`
+  is `S_λ` here, and their column Specht module `S_λ` is the row Specht
+  module `S^λ` here, named after the row tabloids.
   Decomposition matrices have ordinary labels as rows and nonzero simple
-  labels as columns. `G₀` denotes the exact group of finite modules and
-  `K₀` the split group of finite projectives.
+  labels as columns, upper labels unless stated. `G₀` denotes the exact
+  group of finite modules and `K₀` the split group of finite projectives.
 
 ## Layer 0: abaci, cores and ordered quotients
 
@@ -114,15 +130,24 @@ extensions, and the form for which tabloids are orthonormal. In the standard
 basis the Gram matrix is the image of one integral matrix `G^λ`. Taking
 `R=ℤ` supplies the lattice used for reduction of the ordinary character.
 
-Inside the complex row Specht module, prove that the sign-isotypic
-subspace for the **column stabilizer** `C_t` is the line `ℂ e_t`.
-Indeed the column antisymmetrizer `b_t` sends any tabloid vector into
-`ℂ e_t` by §1.2, and acts on each column-sign vector by `|C_t|`.
-Normalize the generator by requiring coefficient one on the row tabloid
-`{t}`. The resulting vector is `e_t`: only the identity in `C_t`
-fixes `{t}`. Thus the integral tabloid lattice meets this line in
-`ℤ e_t`, and the integral Specht lattice inside its complexification
-is exactly `ℤ[𝔖_n] e_t`, by the orbit description above.
+Prove over every commutative ring `R` that the column antisymmetrizer
+satisfies `b_t v = ⟨v,e_t⟩ e_t` for every tabloid vector `v`, the tabloids
+being orthonormal. A tabloid with two entries of one row in one column of
+`t` is killed by a factor `1 − τ` of `b_t`, and every other tabloid is
+`{ct}` for a unique `c ∈ C_t`. If the **column stabilizer** `C_t` acts on
+`v` by the sign, then `b_t v = |C_t| v`, so `|C_t| v = ⟨v,e_t⟩ e_t`. When
+`|C_t| = ∏_j λ′_j!` is a nonzerodivisor of `R`, comparing coefficients of
+`{t}` gives `v = v_t e_t`: the sign-isotypic part of `M^λ_R` for `C_t` is
+the line `R e_t`, with generator normalized by coefficient one on the row
+tabloid `{t}`, since only the identity in `C_t` fixes `{t}`. This is the
+only use of characteristic zero. Taking `R = ℤ ⊂ ℂ`, the integral tabloid
+lattice meets the complex sign line in `ℤ e_t`, and the integral Specht
+lattice inside its complexification is exactly `ℤ[𝔖_n] e_t`, by the orbit
+description above.
+
+**Check.** For `λ = (3,1)` over `𝔽₂` the group `C_t` has order two, and
+its sign-isotypic part has dimension three in `M^λ` and two in `S^λ`. The
+line statement fails there.
 
 ### 1.2 The invariant form, radical and quotient
 
@@ -134,10 +159,30 @@ invariant form, hence a contragredient self-duality. For a field extension,
 flatness and the finite free basis identify both the radical and its quotient
 with their scalar extensions.
 
-Prove James’s submodule theorem over every field. On tabloids the column
-antisymmetrizer satisfies `b_t v = ⟨v,e_t⟩ e_t` over every commutative ring,
-by cancellation of terms with a repeated row in a column and the signed
-orbit formula for the remaining terms. Thus a submodule `U ≤ M^λ` pairs
+Prove the duality with the transposed shape over every commutative ring
+`R`. Fix a base tableau `t₀` of shape `λ`, and write `t′` for the transpose
+of a tableau, so that the row group of `t′` is the column group of `t`.
+In tabloid notation the map of §1.1 is
+
+    Θ_λ : M^{λ′}_R ⊗ sgn → M^λ_R,     {t′} ⊗ 1 ↦ ε_t e_t,
+
+where `ε_t` is the sign of the permutation carrying `t₀` to `t`. Prove that
+`Θ_λ` and the map `Θ_{λ′}` built from `t₀′` are adjoint for the tabloid
+forms: `⟨Θ_λ({t′} ⊗ 1), {s}⟩ = ⟨{t′}, Θ_{λ′}({s} ⊗ 1)⟩` for `λ`-tableaux
+`s,t`. Both sides vanish unless `c t = ρ s` with `c` in the column group
+of `t` and `ρ` in the row group of `s`, and then both equal
+`ε_t sgn(c) = ε_s sgn(ρ)`. The image of `Θ_{λ′}` is `S^{λ′}`, so the kernel
+of `Θ_λ` is `(S^{λ′})⊥ ⊗ sgn`. By §1.1 the standard polytabloids extend to
+an `R`-basis of the tabloid module, so every functional on `S^{λ′}_R` is
+the pairing with a tabloid vector. Conclude the equivariant isomorphism
+
+    S^λ_R ≅ Hom_R(S^{λ′}_R, R) ⊗ sgn,
+
+compatible with coefficient change. Over a field this is James, Theorem
+8.15, proved there by reduction from `ℚ`.
+
+Prove James’s submodule theorem over every field. By the identity
+`b_t v = ⟨v,e_t⟩ e_t` of §1.1, a submodule `U ≤ M^λ` pairs
 to zero with all polytabloids or contains a polytabloid and its whole orbit.
 When `D^λ ≠ 0`, this makes the radical the unique maximal submodule of
 `S^λ` and `D^λ` its simple head. The same argument over every extension
@@ -219,22 +264,53 @@ and standard representations. In characteristic three the sum-zero plane in
 the three-point permutation module contains the constant line. Its quotient
 is the sign line `D^((2,1))`.
 
-### 1.5 James’s regularization theorem
+### 1.5 Dual Specht modules and restricted labels
 
-Number rows and columns from one. The ladders are the level sets of
-`r + (p−1)(c−1)`. Define `λʳᵉᵍ` by moving the nodes of each ladder to
-its highest available positions (smallest row indices). Prove that the
-result is a partition of the same size, is `p`-regular and equals `λ`
-when `λ` is already `p`-regular. With the row Specht modules of §1.2,
-prove James’s regularization theorem: `d_(λ,λʳᵉᵍ) = 1`, and
-`d_(λ,μ) ≠ 0 → λʳᵉᵍ ⊴ μ`. This identifies the least constituent label
-in dominance order even when the form quotient of `S^λ` vanishes.
+Put `S_λ = Hom_R(S^λ_R, R)` with the contragredient action. The tabloid
+form identifies it with the quotient `M^λ_R / (S^λ_R)⊥` of the permutation
+module, and §1.2 with `S^{λ′}_R ⊗ sgn`. Over a field of characteristic `p`
+and for `p`-restricted `λ`, deduce that `S^λ` has a simple socle and `S_λ`
+a simple head, both isomorphic to
 
-**Check.** At `p = 3` the bottom node of `(1,1,1)` moves from
-`(3,1)` to `(1,2)`, giving `(2,1)`. The sign Specht module therefore
-has the label `(2,1)`, as in the last row of the §1.4 matrix.
+    D_λ := soc S^λ ≅ D^{λ′} ⊗ sgn.
 
-## Layer 2: Nakayama’s theorem and defect groups
+Indeed `λ′` is `p`-regular, the head `D^{λ′}` of `S^{λ′}` is self-dual by
+§1.2, and tensoring with the sign line preserves simplicity. Prove that
+the `D_λ` for `p`-restricted `λ` are pairwise nonisomorphic and exhaust
+the simples, and that `[S_λ : D_ν] = [S^λ : D_ν] = d_(λ′,ν′)`. Thus
+`[S^λ : D_ν] ≠ 0` forces `ν ⊴ λ`, and `D_λ` occurs once in `S^λ`. The
+bijection between the upper and the lower label of the same simple is
+`λ ↦ m(λ′)`, where `m` is the Mullineux involution `D^μ ⊗ sgn ≅ D^{m(μ)}`.
+Its combinatorial description is not part of this roadmap.
+
+Compare with the cellular Specht modules of TypeAHeckeAlgebras §§1.2 and
+1.4 at `q = 1`, transported along `groupAlgebraEquiv`. That roadmap writes
+`S^λ` and `D^λ` for its cell module and cellular simple. Its cell module
+of `λ` is generated by the image of the row symmetrizer `x_λ` modulo the
+span of the basis elements of shapes strictly dominating `λ`, so it is a
+quotient of `A_n(R) x_λ ≅ M^λ`. The kernel lies in the two-sided ideal
+generated by the `x_ν` with `ν` strictly dominating `λ`. Every column
+antisymmetrizer `b_t` of shape `λ` kills that ideal: for such `ν`, two
+entries of some row of any `ν`-tabloid lie in one column of `t` (James,
+Lemma 4.6), and the pairing-off of §1.1 applies. So the kernel pairs to
+zero with every polytabloid and lies in `(S^λ)⊥`. Both quotients of `M^λ`
+are free of rank `f^λ`. Hence over every commutative ring the cell module
+of `λ` is `S_λ`, the **dual** of the row Specht module. Over a field of
+characteristic `p` deduce, by induction up the dominance order from the
+two unitriangularities, that the cellular simple of `λ` is `D_λ` when `λ`
+is `p`-restricted and zero otherwise.
+
+**Checks.** At `p = 2`, `S^((1,1))` is the trivial module with zero form
+quotient: `D^((1,1)) = 0`, while `D_((1,1)) = D^((2))`. The cell form
+`x_(2)² = 2 x_(2)` vanishes there, and `(2)` is not 2-restricted. At
+`p = 3`, `n = 3` the restricted labels are `(2,1)` and `(1,1,1)`. The
+socle of the sum-zero plane is the constant line, so
+`D_((2,1)) = D^((3))`, and `D_((1,1,1)) = D^((2,1))` is the sign line.
+Without the sign twist `D_((2,1))` would be the sign line. For `n = 4`,
+`p = 3` the lower labels `(3,1), (2,2), (2,1,1), (1,1,1,1)` name the same
+simples as the upper labels `(3,1), (4), (2,1,1), (2,2)` in that order.
+
+## Layer 2: Nakayama’s theorem, defect groups and regularization
 
 ### 2.1 Integral central characters
 
@@ -299,19 +375,19 @@ characteristic `p` via their common prime field.
 
 Prove that components of the bipartite graph with edges `d_(λ,μ) ≠ 0`
 are the core classes. Each edge lies in one block by the action just
-computed. If the graph within a block disconnected, §1.4 would give
-zero Hom spaces in both directions between the projective covers in
-different components. Splitting the regular module of the block into
-the corresponding sums of projectives would then split its endomorphism
-algebra as a product, contradicting primitivity of its identity.
+computed. Connectedness within a block is the general statement that the
+ordinary characters of a block form one component of the Brauer graph,
+ModularCharactersAndBlocksPartII §6.1. Apply it through the identification
+of `d` with the supplier’s decomposition matrix in §1.4.
 
 ### 2.3 Brauer images and defect groups
 
 For a `p`-subgroup `Q` of the permutations of a finite set `Ω`, let
 `F = Ω^Q`. Embed permutations of `F` by fixing its complement. Prove the
-fixed-set formula of Chuang–Rouquier, Theorem 7.8, in `k[C_(𝔖_Ω)(Q)]`.
-Take the idempotent on the right to be zero when the core is inadmissible
-for `|F|`.
+fixed-set formula of Puig and Marichal in `k[C_(𝔖_Ω)(Q)]`. Chuang–Rouquier
+quote it without proof as their Theorem 7.8, and the proof below is
+self-contained. Take the idempotent on the right to be zero when the core
+is inadmissible for `|F|`.
 
 ```text
 Br_Q(e_κ(Ω)) = e_κ(F).
@@ -343,8 +419,11 @@ smaller order, so induction gives the formula, starting from `Q=1`.
 
 In particular `Br_Q(e_κ(n)) ≠ 0 ↔ |Ω^Q| ≥ |κ|`, since the number of moved
 letters is divisible by `p`. Equivalently, `Q` is contained in a conjugate
-of a Sylow `p`-subgroup of `𝔖_(pw)` embedded on the first `pw` letters.
-Maximality for the Brauer map identifies the defect groups themselves.
+of a Sylow `p`-subgroup `P` of `𝔖_(pw)` embedded on the first `pw` letters.
+The base-`p` expansion of `pw` has last digit zero, so `P` fixes none of
+those letters, `|Ω^P| = |κ|` and `Br_P(e_κ(n)) ≠ 0`. The maximal
+`p`-subgroups with nonzero Brauer image are therefore the conjugates of
+`P`, which is the supplier’s `IsDefectGroup`.
 Their order is `p^d` with `d = v_p((pw)!) = Σ_(j≥1) ⌊pw/p^j⌋`. Thus weight
 zero is equivalent to defect zero. In this case prove that `κ` is
 `p`-regular, the quotient `S^κ → D^κ` is an isomorphism, and the action
@@ -357,24 +436,102 @@ there is one block with defect group `A₃`. For `𝔖₄` at `p=2` the empty-co
 block has weight two and defect group of order **eight**. For `n=0` the
 empty partition gives one simple, one block and the trivial defect group.
 
+### 2.4 Residue weights and James’s regularization theorem
+
+Number rows and columns from one. The ladders are the level sets of
+`r + (p−1)(c−1)`, and every node of ladder `m` has residue `1−m`. Define
+`λʳᵉᵍ` by moving the nodes of each ladder to its highest positions
+(smallest row indices). Prove that a partition is `p`-regular exactly when
+every ladder meets it in a segment starting at the top, that `λʳᵉᵍ` is a
+`p`-regular partition of the same size, and that it equals `λ` when `λ` is
+already `p`-regular.
+
+For a finite `k[𝔖_n]`-module `V` and `i ∈ (ZMod p)^n` let `V_i` be the
+simultaneous generalized eigenspace of `X_1,…,X_n` with eigenvalues
+`i_1,…,i_n`. By §2.1, `∏_(|c|<n) (X_j − c) = 0` already in the integral
+group algebra. So `V` is the direct sum of the `V_i`, each the image of an
+idempotent polynomial in the commuting `X_j`, and `dim V_i` is additive on
+short exact sequences. Prove that `dim (S^λ)_i` is the number of standard
+`λ`-tableaux with residue sequence `i`. By §2.1 the rational Specht module
+has a basis of simultaneous eigenvectors indexed by the standard tableaux
+`T`, on which `X_j` acts by the content `c_T(j)` of the box containing
+`j`. Hence for every integer polynomial `f` the characteristic polynomial
+of `f(X_1,…,X_n)` on the lattice of §1.1 is `∏_T (x − f(c_T))`. Reduce it
+modulo `p` for an `f` that is one at `i` and zero elsewhere on `𝔽_p^n`.
+
+For `p`-regular `μ` let `a_m(μ)` be the number of nodes of `μ` on ladder
+`m`, and let `i^μ` list the residue `1−m` with multiplicity `a_m(μ)` for
+`m = 1,2,…`. Let `c(λ,μ)` count the chains `∅ = λ⁰ ⊆ λ¹ ⊆ ⋯` of
+partitions ending at `λ` in which `λ^m` adds `a_m(μ)` nodes of residue
+`1−m` to `λ^(m−1)`. Nodes of equal residue are never adjacent, so the
+standard `λ`-tableaux with residue sequence `i^μ` number
+`c(λ,μ) ∏_m a_m(μ)!`. Prove the two ladder lemmas
+
+    c(λ,λʳᵉᵍ) = 1,        c(λ,μ) ≠ 0 → λʳᵉᵍ ⊴ μ.
+
+In such a chain every node of `λ^m` lies on a ladder of index at most `m`.
+A node added below the first row lies one ladder after the node above it.
+A node added in the first row lies `p−1` ladders after its left neighbour,
+on a ladder congruent to `m` modulo `p`. So `λ^m` is contained in the part
+of `λ` on the first `m` ladders, with equality for every `m` when
+`μ = λʳᵉᵍ`, which is the first lemma. For the second let `μ^m` be the part
+of `μ` on the first `m` ladders and prove `(λ^m)ʳᵉᵍ ⊴ μ^m` by induction on
+`m`, the step being empty when `a_m(μ) = 0`. If the lowest node of `μ` on
+ladder `m` is in row `f`, each of the first `f` rows of `μ^m` consists of
+all positions of that row on ladders of index at most `m`. This bounds the
+partial sums up to row `f`. Below row `f` use the inductive hypothesis:
+all `a_m(μ)` new nodes of `μ^m` lie in the first `f` rows.
+
+Deduce James’s regularization theorem for the row Specht modules of §1.2:
+`d_(λ,λʳᵉᵍ) = 1`, and `d_(λ,μ) ≠ 0 → λʳᵉᵍ ⊴ μ`. Put
+`w_ν(μ) = dim (D^ν)_(i^μ)` for `p`-regular `ν,μ`. As `D^ν` is a quotient of
+`S^ν`, the second lemma gives `w_ν(μ) ≠ 0 → ν ⊴ μ`. A composition series
+of `S^μ`, the unitriangularity of §1.4 and the first lemma then give
+`w_μ(μ) = ∏_m a_m(μ)!`. For every `λ`, additivity gives
+`c(λ,μ) ∏_m a_m(μ)! = Σ_ν d_(λ,ν) w_ν(μ)`. If `d_(λ,ν) ≠ 0`, the case
+`μ = ν` shows `c(λ,ν) ≠ 0`, hence `λʳᵉᵍ ⊴ ν`. In the case `μ = λʳᵉᵍ` only
+`ν = λʳᵉᵍ` then contributes, and the first lemma gives `d_(λ,λʳᵉᵍ) = 1`.
+This identifies the least constituent label in dominance order even when
+the form quotient of `S^λ` vanishes. The argument uses §§1.1, 1.4 and 2.1
+only. It is the restriction-side form of the proof by `r`-induction of
+projective characters in James–Kerber, 6.3.50–6.3.57, whose 6.3.54 and
+6.3.55 are the two ladder lemmas.
+
+**Checks.** At `p = 3` the bottom node of `(1,1,1)` moves from `(3,1)` to
+`(1,2)`, giving `(2,1)`, and `(2,1,1,1,1,1,1)ʳᵉᵍ = (4,3,1)`. The ladder
+sequence of `(2,1)` is `(0,2,1)`. Exactly one standard tableau of each of
+the shapes `(2,1)` and `(1,1,1)` has this residue sequence and none of
+shape `(3)`, in agreement with the `(2,1)` column of the §1.4 matrix. The
+sign module has weight `(0,2,1)` and the trivial module `(0,1,2)`: the
+opposite sign of the content would attach the ladder sequence of `(2,1)`
+to the trivial module. At `p = 2` the ladder sequence of `(2,1)` is
+`(0,1,1)` with `a_2 = 2`, and both standard tableaux of shape `(2,1)`
+have it.
+
 ## Scope and ownership
 
-This roadmap owns modular Specht and decomposition theory, ordered abaci,
-the integral symmetric-group centre calculation used for Nakayama’s theorem,
-and the block and defect formulas. SchurWeyl owns ordinary characters and
+This roadmap owns modular Specht and decomposition theory in both
+labellings, ordered abaci, the integral symmetric-group centre calculation
+used for Nakayama’s theorem, the block and defect formulas, and
+regularization. It owns the comparison of the row Specht modules with the
+cellular Specht modules of TypeAHeckeAlgebras at `q = 1`. It does not own
+the combinatorics of the Mullineux map, which translates between the two
+labellings. SchurWeyl owns ordinary characters and
 ModularCharactersAndBlocks owns the general block theory. The branching and
 block-equivalence roadmap takes the labelled modules, additive elements
 `X_j` and projectors from here for categorical branching, the graded
 Hecke/KLR comparison and the Scopes and RoCK equivalences.
-[Modular Schur–Weyl duality](../ModularSchurWeyl/README.md) uses the row
-Specht modules and simple labels of Layer 1 to identify the multilinear
-parts of polynomial representations and compare decomposition numbers.
+[Modular Schur–Weyl duality](../ModularSchurWeyl/README.md) uses `S^λ`,
+`S_λ` and `D_λ` of Layer 1 as the multilinear parts of the costandard,
+standard and simple polynomial representations, and compares decomposition
+numbers.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-Use `Nat.Partition.countRestricted` for simple labels and
+Use `Nat.Partition.countRestricted` for the upper simple labels, the
+`p`-regular partitions, and
 `Nat.Partition.card_restricted_eq_card_countRestricted` for the count
 in §1.3. Use `Representation`, `Subrepresentation.quotient`,
 `Representation.IsIrreducible`, `MonoidAlgebra`, the centre as a
@@ -416,6 +573,10 @@ The trivial action of a normal `p`-subgroup on simples is §8.1, also applied
 to the base group in the wreath product.
 [ModularCharactersAndBlocks](../RepresentationTheory/ModularCharactersAndBlocks/README.md)
 
+From ModularCharactersAndBlocksPartII use §6.1 in §2.2 above: the ordinary
+characters of a block form one connected component of the Brauer graph.
+[ModularCharactersAndBlocksPartII](../ModularCharactersAndBlocksPartII/README.md)
+
 ### From GrothendieckEulerForms
 
 Use Layers 2 and 4 for the exact and projective groups and the Cartan map.
@@ -426,8 +587,11 @@ The module-theoretic entries are `TauCeti.jordanHolderMultiplicity`,
 ### From TypeAHeckeAlgebras
 
 For the normalization comparison in §2.1, specialize the additive recursion
-of §1.6 at parameter one. The classical polynomial, centre and block
-calculations take place in the group algebra.
+of §1.6 at `q = 1`. The classical polynomial, centre and block
+calculations take place in the group algebra. For §1.5 use the cellular
+basis and cell modules of §1.2 and the cellular simples of §1.4, again at
+`q = 1`. The value `q = −1` also has `Q = 1` and differs by the sign twist
+of §1.1 there, which would exchange `S_λ` with `S^{λ′}`.
 [TypeAHeckeAlgebras](../TypeAHeckeAlgebras/README.md)
 
 ### Existing formalizations
@@ -446,12 +610,25 @@ code from these projects. [Ellis](https://github.com/apellis/categorification-le
 - G. James, *The Representation Theory of the Symmetric Groups*, LNM 682
   (1978), §§4, 7–8, 10–12 and 17 for the submodule theorem, basis,
   simple labels, composition factors and a Specht series for a permutation
-  module. [Book](https://doi.org/10.1007/BFb0067708)
+  module, and Theorem 8.15 for the duality with the transposed shape.
+  [Book](https://doi.org/10.1007/BFb0067708)
 - G. James, *On the decomposition matrices of the symmetric groups. II*,
   J. Algebra **43** (1976), 45–54, for regularization.
 - G. James and A. Kerber, *The Representation Theory of the Symmetric
-  Group* (1981), pp. 76–78 for the abacus, and Theorem 6.2.39 for the
-  defect subgroup.
+  Group* (1981), pp. 76–78 for the abacus, Theorem 6.2.39 for the shape
+  of a defect group, Theorem 6.2.45 for the defect groups of the block of
+  weight `w`, and 6.3.45–6.3.59 for ladders, regularization and the proof
+  followed in §2.4.
+- A. Kleshchev and D. Nakano, *On comparing the cohomology of general
+  linear and symmetric groups*, Pacific J. Math. **201** (2001), 339–355,
+  §2.1, and D. Hemmer and D. Nakano, *Specht filtrations for Hecke
+  algebras of type A*, J. London Math. Soc. **69** (2004), 623–638, §2.2,
+  for the lower labels `D_λ = soc S^λ` and `S_λ = (S^λ)*`. A. Kleshchev,
+  A. Mathas and A. Ram, *Universal graded Specht modules for cyclotomic
+  Hecke algebras*, Proc. London Math. Soc., use the opposite positions.
+  [Kleshchev–Nakano](https://doi.org/10.2140/pjm.2001.201.339)
+  · [Hemmer–Nakano](https://doi.org/10.1112/S0024610704005186)
+  · [Kleshchev–Mathas–Ram](https://doi.org/10.1112/plms/pds019)
 - G. E. Murphy, *The idempotents of the symmetric group and Nakayama’s
   conjecture*, J. Algebra **81** (1983), 258–265. C. Ryba, *Stable
   centres I: wreath products*, §3, especially Theorem 3.15 for the
@@ -463,4 +640,9 @@ code from these projects. [Ellis](https://github.com/apellis/categorification-le
   [Article](https://arxiv.org/abs/0907.0811)
 - J. Chuang and R. Rouquier, *Derived equivalences for symmetric groups and
   `sl₂`-categorification*, Ann. of Math. **167** (2008), §7.1, Theorem 7.8
-  for the Brauer image on the fixed letters. [Article](https://doi.org/10.4007/annals.2008.167.245)
+  for the statement of the Brauer image on the fixed letters, given there
+  without proof and with references to L. Puig, *The Nakayama conjecture
+  and the Brauer pairs*, Publ. Math.
+  Univ. Paris 7, vol. 25 (1987), 171–189, and M. Broué, *Les `ℓ`-blocs des
+  groupes `GL(n,q)` et `U(n,q²)` et leurs structures locales*, Astérisque
+  **133–134** (1986), §2. [Article](https://doi.org/10.4007/annals.2008.167.245)
