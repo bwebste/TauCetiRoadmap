@@ -2,7 +2,9 @@
 
 **Summary.** Over a splitting field of prime characteristic `p`, residue
 induction and restriction for symmetric groups give the level-one affine
-type-A crystal on `p`-regular partitions. This roadmap identifies these
+type-A crystal. Its vertices are the `p`-restricted partitions for the
+socle labels `D_λ` and the `p`-regular partitions for the head labels
+`D^μ`. This roadmap identifies these
 functors with the cyclotomic KLR action and transports its grading to
 classical Specht modules. It factors the level-one Hecke decomposition matrix
 in positive characteristic through its characteristic-zero root-of-unity counterpart.
@@ -19,8 +21,12 @@ Layer 1 specializes the block equivalences.
 
 ## Conventions
 
-Use SymmetricGroupBlocks' left row Specht modules, `p`-regular simple
-labels, node residues `column−row mod p`, and contragredient duality.
+Use SymmetricGroupBlocks' left row Specht modules `S^λ` and their duals
+`S_λ`, node residues `column−row mod p`, and contragredient duality.
+Use both of its simple labellings: `D^μ` is the head of `S^μ` for
+`p`-regular `μ`, `D_λ` is the socle of `S^λ` for `p`-restricted `λ`, and
+`D_λ ≅ D^{λ′} ⊗ sgn`. The crystal of KacMoodyPartII is used with its own
+signature rule, which names the simples by their lower labels.
 Induction is `A_(n+1) ⊗_(A_n) M`.
 - Identify `k[𝔖_n]` with the degenerate level-one cyclotomic Hecke
   algebra at charge zero, then with KLR `R_n^(Λ_0)` via
@@ -49,18 +55,40 @@ Transport the level-one Brundan–Kleshchev isomorphism to these categories.
 Give the explicit dictionary for strand positions (zero-indexed in Ellis's
 KLR code), residues, dot/crossing signs, cyclotomic relation and duality.
 Prove compatibility of the block idempotents with residue-content
-idempotents. Identify the polytabloid Specht module of SymmetricGroupBlocks Layer 1 with
-the underlying ungraded level-one cyclotomic Specht module, specifying
-any dual or transpose/sign translation. Transport the grading, and prove
-that evaluating graded decomposition multiplicities at `q = 1` recovers
-the decomposition numbers of SymmetricGroupBlocks Layer 1.
+idempotents. Identify the Specht modules of SymmetricGroupBlocks Layer 1
+with the underlying ungraded level-one cyclotomic Specht modules. Match
+the level-one cyclotomic cell modules with the Murphy cell modules of
+TypeAHeckeAlgebras. By SymmetricGroupBlocks §1.5 the cell module of `λ`
+is then the dual `S_λ` of the polytabloid module `S^λ`. In the terms of
+Kleshchev–Mathas–Ram, `S_λ` is the row Specht module and `S^λ` the column
+Specht module, although SymmetricGroupBlocks calls `S^λ` the row Specht
+module after its row tabloids. Transport the grading, and prove that
+evaluating graded decomposition multiplicities at `q = 1` recovers
+`[S_λ : D_ν] = d_(λ′,ν′)` for the cell modules and `[S^λ : D^μ] = d_(λ,μ)`
+for their duals, as in SymmetricGroupBlocks §§1.4–1.5.
 
 Prove the modular branching rules for Specht filtrations and for
-the socle/head of the corresponding functors on simples. Identify
-the resulting good-node crystal on `p`-regular partitions with
+the socle/head of the corresponding functors on simples. In lower labels
+the rule is the signature rule of KacMoodyPartII Layer 4 as stated there:
+the socle of the `i`-restriction of `D_λ` is `D_ν` with `ν = ẽ_i λ`, or
+zero, and the vertices reached from the empty partition are the
+`p`-restricted partitions. Identify this good-node crystal with
 `B(Λ_0)` of KacMoodyPartII, and prove that the categorical
 `E_i,F_i` and the crystal operators agree under the cyclotomic KLR
-action. For a partition `λ`, write `wt(λ) = Λ_0 − Σ_i (# i-nodes of λ) α_i`
+action.
+
+Transport the rule to upper labels. The sign automorphism sends each
+transposition to its negative, hence `X_j` to `−X_j`, so the sign twist
+intertwines residue induction and restriction at `i` with those at `−i`.
+With `D^μ ≅ D_(μ′) ⊗ sgn` it follows that the socle of the
+`i`-restriction of `D^μ` is `D^ν` with `ν′ = ẽ_(−i)(μ′)`. Prove that this
+is the good-node rule on `p`-regular partitions which reads the `i`-nodes
+from top to bottom, cancels an addable node against the next removable
+node below it, and removes the lowest surviving removable node. The two
+crystals are exchanged by transposition together with `i ↦ −i`, and a
+residue path from the empty partition names the same simple in both.
+
+For a partition `λ`, write `wt(λ) = Λ_0 − Σ_i (# i-nodes of λ) α_i`
 in the full affine weight lattice, retaining the null root `δ = Σ_i α_i`.
 If `κ` is the `p`-core and `w = (|λ| − |κ|)/p` is the integer block
 weight, prove `wt(λ) = wt(κ) − wδ`: the contents of a rim `p`-hook
@@ -73,19 +101,26 @@ CategoricalKacMoodyActions Layers 3–4; KacMoodyPartII Layer 4.
 
 ### Sign twist and the Mullineux involution
 
-For a `p`-regular partition `μ`, choose a good-node path from the empty
-partition to `μ`, with successive residues `i₁,…,iₙ`. Prove that
-`−i₁,…,−iₙ` is a good-node path and that its endpoint `m(μ)` is
-independent of the chosen path. Identify this involution with tensoring
-by the sign representation: `D^μ ⊗ sgn ≅ D^{m(μ)}`. Indeed the sign
-automorphism sends each transposition to its negative, hence sends
-`X_j` to `−X_j`. Show that sign twist intertwines residue induction
-and restriction at `i` with those at `−i`, and apply the branching
-theorem to the simple heads and socles, starting at the empty partition.
+For a `p`-regular partition `μ`, choose a good-node path in the
+`p`-regular crystal from the empty partition to `μ`, with successive
+residues `i₁,…,iₙ`. Prove that `−i₁,…,−iₙ` is a good-node path and that
+its endpoint `m(μ)` is independent of the chosen path. Identify this
+involution with tensoring by the sign representation:
+`D^μ ⊗ sgn ≅ D^{m(μ)}`. Indeed the sign twist intertwines residue
+induction and restriction at `i` with those at `−i`, as above. Apply the
+branching theorem to the simple heads and socles, starting at the empty
+partition. The same argument in the `p`-restricted crystal gives
+`D_λ ⊗ sgn ≅ D_ν` with `ν = m(λ′)′`. Deduce that the upper label of `D_λ`
+is `m(λ′)`, the bijection left open in SymmetricGroupBlocks §1.5.
 
 **Checks.** At `p = 2` sign is trivial and every label is fixed. At
-`p = 3` the path to `(3)` has residues `0,1,2`; its negation ends at
-`(2,1)`, the sign label from SymmetricGroupBlocks §1.4.
+`p = 3` the path to `(3)` in the `p`-regular crystal has residues
+`0,1,2`; its negation ends at `(2,1)`, the sign label from
+SymmetricGroupBlocks §1.4. In the `p`-restricted crystal the same two
+paths end at `(2,1)` and `(1,1,1)`, the lower labels of the trivial and
+the sign module. Reading a vertex of the `p`-restricted crystal as an
+upper label would name the trivial module `D^((2,1))`, which is the sign
+module.
 
 ### Level-one Hecke adjustment matrices
 
@@ -96,8 +131,9 @@ whose reduction `ξ ∈ k×` has quantum characteristic `e` (the least
 positive `r` with `1 + ξ + ⋯ + ξ^(r−1) = 0`). Use the finite type-A
 Hecke algebra with `(T_i − ζ)(T_i + 1) = 0` over `O`, and its two
 scalar extensions. In both fibres use left row Specht modules and
-`e`-regular simple labels. In particular, taking `e = p` gives `ξ = 1`
-and identifies the residue algebra with `k[𝔖_n]` by `T_i ↦ (i,i+1)`.
+`e`-regular simple labels, the upper labels. In particular, taking
+`e = p` gives `ξ = 1` and identifies the residue algebra with `k[𝔖_n]`
+by `T_i ↦ (i,i+1)`.
 
 Construct the decomposition map on the ungraded `G₀` by reducing stable
 `O`-lattices, and prove independence of the lattice in `G₀`. Define
@@ -118,7 +154,12 @@ matrices. At `ξ = 1`, identify `D^k` with SymmetricGroupBlocks §1.4.
 **Check.** Take `n = 3`, `e = p = 3`. In row order `(3),(2,1),(1,1,1)`
 and simple order `(3),(2,1)`, compute both decomposition matrices as
 `[[1,0],[1,1],[0,1]]`. Thus `A = I₂` in this example even though both
-Hecke fibres are nonsemisimple.
+Hecke fibres are nonsemisimple. Take `n = 5`, `e = p = 2` and the simple
+order `(5),(4,1),(3,2)`. The Specht module of `(3,2)` is simple in
+characteristic zero and has the constituents `D^((5))` and `D^((3,2))` in
+characteristic two. Its row is `(0,0,1)` in `D^K` and `(1,0,1)` in `D^k`,
+so `A_((3,2),(5)) = 1`, the only nonzero entry of `A` off the diagonal.
+With `A` transposed the product would keep the row `(0,0,1)`.
 
 ## Layer 1: Scopes and RoCK blocks of symmetric groups
 
@@ -137,8 +178,8 @@ CategoricalKacMoodyActions Layer 5.
 
 ## Scope and ownership
 
-This roadmap owns residue branching for symmetric groups, its crystal and
-graded Specht comparisons, the level-one Hecke adjustment matrix, and the specialization of Scopes and RoCK theory.
+This roadmap owns residue branching for symmetric groups, its crystal in
+both labellings, the Mullineux map, the graded Specht comparisons, the level-one Hecke adjustment matrix, and the specialization of Scopes and RoCK theory.
 The classical modular classification and core/defect theorems belong to
 SymmetricGroupBlocks. General KLR isomorphisms, categorical actions and
 affine chamber theorems remain with their named suppliers.
@@ -147,8 +188,9 @@ affine chamber theorems remain with their named suppliers.
 
 ### From SymmetricGroupBlocks
 
-Layers 0–2 supply ordered abaci, cores, modular Specht and simple modules,
-decomposition numbers, the additive Jucys–Murphy elements, the core-labelled
+Layers 0–2 supply ordered abaci, cores, modular Specht modules and their
+duals, both simple labellings with `D_λ ≅ D^{λ′} ⊗ sgn`, the comparison
+with cell modules, decomposition numbers, the additive Jucys–Murphy elements, the core-labelled
 primitive block idempotents and their Brauer images.
 
 ### From BrundanKleshchevIsomorphism and KLRAlgebras
@@ -160,7 +202,8 @@ restriction and its weight decomposition.
 
 ### From KacMoodyPartII, CategoricalKacMoodyActions and AffineCategoricalBlocks
 
-KacMoodyPartII Layer 4 supplies the level-one Fock crystal.
+KacMoodyPartII Layer 4 supplies the level-one Fock crystal, whose vertices
+are the `p`-restricted partitions.
 CategoricalKacMoodyActions Layers 3–5 supply the action, crystal
 comparison and derived reflection equivalence. AffineCategoricalBlocks
 Layers 1–3 supply the exactness criterion and Scopes/RoCK chambers.
@@ -189,6 +232,9 @@ Coordinate any code integration under the repository's porting policy.
   Symmetric Group*, Addison–Wesley, 1981.
 - J. Brundan and A. Kleshchev, *Representation theory of symmetric groups
   and their double covers*, for modular branching and the Mullineux map.
+- A. Kleshchev, A. Mathas and A. Ram, *Universal graded Specht modules for
+  cyclotomic Hecke algebras*, Proc. London Math. Soc., for row and column
+  Specht modules. [Article](https://doi.org/10.1112/plms/pds019)
 - G. James, *The decomposition matrices of GLₙ(q) for n ≤ 10*,
   Proc. London Math. Soc. (3) **60** (1990), 225–265, for adjustment matrices.
 - D. Scopes, *Cartan matrices and Morita equivalence for blocks of

@@ -41,7 +41,7 @@ d parts, padding by zeros. Write Δ(λ) for the Weyl module with simple
 head L(λ), and ∇(λ) for its contravariant dual under matrix transpose.
 Identify these with the integral polynomial constructions after base
 change. In the range d ≥ n, identify F(∇(λ)) with the left row Specht
-module S^λ and F(Δ(λ)) with its contragredient dual. Give the comparison
+module S^λ and F(Δ(λ)) with its contragredient dual S_λ. Give the comparison
 on multilinear tableaux. Apply F to the Schur construction
 from the tensor product of column exterior powers to the tensor product
 of row symmetric powers. On multilinear vectors the source is the signed
@@ -54,25 +54,32 @@ Check that matrix transpose restricts to inversion on permutation matrices
 to obtain the dual statement.
 
 Prove that F(L(λ)) survives exactly when λ is p-restricted, meaning
-λᵢ − λᵢ₊₁ < p for every i. For such λ the transpose λ′ is p-regular.
-Identify F(L(λ)) with D^{λ′} ⊗ sgn, where D is the row Specht form
-quotient. With the [Mullineux convention](../SymmetricGroupBranchingAndEquivalences/README.md#sign-twist-and-the-mullineux-involution)
-this label is m(λ′). By exactness, for each p-restricted μ prove
+λᵢ − λᵢ₊₁ < p for every i. For such λ it is a simple submodule of
+F(∇(λ)) = S^λ, since L(λ) is the socle of ∇(λ). Identify it with the
+lower-label simple D_λ of
+[SymmetricGroupBlocks §1.5](../SymmetricGroupBlocks/README.md#15-dual-specht-modules-and-restricted-labels),
+the socle of S^λ. In upper labels D_λ ≅ D^{λ′} ⊗ sgn, where λ′ is
+p-regular and D^{λ′} is the row Specht form quotient. With the
+[Mullineux convention](../SymmetricGroupBranchingAndEquivalences/README.md#sign-twist-and-the-mullineux-involution)
+this is D^{m(λ′)}, which is not needed here. By exactness, for each
+p-restricted μ prove
 
-    [∇(λ) : L(μ)] = [S^λ : D^{μ′} ⊗ sgn].
+    [∇(λ) : L(μ)] = [S^λ : D_μ] = [S^{λ′} : D^{μ′}].
 
 Explain why each surviving simple occurs under exactly one label. This
 recovers the symmetric-group decomposition matrix from the indicated
 columns of the Schur-algebra matrix.
 
 **Checks.** The multilinear space of the exterior power labelled (1ⁿ)
-is the sign line, in agreement with D^(n) ⊗ sgn. For n = p and d ≥ p
+is the sign line, in agreement with D_(1ⁿ) = D^(n) ⊗ sgn. For n = p and d ≥ p
 the simple L(p) is the Frobenius twist of the natural module. Every
 weight is p times a coordinate weight, so its multilinear space vanishes.
 At n = p = 3 check the dual convention on (2,1): the row Specht module
 is the sum-zero plane of the permutation module, with trivial submodule
 and sign quotient. Its dual has a sign submodule and trivial quotient.
-The simple socle of ∇(2,1) consequently maps to the trivial line.
+The simple socle of ∇(2,1) consequently maps to the trivial line, which
+is D_(2,1) = D^(3). Without the sign twist the label would be D^(2,1),
+the sign line.
 
 ## Suppliers and references
 
@@ -80,10 +87,11 @@ Use the tensor actions and ordinary comparison in
 [SchurWeyl, Layer 8](../RepresentationTheory/SchurWeyl/README.md),
 the polynomial and integral Weyl constructions in
 [IntegralRepresentationsOfGeneralLinearGroups](../ShortGRH/IntegralRepresentationsOfGeneralLinearGroups/README.md),
-and the simple labels and decomposition multiplicities in
+and the modules S^λ and S_λ, both simple labellings and the
+decomposition multiplicities in
 [SymmetricGroupBlocks, Layer 1](../SymmetricGroupBlocks/README.md).
-The sign-twist description of the surviving simples can be used before
-the combinatorial Mullineux formula is available.
+The lower labels D_λ name the surviving simples without the
+combinatorial Mullineux formula.
 
 - J. A. Green, *Polynomial Representations of GLₙ*, for the Schur algebra,
   its idempotent functor and the comparison with symmetric-group modules.
