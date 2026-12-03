@@ -5,6 +5,7 @@ public import Mathlib.GroupTheory.PGroup
 public import Mathlib.RepresentationTheory.Irreducible
 public import TauCeti.Combinatorics.Enumerative.Partition.Dominance
 public import TauCeti.Combinatorics.Young.RimHook
+public import TauCeti.RepresentationTheory.Symmetric.SignCharacter
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Module
 public import TauCeti.RingTheory.CompositionSeries.Multiplicity
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
@@ -66,6 +67,17 @@ theorem mem_formRadical_iff (R : Type*) [CommRing R] {n : ℕ} (μ : n.Partition
   rw [toSubmodule_orthogonalSubrepresentation, LinearMap.BilinForm.mem_orthogonal_iff]
   exact ⟨fun h w ↦ h w.val w.property, fun h x hx ↦ h ⟨x, hx⟩⟩
 
+/-- §1.2, James's Theorem 8.15 over a commutative ring. For transposed shapes the Specht module of
+one is the dual of the other, twisted by the sign. The twist is written on the intertwining
+identity, and the dual carries the contragredient action. -/
+theorem exists_linearEquiv_dual_transpose (R : Type*) [CommRing R] {n : ℕ} (μ ν : n.Partition)
+    (h : YoungDiagram.ofPartition ν = (YoungDiagram.ofPartition μ).transpose) :
+    ∃ e : spechtModule (R := R) μ ≃ₗ[R] Module.Dual R (spechtModule (R := R) ν),
+      ∀ (g : Equiv.Perm (Fin n)) (v : spechtModule (R := R) μ),
+        e ((spechtModule (R := R) μ).ρ g v) =
+          (signLinearCharacter R (Fin n) g : R) •
+            Representation.dual (spechtModule (R := R) ν).ρ g (e v) := sorry
+
 section Simples
 
 variable {p n : ℕ} [Fact p.Prime] (k : Type*) [Field k] [CharP k p]
@@ -100,6 +112,50 @@ theorem dominates_of_decompositionNumber_ne_zero (ν : n.Partition)
 
 theorem decompositionNumber_self (μ : ↥(Nat.Partition.countRestricted n p)) :
     decompositionNumber k μ.val μ = 1 := sorry
+
+/-- §1.5. A partition `ν` is `p`-restricted when its transposed shape is the shape of a `p`-regular
+`μ`. Its Specht module then has exactly one irreducible subrepresentation, the lower-label simple
+`D_ν`. -/
+theorem existsUnique_irreducible_subrepresentation (μ : ↥(Nat.Partition.countRestricted n p))
+    (ν : n.Partition)
+    (h : YoungDiagram.ofPartition ν = (YoungDiagram.ofPartition μ.val).transpose) :
+    ∃! U : Subrepresentation (spechtModule (R := k) ν).ρ, U.toRepresentation.IsIrreducible := sorry
+
+/-- §1.5, `D_ν ≅ D^μ ⊗ sgn`. The form quotient of the transposed shape embeds in `S^ν` after the
+sign twist. By the previous theorem its image is the socle. -/
+theorem exists_injective_signTwisted_map (μ : ↥(Nat.Partition.countRestricted n p))
+    (ν : n.Partition)
+    (h : YoungDiagram.ofPartition ν = (YoungDiagram.ofPartition μ.val).transpose) :
+    ∃ f : (spechtModule (R := k) μ.val ⧸ (formRadical k μ.val).toSubmodule) →ₗ[k]
+        spechtModule (R := k) ν,
+      Function.Injective f ∧ ∀ (g : Equiv.Perm (Fin n))
+          (x : spechtModule (R := k) μ.val ⧸ (formRadical k μ.val).toSubmodule),
+        f ((formRadical k μ.val).quotient g x) =
+          (signLinearCharacter k (Fin n) g : k) • (spechtModule (R := k) ν).ρ g (f x) := sorry
+
+/-- §2.4. The number of cells of a diagram on the ladder `m`. The cell in row `a` and column `b`,
+both counted from zero, lies on the ladder `a + 1 + (p - 1) * b`. -/
+def ladderCount (p : ℕ) (shape : YoungDiagram) (m : ℕ) : ℕ :=
+  (shape.cells.filter fun c ↦ c.1 + 1 + (p - 1) * c.2 = m).card
+
+/-- A `p`-regular partition with the ladder counts of `ν`. The next theorem shows that there is
+exactly one: the regularization of `ν`. -/
+def IsRegularization (p : ℕ) {n : ℕ} (ν : n.Partition)
+    (μ : ↥(Nat.Partition.countRestricted n p)) : Prop :=
+  ∀ m, ladderCount p (.ofPartition μ.val) m = ladderCount p (.ofPartition ν) m
+
+theorem existsUnique_isRegularization (ν : n.Partition) :
+    ∃! μ : ↥(Nat.Partition.countRestricted n p), IsRegularization p ν μ := sorry
+
+/-- James's regularization theorem: the regularization occurs once. -/
+theorem decompositionNumber_of_isRegularization (ν : n.Partition)
+    (μ : ↥(Nat.Partition.countRestricted n p)) (h : IsRegularization p ν μ) :
+    decompositionNumber k ν μ = 1 := sorry
+
+/-- James's regularization theorem: every other constituent label dominates the regularization. -/
+theorem dominates_of_isRegularization_of_decompositionNumber_ne_zero (ν : n.Partition)
+    (ρ μ : ↥(Nat.Partition.countRestricted n p)) (h : IsRegularization p ν ρ)
+    (hd : decompositionNumber k ν μ ≠ 0) : μ.val.Dominates ρ.val := sorry
 
 end Simples
 

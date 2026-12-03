@@ -521,10 +521,9 @@ ModularCharactersAndBlocks owns the general block theory. The branching and
 block-equivalence roadmap takes the labelled modules, additive elements
 `X_j` and projectors from here for categorical branching, the graded
 Hecke/KLR comparison and the Scopes and RoCK equivalences.
-[Modular Schur–Weyl duality](../ModularSchurWeyl/README.md) uses `S^λ`,
-`S_λ` and `D_λ` of Layer 1 as the multilinear parts of the costandard,
-standard and simple polynomial representations, and compares decomposition
-numbers.
+The modular Schur–Weyl roadmap uses `S^λ`, `S_λ` and `D_λ` of Layer 1 as
+the multilinear parts of the costandard, standard and simple polynomial
+representations, and compares decomposition numbers.
 
 ## Exact supplier contracts
 
@@ -552,8 +551,9 @@ for Layer 0. Use `TauCeti.partitionEquivConjClasses` for cycle types,
 including fixed points. [SchurWeyl](../RepresentationTheory/SchurWeyl/README.md)
 
 Use `TauCeti.spechtModule`, `tabloidForm` and `orthogonalSubrepresentation`.
-The form on the Specht module is the restriction along the existing
-inclusion, as in `TauCeti.spechtModuleForm`. The integral standard basis and
+The form on the Specht module is the restriction of `tabloidForm` along the
+existing inclusion. Sign twists use `TauCeti.signLinearCharacter`. The
+integral standard basis and
 field-general submodule theorem extend the rational
 `TauCeti.spechtModuleStandardBasis` and
 `TauCeti.spechtSubrepresentation_le_or_le_orthogonal`. Use
@@ -615,7 +615,7 @@ code from these projects. [Ellis](https://github.com/apellis/categorification-le
 - G. James, *On the decomposition matrices of the symmetric groups. II*,
   J. Algebra **43** (1976), 45–54, for regularization.
 - G. James and A. Kerber, *The Representation Theory of the Symmetric
-  Group* (1981), pp. 76–78 for the abacus, Theorem 6.2.39 for the shape
+  Group* (1981), §2.7, pp. 76–78, for the abacus, Theorem 6.2.39 for the shape
   of a defect group, Theorem 6.2.45 for the defect groups of the block of
   weight `w`, and 6.3.45–6.3.59 for ladders, regularization and the proof
   followed in §2.4.
