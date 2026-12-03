@@ -180,7 +180,7 @@ crystal axioms and identify this crystal with `B(Λ)` of KacMoodyPartII,
 carrying the trivial `R^Λ(0)`-module to the highest element. Give the
 uncyclotomic `B(∞)` comparison by the same head/socle operators, with
 its highest-weight truncations giving the cyclotomic crystals. *Needs:* Layer 3;
-KLRAlgebras Layers 4–6; KacMoodyPartII Layers 0–3.
+KLRAlgebras Layers 4–6; KacMoodyPartII Layers 0–4.
 
 **Check.** In rank one, the unique self-dual simple at each nonzero
 weight of `R^(mω)` forms the string of length `m`; no extra simple
@@ -238,8 +238,9 @@ generic quantum algebra and integral divided-power form.
 
 ### From KacMoodyPartII
 
-Layers 0–3 supply normal crystals and the highest-weight crystal
-`B(Λ)` with its tensor and path comparisons.
+§0.3 supplies abstract crystals, Layers 2–3 the highest-weight crystal
+`B(Λ)`, normal crystals and the tensor product theorem, and Layer 4 the
+path comparison.
 
 ### From GrothendieckEulerForms and Mathlib
 

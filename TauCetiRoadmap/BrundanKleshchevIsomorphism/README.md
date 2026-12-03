@@ -9,7 +9,7 @@ quiver Hecke algebra and its cyclotomic quotients. This roadmap constructs the H
 algebras, their polynomial and PBW theories, the generalized-eigenspace idempotents,
 and explicit mutually inverse generator maps. It covers the degenerate and nondegenerate
 Hecke presentations over a field with a split multicharge. TypeAHeckeAlgebras supplies the
-ordinary type `A` Hecke algebra and its Specht conventions. KacMoodyPartII supplies the
+ordinary type `A` Hecke algebra and its Specht conventions. FockSpaceCrystals supplies the
 affine type `A` residue datum and Fock crystal. SymmetricGroupBranchingAndEquivalences consumes the
 characteristic-`p` specialization; CategoricalKacMoodyActions consumes induction,
 restriction and the KLR grading.
@@ -106,7 +106,7 @@ shifts and the action of homogeneous generators. Prove that forgetting the
 grading gives the ordinary cyclotomic Specht modules. For level one and
 `ξ = 1` in characteristic `p`, compare the quotient with `k[𝔖_n]`, its
 Jucys–Murphy elements and its Specht modules. *Needs:* Layers 0–3;
-TypeAHeckeAlgebras and SchurWeyl Specht conventions; KacMoodyPartII Layer 4.
+TypeAHeckeAlgebras and SchurWeyl Specht conventions; FockSpaceCrystals Layers 0–1.
 
 **Check.** For `ℓ = 1`, `ξ = 1`, `n = 2` and characteristic `2`, the image of
 the transposition still squares to one, while `k[𝔖_2]` is not semisimple;
@@ -128,9 +128,9 @@ CategoricalKacMoodyActions owns the 2-category and categorification theorems.
 Layer 1 supplies the finite type `A` Hecke basis and Specht conventions. Its
 parameter `Q = q²` is translated to this roadmap's `ξ` before using generators.
 
-### From KacMoodyPartII
+### From FockSpaceCrystals
 
-Layer 4 supplies residue combinatorics and the affine Fock crystal, with the
+Layers 0–1 supply residue combinatorics and the affine Fock crystal, with the
 same multicharge and quiver orientation.
 
 ### From KLRAlgebras
