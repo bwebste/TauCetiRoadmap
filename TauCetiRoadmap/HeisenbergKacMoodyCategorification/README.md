@@ -1,0 +1,521 @@
+# Roadmap: from Heisenberg to Kac–Moody categorification
+
+**Summary.** Over an algebraically closed field, a degenerate or quantum Heisenberg action on a
+locally finite abelian or Schurian category gives a type `A` Kac–Moody action. The dot on the
+creation functor `E` determines the Dynkin diagram. Its eigenvalues occur in orbits under addition
+by one, or multiplication by `q²` in the quantum case. Its generalized eigenspaces give the
+Chevalley functors `E_i`, their adjoints give `F_i`, and the action of closed diagrams determines
+the weight subcategories. The resulting dots are nilpotent on finitely generated objects. The
+formulas also determine the second adjunction and recover its bubble series one eigenvalue at a time.
+
+The two actions have isomorphic generalized cyclotomic quotients. Over a finite-dimensional
+commutative local algebra, a pair of monic polynomials specifies the Heisenberg quotient. Factoring
+their reductions by eigenvalue and lifting the factors gives the Kac–Moody quotient. In the quantum
+case the constant terms are units and one specifies a square root of their ratio. Setting the second
+polynomial equal to `1` recovers the cyclotomic Hecke–KLR isomorphism. Conversely a nilpotent
+action for this Dynkin diagram gives a Heisenberg action when its weight categories have common
+central charge and finitely many colours act on each finitely generated object. The quantum
+normalization requires a compatible central square root.
+
+For symmetric groups and cyclotomic Hecke algebras this gives the branching crystal on simple
+modules, with induction raising a lowest-weight vector. For rational representations of `GL_n` in
+positive characteristic and for its Frobenius kernels, the simple-module crystals are described by
+tensor products of explicit crystals on the integers and on the integers modulo `p^r`.
+
+HeisenbergCategories supplies the Heisenberg presentations and quotients.
+TwoKacMoodyAlgebras supplies the Kac–Moody 2-category, and AbelianKacMoodyCategorifications
+supplies its abelian actions, crystals and universal quotients. BrundanKleshchevIsomorphism
+supplies the affine and cyclotomic comparisons on strands. FockSpacesAndUglovCanonicalBases
+provides the multipartition model for the branching crystals.
+
+Layer 0 lifts polynomial factorizations. Layer 1 splits the functors and weights. Layer 2 constructs
+the induced action (Theorem A). Layer 3 computes the second adjunction and bubble series. Layer 4
+identifies the quotients (Theorem B). Layer 5 constructs the converse action. Layer 6 computes the
+symmetric-group, general-linear-group, Frobenius-kernel and cyclotomic Hecke examples.
+
+## Conventions
+
+- **Field and parameters.** `k` is an algebraically closed field and `κ ∈ ℤ` is the central charge.
+  In the degenerate case `z = 0`. In the quantum case choose `q ∈ kˣ` with `z = q − q⁻¹ ≠ 0` and use
+  HeisenbergCategories' category over `k[t,t⁻¹]`, regarded as `k`-linear. Its action specifies a unit
+  `t_R` of the centre of the module category commuting with `E` and `F`.
+- **Shifts.** Write `i^± = i ± 1` in the degenerate case and `i^± = q^(±2)i` in the quantum case.
+  A shift-stable `I`, contained in `kˣ` in the quantum case, has arrows `i → i⁺`. Write `p` for
+  `char(k)` in the degenerate case and for the multiplicative order of `q²` in the quantum case,
+  using `p = 0` for infinite order. Each component is a doubly infinite chain when `p = 0` and a
+  cycle of length `p ≥ 2` otherwise. Use the Cartan matrix, KLR parameters and weight lattice
+  `X = ⊕_i ℤΛ_i` for this quiver in AbelianKacMoodyCategorifications. The notation `sl′_I` uses the
+  derived affine algebra on a finite cycle.
+- **Presentations.** BSW-HKM denotes Brundan–Savage–Webster, *Heisenberg and Kac–Moody
+  categorification*. BSW-up denotes their *An update on Heisenberg and Kac–Moody categorification*.
+  A Heisenberg categorification is a locally finite abelian or Schurian `k`-linear category `R`
+  with a strict `k`-linear monoidal functor `Heis_κ → End_k(R)`. Use the short presentations,
+  including the additional quantum relation after BSW-HKM (3.34). Use the BSW-up §2 normalization
+  of the Kac–Moody leftward adjunction on every weight lattice. Throughout, `O_V` is the **monic**
+  counterclockwise Heisenberg bubble series of BSW-HKM (4.10). In the update's diagram conventions
+  its two unscaled oriented series are `O_V` and `−O_V⁻¹` in the degenerate case, and
+  `t_V z⁻¹ O_V` and `−t_V⁻¹ z⁻¹ O_V⁻¹` in the quantum case.
+
+## Layer 0: Hensel's lemma for monic polynomials (HKC0)
+
+Let `Z` be a finite-dimensional commutative local `k`-algebra with maximal ideal `J`, so `Z/J = k`.
+
+- **Lemma** (BSW-HKM Lemma 2.2). Let `I ⊂ Z` be an ideal with `I² = 0` and `Z̄ = Z/I`. (1) A lift
+  `f̂` of a monic `f̄ ∈ Z̄[u]` factors uniquely as `f q` with `f` a monic lift of the same degree and
+  `q ∈ 1 + I[u]`. (2) A coprime monic factorization `f̄ = ḡ h̄` lifts to `f = g h` with `g, h`
+  monic. (3) This lift is unique.
+- **Corollaries** (BSW-HKM Corollaries 2.3, 2.4). Coprime monic factorizations over `k` lift
+  uniquely to monic factorizations over `Z`. If `i` has multiplicity `p_i` as a root of the reduction
+  `f̄`, there are unique monic `f_i(u) ∈ u^(p_i) + J[u]` with `f(u) = Π_i f_i(u − i)`.
+
+For the coprime factorization step apply `Ideal.existsUnique_monic_mul_eq` from
+`TauCeti.RingTheory.Henselian.Factorization` to the nilpotent ideal. For a unit `c ∈ Zˣ` and
+`2 ∈ kˣ`, use `TauCeti.HenselianLocalRing.exists_pow_eq_of_residue_pow_eq` at exponent two to
+lift a prescribed residue square root. Two lifts `a,b` agree since `a+b` is a unit and
+`(a+b)(a−b)=0`. [Mathlib's Henselian local rings](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Henselian.html#HenselianLocalRing)
+
+*Needs:* Mathlib `Polynomial`, `IsCoprime`, `HenselianLocalRing` and Artinian local rings;
+Tau Ceti `Ideal.existsUnique_monic_mul_eq` and `TauCeti.HenselianLocalRing.exists_pow_eq_of_residue_pow_eq`.
+
+**Check.** For `Z = k[ε]/(ε²)` and `f(u) = u² − ε`, the reduction is `u²` with the single root
+`0`, so `f_0(u) = u² − ε`. A factorization of `u² − ε` into linear factors over `Z` would need a
+square root of `ε`, which `Z` lacks.
+
+## Layer 1: eigenfunctors, spectrum and weights (HKC1)
+
+### 1.1 Eigenfunctors and power-series dots
+
+Let `R` be a Heisenberg categorification of central charge `κ`. Its functors `E,F` are biadjoint and
+hence sweet. For finitely generated `V`, let `m_V(u), n_V(u)` be the monic minimal polynomials of
+the dots on `EV, FV`, with minimal polynomial `1` on the zero object. Use the Chinese remainder
+idempotents to construct the generalized eigenspaces `E_i V, F_i V`, their inclusions and
+projections, both induced adjunctions and the projected crossings (BSW-HKM §4.1). On a Schurian
+object extend the construction along the directed union of its finitely generated subobjects.
+
+Evaluate any series in `k[[x_1−i_1,…,x_d−i_d]]` on a word of projected strands, first on finitely
+generated objects, where a finite truncation suffices, then by naturality on all objects.
+Prove BSW-HKM Lemmas 4.1–4.2. A crossing vanishes between different multisets of two eigenvalues.
+For `i ≠ j` the two dot differences in (4.7)–(4.8) that have nonzero constant terms in the
+indicated expansions are units.
+
+*Needs:* HeisenbergCategories §§1.1–1.2, Layer 2; AbelianKacMoodyCategorifications §§0.1–0.2.
+
+### 1.2 Bubbles, spectrum and weight spaces
+
+For any `V` the coefficients of `O_V(u)` lie in `Z(End V)`. If a monic `f(u)` with coefficients in
+that centre kills the dot on `EV`, then `g(u) = O_V(u) f(u)` is monic of degree `deg f + κ`
+and kills the dot on `FV`. Prove the dual implication and, in the quantum case, `f(0) = t_V²g(0)`.
+For a simple `L` this gives `O_L = n_L/m_L`. For any simple subquotient `K` of `E_i L` the bubble
+slide gives `O_K(u) = O_L(u)(u−i)²/((u−i⁺)(u−i⁻))` (BSW-HKM Lemmas 4.3–4.5).
+
+The spectrum `I = {i : E_i ≠ 0} = {i : F_i ≠ 0}` is the union of the roots of `m_L` over all
+simples. It is closed under `i ↦ i^±`, and every quantum eigenvalue is a unit (BSW-HKM Lemma 4.6).
+Define `ε_i(L), φ_i(L)` to be the multiplicities of `i` in `m_L, n_L`, respectively. Then
+`⟨h_i,wt(L)⟩ = ord_i O_L = φ_i(L)−ε_i(L)`. Define `R_λ` by requiring every simple subquotient
+to have weight `λ`. Distinct weights give distinct central characters, so
+`R = ⊕_λ R_λ` in the locally finite abelian case and `R = ∏_λ R_λ` in the Schurian case.
+The functors `E_i,F_i` shift the weight by `+α_i,−α_i` (BSW-HKM (4.13)–(4.14), Lemma 4.7).
+
+*Needs:* §1.1; HeisenbergCategories §1.2, Layer 2; AbelianKacMoodyCategorifications §0.2.
+
+**Check.** At the vacuum of the symmetric-group tower, `E L(∅) = k` with dot zero and
+`F L(∅) = 0`. Thus `m_∅ = u`, `n_∅ = 1` and `O_∅ = u⁻¹`, giving `wt(∅) = −Λ_0`.
+
+## Layer 2: Theorem A (HKC2)
+
+### 2.1 The inversion maps
+
+For `i ≠ j` the sideways crossings give inverse isomorphisms `E_i F_j ≅ F_j E_i`. For
+`h = ⟨h_i,λ⟩ ≤ 0`, the matrix of BSW-HKM (4.15), formed from the projected crossing and coloured
+cups, is an isomorphism `E_i F_i|_(R_λ) ⊕ Id^(⊕(−h)) ≅ F_i E_i|_(R_λ)`. Reduce the verification to
+simples using sweetness and the Chinese remainder idempotents of the dot algebras acting on `EL`
+and `FL`. For `h ≥ 0` the cap matrix gives `E_i F_i|_(R_λ) ≅ F_i E_i|_(R_λ) ⊕ Id^(⊕h)`.
+Deduce it at `−λ` in the opposite category through the Heisenberg symmetry `Ω`, inverting the
+quantum parameter `t` (BSW-HKM Lemmas 4.8–4.10).
+
+*Needs:* §§1.1–1.2; HeisenbergCategories §1.2, Layer 2; AbelianKacMoodyCategorifications §0.2.
+
+### 2.2 The induced action and the inverse generator formulas
+
+**Theorem A** (BSW-HKM Theorem 4.11, BSW-up Theorems 4.2 and 8.2). There is a unique
+2-representation with weight categories `R_λ`, Chevalley functors `E_i,F_i`, and the prescribed
+formulas for the upward dots and crossings and rightward cup and cap. On an upward `i`-strand the
+KLR dot is `x−i` in the degenerate case and `x/i−1` in the quantum case. Use the normalization of
+crossings in the stated theorems, including equal colours and the two-cycle case. Verify the KLR
+relations in the completions and the inversion relations using §2.1. Rearrange the same formulas
+to express the Heisenberg generators on the projected strands in terms of the Kac–Moody generators,
+as in BSW-HKM Theorem 5.22.
+
+The dots on finitely generated objects are nilpotent and each such object uses finitely many
+colours. The functors and the functions `ε_i,φ_i,wt` of the induced categorification agree with
+Layer 1. For an irreducible `L` the maps `k[u]/(m_L) → End(EL)` and `k[u]/(n_L) → End(FL)` are
+isomorphisms (BSW-HKM Remark 5.4). In a Schurian category the sums of eigenfunctors on arbitrary
+objects are evaluated in each idempotent component, using the adjunctions.
+
+*Needs:* §2.1; BrundanKleshchevIsomorphism §2.1; TwoKacMoodyAlgebras §§1.2–1.4, §3.1;
+AbelianKacMoodyCategorifications §§1.1–1.2, §2.1.
+
+### 2.3 Computing the spectrum from a generator
+
+If `P` is finitely generated and the words in `E,F` applied to `P` form a generating family, then
+`I` is the union of the shift-orbits of the roots of **both** `m_P` and `n_P`. Once Theorem A is
+available, any colour outside those orbits commutes past the generating words in the other colours
+and kills `P`. This proves the degenerate generator test of BSW-up Lemma 5.1 and its quantum
+counterpart.
+
+*Needs:* §2.2.
+
+## Layer 3: the second adjunction and bubbles (HKC3)
+
+### 3.1 Leftward caps, cups and crossings
+
+Construct the internal bubbles of BSW-up §§7–8. Use the projected-crossing identities of BSW-up
+Lemma 4.1 with `R(x,y) = 1−(x−y)⁻²` on the indicated distinct-eigenvalue components. The
+Heisenberg leftward cap and cup between colours `i,j` vanish unless `i=j`. On the diagonal they
+are the Kac–Moody cap and cup composed with the internal bubbles as in (7.9) and (8.27).
+Prove these formulas and the product formulas (7.10) and (8.28) for the two oriented bubble series,
+including their scalar factors (BSW-up Theorems 7.1 and 8.3). Prove that the two internal bubbles
+of Corollary 7.3 are inverses and derive the leftward crossing formulas (7.29)–(7.30) of
+Corollary 7.2 in the degenerate case. In the quantum case obtain the rotated crossings by taking
+mates using the two adjunctions.
+
+*Needs:* §2.2; AbelianKacMoodyCategorifications §1.2.
+
+### 3.2 Recovering each coloured bubble series
+
+Let `Z` be as in Layer 0 and `J` its maximal ideal. For a ratio of monic polynomials over `Z` whose
+reductions split, prove the unique factorization into finitely many translated factors `A_i(u−i)`
+supported at their respective residue roots. Here `A_i(v)` is a quotient of monic polynomials
+reducing to powers of `v`, with the difference of their degrees equal to `h_i`, the zero or pole
+order of the *reduced ratio* at `i`. In particular `A_i(v) ∈ v^h_i (1 + v⁻¹J[v⁻¹])`. Factor the
+numerator and denominator by Layer 0 and use the disjoint poles to prove uniqueness, successively
+modulo the powers of `J`. A factor with `h_i=0` can still carry a nontrivial nilpotent coefficient.
+
+On each finitely generated indecomposable `V ∈ R_λ` take `Z = Z(End V)`. The normalized
+Heisenberg series is rational and each coloured series has poles only at the origin of its own
+dot coordinate, since a power of the nilpotent coloured dot is an annihilator. Recover each
+coloured series by the preceding factorization, with `h_i = ⟨h_i,λ⟩`. In the quantum case use the
+coordinate `u/i−1` and the leading factor `i^h_i` from (8.28). Extend the identities to the centre
+of `R_λ` by direct sums and filtered colimits (BSW-up Lemmas 7.5–7.6 and Theorem 7.7).
+
+*Needs:* §3.1; Layer 0; AbelianKacMoodyCategorifications §§0.1–0.2, §1.2.
+
+**Check.** In `k[ε]/(ε²)` the two factors `1+ε/u` and `1−ε/u` multiply to one. Calling the second
+one `A_1(u−1)` would give `A_1(v)=1−ε/(v+1)`, which has its pole at `v=−1`. Its expansion at
+infinity alone would fail to distinguish this spurious factorization from the two unit factors.
+
+## Layer 4: Theorem B (HKC4)
+
+### 4.1 Matching the cyclotomic data and the vacuum
+
+Fix a finite-dimensional commutative local `k`-algebra `Z` and monic `m,n ∈ Z[u]`. The central
+charge is the integer `κ = deg n − deg m`. In the quantum case `m(0),n(0)` are units and the data
+include `t ∈ Zˣ` with `t² = m(0)/n(0)`. A chosen residue square root lifts uniquely if `2 ∈ kˣ`.
+
+Let `I` be the union of the shift-orbits of the roots of `m̄, n̄`. Their multiplicities `a_i,b_i`
+give `μ = Σ a_i Λ_i` and `ν = Σ b_i Λ_i`. In the degenerate case factor
+`m(u) = ∏_i μ_i(u−i)` and `n(u) = ∏_i ν_i(u−i)`. In the quantum case the factors are
+`i^a_i μ_i(u/i−1)` and `i^b_i ν_i(u/i−1)`. The factors `μ_i(v),ν_i(v)` are monic lifts of
+`v^a_i,v^b_i` (BSW-HKM (5.29)–(5.30)).
+
+In the category of locally finite-dimensional right `H_Z(m|n)`-modules, the vacuum
+`P = 1_∅ H_Z(m|n)` has normalized bubble series `n/m`, lies in **weight** `ν−μ`, and generates
+under words in `E,F`. Its spectrum under those words is `I`. Prove
+`End(E_i P) ≅ Z[v]/(μ_i)`, `End(F_i P) ≅ Z[v]/(ν_i)` and `O_(P,i) = ν_i/μ_i` by the cyclotomic
+corner maps, Chinese remainders and the bubble identities (BSW-HKM Lemmas 5.17–5.18).
+
+*Needs:* Layer 0; §§2.2–2.3, §3.2; HeisenbergCategories §§4.1–4.2.
+
+**Check.** In characteristic two take `Z=k[ε]/(ε²)`, `m=u−(1+ε)` and `n=1`. Their constant terms
+are units. Every square in `Z` belongs to `k`, so this pair admits no quantum parameter `t` in `Z`.
+
+### 4.2 The isomorphism of generalized cyclotomic quotients
+
+Refine the local units of `H_Z(m|n)` by splitting each word in `E,F` into words in the generalized
+eigenfunctors, with `GP` of weight `ν−μ+wt(G)`. **Theorem B** (BSW-HKM Theorem 5.19). There is
+a unique isomorphism of locally unital `Z`-algebras `θ : H_Z(μ|ν) → H_Z(m|n)` carrying each word
+idempotent to the corresponding refined idempotent and acting on upward dots and crossings and
+rightward cups and caps by Theorem A. Construct it by the universal property at `P`. For the
+corner on all upward words of length `d`, prove surjectivity using the inverse generator formulas.
+Compare the Kac–Moody upper dimension bound with the exact Heisenberg dimension
+`(deg m)^d d! dim_k Z` to get injectivity there. Extend to mixed words by biadjunction and the
+inversion isomorphisms. Restriction along `θ` is a strongly equivariant equivalence on the
+locally finite-dimensional module categories (BSW-HKM Corollary 5.20).
+
+*Needs:* §4.1; §2.2; AbelianKacMoodyCategorifications §3.2; HeisenbergCategories §4.2.
+
+### 4.3 The ordinary cyclotomic corner
+
+For the constant polynomial `n(u)=1` take the corner on `E^d` in §4.2. This gives
+`H^μ_d(Z) ≅ H^m_d(Z)` (BSW-HKM Remark 5.21). For `Z=k` compare the cyclotomic Brundan–Kleshchev
+isomorphism after matching the additive or multiplicative dot coordinate on each summand and
+translating the KLR polynomials. On a single edge the two `Q_ij` differ by a sign. With fixed dot
+coordinates negate the forward crossing on each single edge, keeping its reverse fixed. For all
+pairs, including two-cycles, use the normalized crossing units of the two presentations. Compare
+both maps on the residue idempotents and generators and prove compatibility with the strand
+embedding from `d` to `d+1`.
+
+*Needs:* §4.2; BrundanKleshchevIsomorphism §§3.1–3.2.
+
+**Check.** With `m=u`, `n=1`, `Z=k` in the degenerate case, `μ=Λ_0`, `ν=0` and `κ=−1`.
+In rank two both corners have dimension two and the Hecke corner is `kS_2`.
+
+## Layer 5: Kac–Moody to Heisenberg (HKC5)
+
+Let `I` be closed under the shifts, with `0 ∉ I` in the quantum case. Let `(R_λ)` be a nilpotent
+locally finite abelian or Schurian action of `sl′_I` with finitely many colours acting on each
+finitely generated object and `Σ_i ⟨h_i,λ⟩ = κ` whenever `R_λ ≠ 0`.
+Form `R = ⊕_λ R_λ` in the locally finite abelian case and `R = ∏_λ R_λ` in the Schurian
+case. For a finitely generated indecomposable `V ∈ R_λ`, multiply its normalized coloured bubble
+series in the coordinates of §4.1, with the indicated leading factors. Write the resulting monic
+rational function as `n_V(u)/m_V(u)`. In the quantum case its value at zero is a unit. Fix a
+central automorphism `t_R` of the identity, commuting with `E_i,F_i`, such that
+`t_V² = m_V(0)/n_V(0)` on these objects. When `2 ∈ kˣ`, choose one square root for each residue
+scalar `∏_i (−i)^(−⟨h_i,λ⟩)`. This scalar is unchanged by every root shift since
+`i⁺i⁻ = i²`. Lift the chosen roots by Layer 0, and check naturality and compatibility with
+`E_i,F_i` on the cyclic quotients as in BSW-HKM Theorem 5.22. In characteristic two the
+compatible lift is part of the quantum data.
+
+**Theorem** (BSW-HKM Theorem 5.22). There is a unique Heisenberg action with this normalization,
+`E = ⊕_i E_i`, `F = ⊕_i F_i`, and the prescribed generator formulas. On the `i`-summand the
+Heisenberg dot is `i+y` or `i(1+y)` respectively. For a Schurian category the sums exist on each
+finitely generated object. On an arbitrary object, test their local finite-dimensionality by
+adjunction against finitely generated projectives and extend by filtered colimits.
+Verify the defining relations on the cyclic examples of §4.2 using the universal property, and
+prove the product formulas for the bubbles. Applying Theorem A returns the original Kac–Moody
+action on its active colours. Starting from a Heisenberg action recovers it with its original
+central parameter.
+
+*Needs:* Layer 0; §§2.1–2.2, §§4.1–4.2; AbelianKacMoodyCategorifications §§0.1–0.2, §1.2, §3.2;
+TwoKacMoodyAlgebras §4.1.
+
+**Check.** In characteristic two let `q²` have order three. Base change the ordinary level-one
+cyclotomic KLR action at vertex `1` to `Z=k[ε]/(ε²)` and translate every dot by `ε`. The KLR
+polynomials depend only on dot differences, and the dot powers in the inversion maps undergo a
+unitriangular change of basis. The translated dots are still nilpotent. For the vacuum projective
+`P`, `End(P)=Z`, `FP=0` and the translated dot on `E₁P` is `ε`. The prescribed quantum dot is
+`1+ε`, so §1.2 with `m(u)=u−(1+ε)` forces `t_P²=1+ε`, which has no solution in `Z`.
+
+## Layer 6: examples (HKC6)
+
+### 6.1 Symmetric groups
+
+On `⊕_(d≥0) kS_d-mod^fd`, induction `E` and restriction `F` give a degenerate Heisenberg action
+of charge `−1`. The dot on induction is right multiplication by `x_(d+1) = Σ_(a≤d) (a,d+1)` on
+the induction bimodule. The crossing is right multiplication by `(d+1,d+2)`. Verify the Mackey
+inversion `FE ≅ EF ⊕ Id` using the explicit coset bases of BSW-up §5. The rank-zero simple is
+a generator of weight `−Λ_0`, and §2.3 computes the spectrum as the image of `ℤ` in `k`.
+
+With the tower rank retained, prove `ℂ ⊗ G₀ ≅ V(−Λ_0)`. In characteristic zero count the simples by
+split semisimplicity and the conjugacy classes of each cycle type. In characteristic `p>0` use
+the count by `p`-regular partitions. Compare these counts with the rank dimensions of the level-one
+model (BSW-up §5). The Berenstein–Kazhdan comparison of perfect bases, with the vacua identified,
+gives the lowest-weight crystal `B(−Λ_0)`. On partitions the residue of a box in row `r` and column
+`c` is `c−r`. In characteristic zero this is Young's lattice
+with content-labelled edges. In characteristic `p>0` use the level-one Fock crystal on
+`p`-regular partitions. Induction adds a box and raises the categorical weight, so it is
+`ẽ_i` on simples and `f̃_i` in Fock space. Restriction exchanges the other two operators.
+
+At fixed `d`, identify the nonzero weight categories with the blocks using residue contents and
+Nakayama's theorem. Across all ranks, keep `d` with the derived affine weight, or equivalently
+use BSW-up §5's lift by the null root. In characteristic `p`, adding a rim `p`-hook changes the
+rank by `p` while leaving the derived weight unchanged. The comparison of the resulting branching
+labels with James's polytabloid labels uses the classical modular branching rule in
+SymmetricGroupBranchingAndEquivalences Layer 0.
+
+*Needs:* §§2.2–2.3; AbelianKacMoodyCategorifications §§2.1–2.2, §3.1; SymmetricGroupBlocks
+§§1.2–1.3, §§2.1–2.2, §2.4; FockSpacesAndUglovCanonicalBases §§1.2–1.3.
+
+**Check.** In characteristic two the only `2`-regular partition of `2` is `(2)`. It gives the
+unique simple `kS_2`-module. Its rank distinguishes its block from the rank-zero block although
+both have derived weight `−Λ_0`.
+
+### 6.2 Rational representations of `GL_n`
+
+Let `n≥1`, let `p=char(k)>0`, and take the diagonal torus `T` and upper triangular Borel `B` in
+`G=GL_n`. Write `ρ=−Σ_j(j−1)δ_j` and `λ_j=(λ+ρ,δ_j)`, so `λ_1>⋯>λ_n` for a dominant weight.
+On finite-dimensional rational modules take `E=V⊗−` and `F=V*⊗−` for the natural representation.
+The upward dot acts by `Ω=Σ_(a,b) e_ab⊗e_ba`, and the upward crossing flips the two copies of `V`.
+Verify the Heisenberg relations at central charge zero. Taking the adjoint mate gives the downward
+dot `−Ω−n Id` on `V*⊗−`, with `Ω` evaluated in the dual representation on its first factor.
+
+Compute the Weyl filtration of each residue functor (BSW-up Lemma 6.1, using the mate for `F`).
+The sections of `E_i Δ(λ)` are `Δ(λ+δ_j)` for the dominant additions with `λ_j ≡ i (mod p)`.
+The sections of `F_i Δ(λ)` are `Δ(λ−δ_j)` for the dominant removals with `λ_j−1 ≡ i (mod p)`.
+Each occurs once. Obtain the ordinary filtration by tensoring a Weyl module with `V` or `V*` and
+project using the Casimir eigenvalues. This identifies the spectrum as `ℤ/p`.
+
+Compute the heads and socles of these functors on the simples `L(λ)` to identify their actual
+labels with the tensor product rule (BSW-up Theorem 6.3, Remark 6.2). On `ℤ` one has
+`ẽ_i(j)=j+1` when `j≡i` and `f̃_i(j)=j−1` when `j−1≡i`. Use Kashiwara's tensor rule in the order
+`λ_1 ⊗ ⋯ ⊗ λ_n`. Reading left to right, enter `+` for `λ_j≡i` and `−` for `λ_j−1≡i`,
+omit the other entries and cancel consecutive `−+` pairs. The rightmost surviving `+` raises its
+coordinate and the leftmost surviving `−` lowers its coordinate. The dominant tuples form a union
+of connected components.
+
+*Needs:* §2.2; AbelianKacMoodyCategorifications §§2.1–2.2; KacMoodyPartII §0.3; ReductiveGroups
+§9C, §10A, §10B; LanglandsParameterStacks §4.1.
+
+**Check.** For `GL_1` in characteristic five, `E_0 k_0=k_1` and adjunction gives `F_0 k_1=k_0`.
+The raw Casimir on `V*⊗k_1` is `−1` while the downward dot is `−(−1)−1=0`.
+
+### 6.3 Frobenius kernels
+
+For `r≥1` let `G_r=ker(Frob^r)`, `B_r=B∩G_r` and `T_r=T∩G_r`. For
+`λ̄∈X(T_r)=X(T)/p^r X(T)`, inflate its character to `B_r` and form the baby Verma module
+`Z_r(λ̄)=Dist(G_r) ⊗_(Dist(B_r)) k_λ̄`. Use the triangular PBW basis to prove
+`dim Z_r(λ̄)=p^(r n(n−1)/2)`. Prove that its head `L_r(λ̄)` is simple, that these heads exhaust the
+simples without repetition, and that the restriction of `L(λ)` is `L_r(λ̄)` for a
+`p^r`-restricted dominant lift (Jantzen II.3.15, II.9). In the shifted coordinates of §6.2 this
+means `1 ≤ λ_j−λ_(j+1) ≤ p^r`.
+
+Use `V,V*`, the tensor flip and the same upward dot and its mate on finite-dimensional
+`Dist(G_r)`-modules. Prove the charge-zero relations and compatibility with restriction from `G`.
+The spectrum is `ℤ/p`. The analogue of the two filtrations of §6.2 for `Z_r(λ̄)` allows every
+addition and removal having the indicated residue, using shifted coordinates modulo `p^r`
+(BSW-up Lemma 6.4). Reduction of a restricted dominant lift intertwines the head and socle
+operators. Deduce BSW-up Theorem 6.5: the crystal is the `n`-fold tensor product of the crystal on
+`ℤ/p^r` with the step rules of §6.2 interpreted cyclically.
+
+*Needs:* §6.2; AbelianKacMoodyCategorifications §2.1; ReductiveGroups §9C, §10B.
+
+### 6.4 Cyclotomic Hecke algebras
+
+Let `m(u)∈k[u]` be monic of degree `ℓ`. In the quantum case require `m(0)≠0`, take the Hecke
+parameter `ξ=q²` and choose `t²=m(0)`. Equip `⊕_(d≥0) H_d^m-mod^fd` with the Heisenberg action
+of charge `−ℓ` by induction and restriction. For `n(u)=1` the **additive Karoubi envelope** of the
+Heisenberg quotient is equivalent to the tower of projectives. Transport the action to finite
+modules using its induction and restriction bimodules (Brundan Theorem 1.7 in positive level in the
+degenerate case, BSW-qH Theorem 9.5 and Remark 9.6 with second polynomial `1` in the quantum
+case, BSW-HKM Remark 5.16). Identify right- and left-module
+conventions by the anti-involution fixing the Hecke generators. For `ℓ=0` only rank zero survives.
+
+The spectrum is the union of the full shift-orbits of the roots. For `a∈I` let `m_a` be the root
+multiplicity and put `μ=Σ_a m_a Λ_a`. By §§4.2–4.3 the vacuum has weight `−μ` and the residue
+functors agree with cyclotomic KLR induction and restriction. Prove that the simples carry
+`B(−μ)`. Keep the strand-content grading, so that the degree-zero category is `k-mod^fd`. Use
+cyclotomic categorification on projectives, identifying shifts at grading parameter one via
+the graded lifts of indecomposable projectives. Use the degreewise pairing
+`([P],[L]) ↦ dim Hom(P,L)` to identify `ℂ ⊗ G₀` with the contravariant restricted dual of
+`V(−μ)`, hence with `V(−μ)`. For an infinite chain, take the union of the finite intervals of
+colours containing the charge and the words being compared. Identify the simple and crystal bases
+by the perfect-basis theorem at the common vacuum.
+
+For each orbit choose an origin `a` and an ordered list of integral charges `s_j` for its roots,
+with repetitions. Thus the roots are `a+s_j` or `a q^(2s_j)`. For a finite orbit use the
+empty-multipartition component for these charges modulo the orbit length, retaining the chosen
+integer lifts for the good-node order. For an infinite orbit use the integer-content crystal.
+For several orbits take the Cartesian product of the components, with each colour acting in its
+own factor. The vacuum-preserving label sends categorical induction to adding the Fock good node
+and restriction to removing it, as in §6.1. This identifies the heads and socles for residue
+branching. The labelling depends on the chosen charges through its multipartition realization.
+
+*Needs:* §§4.2–4.3; HeisenbergCategories §3.2, §4.2; AbelianKacMoodyCategorifications §§2.1–2.2, §3.1;
+TwoKacMoodyAlgebras §4.1; BrundanKleshchevIsomorphism §3.2; FockSpacesAndUglovCanonicalBases §§1.2–1.3.
+
+**Checks.** For `m=u(u−1)` in the degenerate case in characteristic zero, the one-strand algebra
+is `k×k`. Its two simples have colours `0,1`, matching the two distinct first moves at charge
+`(0,1)`. For `m=u²` the one-strand algebra instead has one simple, of colour zero, and the empty
+bipartition has only one good `0`-arrow at charge `(0,0)`.
+
+## Downstream consumers
+
+- **SymmetricGroupBranchingAndEquivalences** compares the action of §6.1 with the cyclotomic KLR
+  action on the symmetric-group tower and compares its crystal labels with James's simple modules.
+- **AffineCategoricalBlocks** applies its Scopes and RoCK criteria to the type `A` categorifications
+  of cyclotomic Hecke algebras, `Rep(GL_n)` and `Rep(G_r)`.
+
+## Scope and ownership
+
+This roadmap owns the eigenfunctor decomposition of a Heisenberg module category, Theorem A in
+both forms, the explicit second adjunction and bubble formulas, Theorem B and its comparison with
+the Brundan–Kleshchev isomorphism, the converse theorem, and the four families of examples, including
+baby Verma modules for `G_r`.
+
+HeisenbergCategories owns the Heisenberg categories and their quotients.
+AbelianKacMoodyCategorifications owns the abelian theory of Kac–Moody categorifications, their
+crystals and their generalized cyclotomic quotients. BrundanKleshchevIsomorphism owns the
+cyclotomic isomorphism. SymmetricGroupBlocks and SymmetricGroupBranchingAndEquivalences own the
+classical symmetric group theory. Category `O` for `gl_n` and `gl_(m|n)`, `U_q(gl_n)` at roots of
+unity, restricted enveloping algebras, rational Cherednik algebras, and the Deligne categories
+`Rep GL_d` as generalized cyclotomic quotients are further examples of BSW-HKM §1. They are
+outside this roadmap. So are the Brauer and iquantum analogues.
+
+## Exact supplier contracts
+
+### From HeisenbergCategories
+
+The two presentations, symmetries and oriented bubble series come from §§1.1–1.2 and Layer 2.
+Section 3.2 supplies the induction and restriction actions on cyclotomic Hecke towers.
+Sections 4.1–4.2 give the quotients `H_Z(m|n)`, their vacuum and upward-word endomorphism
+algebras, and the comparison of the ordinary cyclotomic projective tower with the Karoubi envelope.
+
+### From AbelianKacMoodyCategorifications
+
+Sections 0.1–0.2 supply the two finiteness regimes, blocks and the criterion for a transformation
+of sweet functors to be invertible. Sections 1.1–1.2 give the action, its type `A` normalization
+and its bubble series. Sections 2.1–2.2 give the simple strings, their normal crystal and the
+perfect basis. Section 3.1 transports the action between weight lattices. Section 3.2 constructs
+`H_Z(μ|ν)` with its universal property and the upper bound on upward-word corners.
+
+### From TwoKacMoodyAlgebras
+
+Sections 1.2–1.4 and 3.1 supply the Kac–Moody 2-category, Brundan's presentation theorem and
+2-representations. Section 4.1 identifies the split Grothendieck group of cyclotomic KLR
+projectives with the lowest-weight module. Use the weight cover and the finite colour intervals
+described in §6.4 for the derived affine and infinite-chain cases. [Roadmap PR #4043](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4043)
+
+### From BrundanKleshchevIsomorphism
+
+Section 2.1 gives the spectral completion and the dot and crossing formulas. Sections 3.1–3.2 give
+the field-valued cyclotomic isomorphism, the tower embeddings and the componentwise Morita equivalence.
+
+### From SymmetricGroupBlocks
+
+Sections 1.2–1.3 give the James labels and count of simples. Sections 2.1–2.2 and 2.4 give the
+additive Jucys–Murphy elements, the core block idempotents and residue weights at fixed rank.
+
+### From FockSpacesAndUglovCanonicalBases
+
+Sections 1.2–1.3 supply the vacuum component and good-node operators for a finite cycle and for
+an integer-content chain, including the level-one partition conventions.
+
+### From KacMoodyPartII
+
+Section 0.3 gives the abstract crystal tensor product with Kashiwara's tie convention.
+
+### From ReductiveGroups
+
+Section 9C gives `Dist(GL_n)` and the triangular bases for the Frobenius kernel distributions.
+Sections 10A–10B give rational representations, integral torus weights and Weyl modules with
+their simple heads.
+
+### From LanglandsParameterStacks
+
+Section 4.1 gives tensor stability of good filtrations and hence, by duality, of Weyl filtrations.
+
+## References
+
+- J. Brundan, *On the definition of Heisenberg category*, Algebr. Comb. 1 (2018), 523–544.
+  [DOI](https://doi.org/10.5802/alco.26)
+- J. Brundan, A. Savage and B. Webster, *On the definition of quantum Heisenberg category*
+  (BSW-qH), Algebra Number Theory 14 (2020), 275–321. [Corrected text, arXiv:1812.04779v3](https://arxiv.org/abs/1812.04779v3)
+- J. Brundan, A. Savage and B. Webster, *Heisenberg and Kac–Moody categorification*, Selecta
+  Math. 26 (2020), Paper 74, [arXiv:1907.11988](https://arxiv.org/abs/1907.11988).
+- J. Brundan, A. Savage and B. Webster, *An update on Heisenberg and Kac–Moody categorification*,
+  J. Pure Appl. Algebra 230 (2026), 108315. [Journal article](https://doi.org/10.1016/j.jpaa.2026.108315) · [arXiv:2508.14378v1](https://arxiv.org/abs/2508.14378v1)
+- J. Brundan and A. Kleshchev, *Blocks of cyclotomic Hecke algebras and Khovanov–Lauda algebras*,
+  Invent. Math. 178 (2009), 451–484.
+- J. Brundan and N. Davidson, *Categorical actions and crystals*, Contemp. Math. 683 (2017), 105–147.
+  [DOI](https://doi.org/10.1090/conm/683/13724)
+- J. Chuang and R. Rouquier, *Derived equivalences for symmetric groups and
+  `sl₂`-categorification*, Ann. of Math. 167 (2008), 245–298.
+- K. Misra and T. Miwa, *Crystal base for the basic representation of `U_q(sl̂(n))`*, Comm. Math.
+  Phys. 134 (1990), 79–88.
+- A. Kleshchev, *Branching rules for modular representations of symmetric groups II*, J. Reine
+  Angew. Math. 459 (1995), 163–212.
+- A. Berenstein and D. Kazhdan, *Geometric and unipotent crystals II. From unipotent bicrystals
+  to crystal bases*, Contemp. Math. 433 (2007), 13–88.
+- A. Kleshchev, *Branching rules for modular representations of symmetric groups III*, J. London
+  Math. Soc. 54 (1996), 25–38.
+- J. C. Jantzen, *Representations of algebraic groups*, 2nd ed., Part II, Chapters 3 and 9.
