@@ -10,7 +10,8 @@ weight categories. A chamber extending deeply into a finite Weyl chamber
 is a RoCK chamber. This roadmap proves the rank-one exactness criterion,
 the hyperplane classification and its RoCK consequences for any integrable
 affine action whose support lies in an integrable highest-weight module.
-CategoricalKacMoodyActions supplies the 2-action and reflection complexes;
+TwoKacMoodyAlgebras supplies the 2-category, its 2-representations and Rickard complexes, and
+AbelianKacMoodyCategorifications the abelian actions;
 KacMoody supplies affine root and Weyl combinatorics. SymmetricGroupBranchingAndEquivalences
 translates the criteria to `p`-cores and symmetric-group blocks, while
 WeightedKLRW uses them to select local algebra models.
@@ -47,8 +48,8 @@ Conventions and prove its finiteness and invariance under equivalence of
 categorical actions. Define the Scopes chambers as connected components of
 the complement of the hyperplanes `H_β`, `β ∈ N_μ`, and prove that two
 alcoves are in the same chamber exactly when the signs of all these roots
-agree on them. *Needs:* KacMoody Layers 0–2; CategoricalKacMoodyActions
-Layer 2; KacMoody's finite-height interval theorem.
+agree on them. *Needs:* KacMoody Layers 0–2; TwoKacMoodyAlgebras
+§§3.1–3.3; KacMoody's finite-height interval theorem.
 
 **Checks.** If `N_μ = ∅`, the whole level space is one Scopes chamber.
 An imaginary root `mδ` has constant positive value on a positive-level
@@ -64,7 +65,7 @@ shift. Conversely, if `C_(ν+α_i)` is nonzero, use the rank-one
 categorical `sl₂` decomposition to exhibit an object on which the
 unit or counit of `F_i^(k) ⊣ E_i^(k)` is not an isomorphism. State the
 reverse-orientation version for `⟨ν,h_i⟩ < 0` using `E_i^(−k)`.
-*Needs:* CategoricalKacMoodyActions Layers 1–2, 5.
+*Needs:* TwoKacMoodyAlgebras §§1.6, 3.1–3.4; AbelianKacMoodyCategorifications §1.1.
 
 **Check.** At a highest weight `ν` of an `sl₂` string, the next
 higher category is zero and `F_i^(k)` identifies the top and bottom
@@ -84,7 +85,7 @@ these rank-one Scopes moves; do not infer that categories in different
 chambers are never equivalent by other means. Handle nontrivial
 stabilizers by choosing minimal-length coset representatives.
 *Needs:* Layers 0–1; KacMoody Weyl
-combinatorics; CategoricalKacMoodyActions Layer 5.
+combinatorics; TwoKacMoodyAlgebras §3.4.
 
 ## Layer 3: RoCK chambers and crystal strings
 
@@ -99,15 +100,16 @@ the Rouquier/Scopes region for cyclotomic Hecke blocks.
 
 Compare the simple-module bijection induced by a Scopes equivalence
 in a cyclotomic KLR action with the crystal string bijection. Prove
-the two agree after the normalizations of CategoricalKacMoodyActions
-Layer 4. *Needs:* Layers 0–2; KacMoodyPartII crystals;
-CategoricalKacMoodyActions Layers 3–4.
+the two agree after the normalizations of AbelianKacMoodyCategorifications
+Layer 2. *Needs:* Layers 0–2; KacMoodyPartII crystals;
+TwoKacMoodyAlgebras Layer 4; AbelianKacMoodyCategorifications §1.2 and Layer 2.
 
 ## Scope and ownership
 
 This roadmap owns the support arrangement, exactness criterion,
 Scopes equivalences and RoCK chambers for affine categorical actions.
-CategoricalKacMoodyActions owns the 2-category and Rickard complexes.
+TwoKacMoodyAlgebras owns the 2-category and Rickard complexes; AbelianKacMoodyCategorifications
+owns abelian categorifications and their crystals.
 SymmetricGroupBlocks owns `p`-core combinatorics, defect groups and the
 classical block classification. SymmetricGroupBranchingAndEquivalences owns
 the symmetric-group specialization of the chamber criteria. WeightedKLRW owns steadied
@@ -121,10 +123,11 @@ Layers 0–2 supply affine Cartan data, the Weyl group and finite-height
 intervals; its affine examples fix the level and null-root conventions.
 The affine alcoves and their finite hyperplane arrangement are built here.
 
-### From CategoricalKacMoodyActions
+### From TwoKacMoodyAlgebras and AbelianKacMoodyCategorifications
 
-Layers 1–2 supply divided powers and rank-one decomposition in an integrable
-abelian action. Layer 5 supplies the Rickard complex and derived equivalence.
+TwoKacMoodyAlgebras §§1.6, 3.3 and AbelianKacMoodyCategorifications §1.1 supply divided powers and
+the rank-one decomposition in an integrable abelian action. TwoKacMoodyAlgebras §3.4 supplies the
+Rickard complex and its invertibility on `K^b` and `D^b` (Chuang–Rouquier Thm. 6.4).
 
 ### From KacMoodyPartII and KLRAlgebras
 

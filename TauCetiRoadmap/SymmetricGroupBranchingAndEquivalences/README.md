@@ -14,7 +14,8 @@ reflection equivalences for blocks in the same affine Weyl orbit.
 
 SymmetricGroupBlocks supplies the classical modules, core labels and defect
 theory. BrundanKleshchevIsomorphism supplies the algebra comparison;
-CategoricalKacMoodyActions supplies functors and reflection complexes;
+TwoKacMoodyAlgebras supplies the 2-category and reflection complexes and
+AbelianKacMoodyCategorifications the abelian actions;
 FockSpaceCrystals supplies the crystal on partitions and KacMoodyPartII the
 abstract crystal `B(Λ_0)`; AffineCategoricalBlocks supplies the
 Scopes and RoCK criteria. Layer 0 builds branching and the comparison;
@@ -98,7 +99,8 @@ a rim `p`-hook at fixed core increases the block weight by one and
 lowers the affine weight by `δ`. Prove that the residue functors
 respect the block decomposition. *Needs:* SymmetricGroupBlocks Layers 0–2;
 BrundanKleshchevIsomorphism Layers 2–4;
-CategoricalKacMoodyActions Layers 3–4; FockSpaceCrystals Layers 0–2;
+TwoKacMoodyAlgebras Layer 4; AbelianKacMoodyCategorifications §1.2 and Layer 2;
+FockSpaceCrystals Layers 0–2;
 KacMoodyPartII Layer 3.
 
 ### Sign twist and the Mullineux involution
@@ -184,7 +186,7 @@ simple labels and preserves decomposition numbers after the induced
 row and column relabelling. State separately the weaker derived
 equivalence for all blocks in the same affine Weyl orbit.
 *Needs:* Layer 0; SymmetricGroupBlocks Layers 0–2; AffineCategoricalBlocks Layers 1–3;
-CategoricalKacMoodyActions Layer 5.
+TwoKacMoodyAlgebras §3.4.
 
 ## Scope and ownership
 
@@ -216,13 +218,14 @@ the level-one group-algebra comparison, the grading and graded Specht
 modules. KLRAlgebras Layer 6 supplies cyclotomic induction and
 restriction and its weight decomposition.
 
-### From FockSpaceCrystals, KacMoodyPartII, CategoricalKacMoodyActions and AffineCategoricalBlocks
+### From FockSpaceCrystals, KacMoodyPartII, TwoKacMoodyAlgebras, AbelianKacMoodyCategorifications and AffineCategoricalBlocks
 
 FockSpaceCrystals Layers 0–2 supply the level-one Fock crystal, whose
 vertices are the `p`-restricted partitions, and its conjugate on
 `p`-regular partitions. KacMoodyPartII Layer 3 supplies `B(Λ_0)`.
-CategoricalKacMoodyActions Layers 3–5 supply the action, crystal
-comparison and derived reflection equivalence. AffineCategoricalBlocks
+TwoKacMoodyAlgebras Layer 4 and AbelianKacMoodyCategorifications §1.2 and Layer 2 supply the
+action and the crystal comparison; TwoKacMoodyAlgebras §3.4 supplies the derived reflection
+equivalence. AffineCategoricalBlocks
 Layers 1–3 supply the exactness criterion and Scopes/RoCK chambers.
 
 ### Existing formalizations

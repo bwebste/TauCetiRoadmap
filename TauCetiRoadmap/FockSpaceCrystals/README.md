@@ -139,7 +139,7 @@ crystal.
 This roadmap owns the crystals on multipartitions for affine type `A` and for the infinite type
 `A` diagram, the Fock spaces behind them, and the level-one comparison of the `e`-restricted and
 the `e`-regular realization. KacMoodyPartII owns abstract crystals, crystal bases and `B(λ)`.
-CategoricalKacMoodyActions owns crystals arising from categories and their comparison with
+AbelianKacMoodyCategorifications owns crystals arising from categories and their comparison with
 `B(λ)`. BrundanKleshchevIsomorphism owns Hecke and KLR presentations.
 SymmetricGroupBranchingAndEquivalences owns the labelling of the simple modules of symmetric
 groups by these crystals and the Mullineux map.

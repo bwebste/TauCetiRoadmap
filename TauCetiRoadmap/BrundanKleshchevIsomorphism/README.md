@@ -11,7 +11,7 @@ and explicit mutually inverse generator maps. It covers the degenerate and nonde
 Hecke presentations over a field with a split multicharge. TypeAHeckeAlgebras supplies the
 ordinary type `A` Hecke algebra and its Specht conventions. FockSpaceCrystals supplies the
 affine type `A` residue datum and Fock crystal. SymmetricGroupBranchingAndEquivalences consumes the
-characteristic-`p` specialization; CategoricalKacMoodyActions consumes induction,
+characteristic-`p` specialization; TwoKacMoodyAlgebras and AbelianKacMoodyCategorifications consume induction,
 restriction and the KLR grading.
 
 Layer 0 fixes parameters and Hecke presentations. Layer 1 proves PBW and cyclotomic
@@ -119,7 +119,8 @@ the Brundan–Kleshchev isomorphism and the transported grading. KLRAlgebras
 owns the KLR presentation, basis theorem, induction, categorification and
 cyclotomic quotients. TypeAHeckeAlgebras owns the ordinary type `A` Hecke algebra.
 SymmetricGroupBlocks owns block classification and decomposition theory.
-CategoricalKacMoodyActions owns the 2-category and categorification theorems.
+TwoKacMoodyAlgebras owns the 2-category; AbelianKacMoodyCategorifications owns the
+categorification theorems.
 
 ## Exact supplier contracts
 
