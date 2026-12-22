@@ -16,9 +16,7 @@ finite-dimensional commutative local algebra `Z` specify its universal property.
 word has endomorphism ring `Z`, and all morphism spaces are finite-dimensional over the field.
 At trivial deformation its additive Karoubi envelope categorifies the tensor product with
 lowest weight `−μ` first and highest weight `ν` second. Tricolore diagrams extend this
-construction to finite mixed sequences. For an irreducible highest-weight module, a nilpotent
-abelian categorification with the highest weight category equivalent to finite-dimensional
-vector spaces is equivalent to the category of cyclotomic quiver Hecke modules.
+construction to finite mixed sequences.
 
 For homogeneous quiver Hecke parameters and symmetrizers invertible in the field, unfurling
 splits each colour according to the eigenvalues of its dot. The resulting action has nilpotent
@@ -233,29 +231,7 @@ testing only the coroots of the finite Levi.
 
 *Needs:* §2.1; KacMoodyPartII §§0.3, 3.2–3.4.
 
-### 2.3 The irreducible highest-weight categorification
-
-Let `R` be a finite-length, Hom-finite abelian categorification by exact functors.
-Assume its complexified Grothendieck group with its action is the irreducible integrable
-highest-weight module `V(λ)`, its highest-weight category comes with an equivalence to
-finite-dimensional `k`-vector spaces, and the dots on the lowering functors are nilpotent.
-Then `R` is strongly equivariantly equivalent to the finite-dimensional cyclotomic
-quiver Hecke modules. Construct the equivalence from the images of the chosen highest
-object under the words in the lowering functors (Losev–Webster Proposition 3.2).
-It identifies the simple crystal with `B(λ)`. Use the usual root-content grading of the
-cyclotomic tower. For a coarser labelling of the same tower, push the weight spaces and
-their crystal labels forward. On infinite locally finite diagrams, take finite sets of colours
-containing a word's support and prove compatibility of the word functors and the cyclotomic
-corners under enlarging those sets.
-
-*Needs:* §2.2; TwoKacMoodyAlgebras §§4.1–4.2; KLRAlgebras §§6.1–6.2; KacMoodyPartII §§1.2, 3.4.
-
-**Check.** Tensoring every category of the minimal `sl₂`-action with modules over
-`k[t]/(t²)` leaves its simple crystal and complexified Grothendieck module isomorphic
-to the originals. The extremal simple now has a nonsplit self-extension, so the prescribed
-equivalence of highest-weight categories is essential.
-
-### 2.4 Grassmannian endomorphism algebras
+### 2.3 Grassmannian endomorphism algebras
 
 Identify the symmetric-function presentation of `End(E_i^(m) L)` with the ordinary
 cohomology algebra `H*(Gr(m, ε_i(L)); k)` of the complex Grassmannian. Use its integral
@@ -525,8 +501,8 @@ highest-weight vector. In weight zero `Ψ` fixes `ξ ⊗ η` and sends `Eξ ⊗ 
 - **HeisenbergKacMoodyCategorification** consumes Layers 1–3: the definition and bubble series for
   Theorem A, the crystal for its examples, and the generalized cyclotomic quotients with their
   universal property for the isomorphism theorem and its converse.
-- **TensorProductAlgebrasAndKnotHomology** consumes Layer 2 (crystals, perfect bases, uniqueness of
-  categorifications of `V(λ)`) and §§3.3, 4.3. In finite type, CB Theorem 5.5 treats one extremal factor,
+- **TensorProductAlgebrasAndKnotHomology** consumes Layer 2 (crystals and perfect bases) and
+  §§3.3, 4.3. In finite type, CB Theorem 5.5 treats one extremal factor,
   Proposition 5.7 replaces `−μ` by `μ* = −w₀μ` in the two-factor category, and Theorem 5.3
   identifies the all-dominant category with `T^(μ*,ν)`-pmod. That roadmap owns the resulting
   comparison with `Kar(Add H_k(μ|ν))`.
@@ -536,11 +512,9 @@ highest-weight vector. In weight zero `Ψ` fixes `ξ ⊗ η` and sends `Eξ ⊗ 
 
 This roadmap owns locally finite abelian and Schurian categories and sweet functors; Kac–Moody
 categorifications on them and their bubble series; the structure of `E_i^(m) L`, the crystal and
-perfect basis; uniqueness of abelian categorifications of `V(λ)` (Losev–Webster Proposition 3.2,
-§2.3); change of weight data; generalized
-cyclotomic quotients of `𝒰` with their universal property; the mixed-sequence categories `X^λ`; and
-the unfurling of non-nilpotent categorifications, including the completed-KLR isomorphism of
-Webster's *Unfurling* paper.
+perfect basis; change of weight data; generalized cyclotomic quotients of `𝒰` with their universal
+property; the mixed-sequence categories `X^λ`; and the unfurling of non-nilpotent categorifications,
+including the completed-KLR isomorphism of Webster's *Unfurling* paper.
 
 TwoKacMoodyAlgebras owns `𝒰`, nondegeneracy, 2-representations, biadjointness,
 `sl₂`-categorifications, cyclotomic 2-representations, Rickard complexes and the 2-functor
@@ -548,8 +522,8 @@ TwoKacMoodyAlgebras owns `𝒰`, nondegeneracy, 2-representations, biadjointness
 KacMoodyPartII owns abstract crystals and `B(λ)`. AffineCategoricalBlocks owns the equivalences
 `F_i^(n) : R_λ → R_(s_iλ)` when `ε_i = 0` on `B_λ`, and Scopes chambers.
 TensorProductAlgebrasAndKnotHomology owns the tensor product algebras `T^λ` of highest-weight
-sequences, the uniqueness theorem for tensor product categorifications (Losev–Webster Theorem 6.1),
-whose one-factor case is §2.3 here, and knot invariants.
+sequences, the uniqueness of simple and of tensor product categorifications (Losev–Webster
+Proposition 3.2 and Theorem 6.1), and knot invariants.
 
 The finiteness conditions, coalgebra model and locally unital models of §0.1 are stated only as far
 as the actions need them. Highest-weight and stratified structures on these categories, their
