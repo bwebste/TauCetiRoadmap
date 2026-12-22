@@ -199,8 +199,8 @@ isomorphism but not by an even one.
 ## Downstream consumers
 
 - **HeisenbergCategories** uses Layers 0, 2 and 4–6 for labelled diagrams, module actions and
-  comultiplications into localized symmetric products. The degenerate graded Karoubi envelope has
-  a Grothendieck ring over `ℤ_π[q,q⁻¹]`.
+  comultiplications into localized symmetric products, and the graded super Karoubi envelope for
+  its Morita equivalence.
 - Super Kac–Moody 2-categories and odd categorification use Layer 3.
 
 ## Scope and ownership

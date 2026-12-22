@@ -291,7 +291,8 @@ roots. Apply this to `X′ ⊕ ℤ^(⊕I) → X′` with lifted roots `(α′_i,
 coefficient ring. The universal diagrams span there and are independent over the algebraic
 closure of its characteristic-zero fraction field by TwoKacMoodyAlgebras §2.3. Their
 specializations form a basis for every coefficient ring by the presentation. Apply the
-diagram-basis assertion of Unf, Theorem 3.13, over that fraction field.
+diagram-basis assertion of Webster's *Unfurling* paper (Unf; arXiv v4, Theorem 3.13) over that
+fraction field.
 
 *Needs:* TwoKacMoodyAlgebras §§0.4, 1.2–1.5, 2.2–2.3; KLRAlgebras §1.1.
 
@@ -321,7 +322,7 @@ Put `κ = ν − μ` and expand `O_i(u) = ν_i(u)/μ_i(u)` at infinity.
   propagating strand or a bubble relation. With the diagram basis this proves the map is an isomorphism.
   On the successor quiver compare the two KLR presentations in the same word indexing
   and with the same dots. To pass between the polynomials of Conventions and
-  BrundanKleshchevIsomorphism, fix the idempotents and dots. Negate only the crossing
+  CyclotomicHeckeAlgebras §1.1, fix the idempotents and dots. Negate only the crossing
   in the forward direction of a single edge. On a two-cycle both ordered crossings
   have scalar one. The product of the two scalars reverses the single-edge polynomial.
   This is the crossing rescaling of KLRAlgebras §1.3 and it preserves the cyclotomic ideal.
@@ -352,7 +353,7 @@ Put `κ = ν − μ` and expand `O_i(u) = ν_i(u)/μ_i(u)` at infinity.
   2-Lie algebras*, Theorem 4.25). For `ν = 0`, `H_Z(μ|0)` is Morita equivalent to `⊕_d H^μ_d(Z)`.
 
 *Needs:* §§0.1–0.2, 1.1–1.2, 3.1; TwoKacMoodyAlgebras §§3.1, 4.1–4.2;
-KLRAlgebras §§1.1, 1.3, 6.2; BrundanKleshchevIsomorphism §§3.1–3.2.
+KLRAlgebras §§1.1, 1.3, 6.2; CyclotomicHeckeAlgebras §§0.3, 1.1, 1.3–1.4, 1.7.
 
 **Check.** For `sl₂`, `μ = Λ` with `⟨h, Λ⟩ = 1`, `ν = 0`, `Z = k`: `κ = −Λ`, every word whose
 rightmost letter is `F` is zero (the generator `ν(y) = 1` of (5.8) on an `F`-strand), `End(E) =
@@ -500,13 +501,24 @@ every coefficient ring and at zero.
   (CB Corollary 6.8). For precisely the pair `(−μ,ν)`, identify diagram reflection and
   the graded Euler pairing with Lusztig's bar and induced sesquilinear form on
   `V_(−μ) ⊗ V_ν` (CB Proposition 7.3(2)).
+- For the bar involution put `v = q⁻¹` in KacMoodyPartII §§7.3–7.6. The lowest-weight factor
+  `V_(−μ)` is its `^ωV(μ)`, the coproduct above is its coproduct, and the bar is its
+  `Ψ = Θ ∘ (ψ ⊗ ψ)` on `^ωV(μ) ⊗ V(ν)`, for every symmetrizable datum. Its coefficient ring
+  `𝕜[v⁻¹]` at `v = ∞` is `𝕜[q]` at `q = 0`, and `v ↦ v⁻¹` is `q ↦ q⁻¹`. The `E_i` act on
+  `x ⊗ u_ν` through the first factor, so §7.6's spanning by the `U⁻(b ⊗ u_ν)` shows that the
+  extremal vector `ξ_(−μ) ⊗ u_ν` generates the tensor product over `U`. Hence `Ψ` is the only
+  semilinear map which fixes this vector and satisfies `Ψ(um) = ψ(u)Ψ(m)`. Check these two
+  properties for the map induced by diagram reflection, on the empty word and on the
+  divided-power words.
 
 *Needs:* §§3.3, 4.2; GrothendieckEulerForms §§2.1, 2.6, 6.3, 6.6;
-QuantumEnvelopingAlgebras §1.2; KacMoodyPartII §§1.2, 1.4.
+QuantumEnvelopingAlgebras §1.2; KacMoodyPartII §§1.2, 1.4, 7.3, 7.5–7.6.
 
 **Check.** With no coloured strands the unrestricted diagrams still have the bubble algebra
 at the empty word. In the induced category the only surviving weight is zero and that
-endomorphism ring is `k`.
+endomorphism ring is `k`. For `sl₂` and `μ = ν = ω` let `ξ` be the lowest-weight vector and `η` the
+highest-weight vector. In weight zero `Ψ` fixes `ξ ⊗ η` and sends `Eξ ⊗ Fη` to
+`Eξ ⊗ Fη − (q⁻¹ − q) ξ ⊗ η`, so it fixes `EF(ξ ⊗ η) = Eξ ⊗ Fη + q ξ ⊗ η`.
 
 ## Downstream consumers
 
@@ -524,7 +536,8 @@ endomorphism ring is `k`.
 
 This roadmap owns locally finite abelian and Schurian categories and sweet functors; Kac–Moody
 categorifications on them and their bubble series; the structure of `E_i^(m) L`, the crystal and
-perfect basis; uniqueness of categorifications of `V(λ)`; change of weight data; generalized
+perfect basis; uniqueness of abelian categorifications of `V(λ)` (Losev–Webster Proposition 3.2,
+§2.3); change of weight data; generalized
 cyclotomic quotients of `𝒰` with their universal property; the mixed-sequence categories `X^λ`; and
 the unfurling of non-nilpotent categorifications, including the completed-KLR isomorphism of
 Webster's *Unfurling* paper.
@@ -535,7 +548,12 @@ TwoKacMoodyAlgebras owns `𝒰`, nondegeneracy, 2-representations, biadjointness
 KacMoodyPartII owns abstract crystals and `B(λ)`. AffineCategoricalBlocks owns the equivalences
 `F_i^(n) : R_λ → R_(s_iλ)` when `ε_i = 0` on `B_λ`, and Scopes chambers.
 TensorProductAlgebrasAndKnotHomology owns the tensor product algebras `T^λ` of highest-weight
-sequences, their uniqueness theorem and knot invariants.
+sequences, the uniqueness theorem for tensor product categorifications (Losev–Webster Theorem 6.1),
+whose one-factor case is §2.3 here, and knot invariants.
+
+The finiteness conditions, coalgebra model and locally unital models of §0.1 are stated only as far
+as the actions need them. Highest-weight and stratified structures on these categories, their
+standard and tilting objects and Ringel duality lie outside this roadmap.
 
 ## Exact supplier contracts
 
@@ -546,7 +564,6 @@ and divided powers from §1.6, the spanning family and its basis theorem from §
 and actions, biadjointness and the rank-one structure from §§3.1–3.3. Sections 4.1–4.2
 give the cyclotomic representation and the projective universal deformation on a finite
 set of colours. Use them on formal root content before changing weight labels.
-[TwoKacMoodyAlgebras, PR #4043](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4043)
 
 ### From KLRAlgebras
 
@@ -558,7 +575,9 @@ cyclotomic algebras and integral representations of §§6.1–6.2.
 
 Section 0.3 gives the abstract crystal and string conventions. Sections 1.2 and 1.4
 give the extremal module in highest-weight form and its contravariant form. Sections
-3.2–3.4 give the highest-weight crystal and the finite-Levi criterion for normality.
+3.2–3.4 give the highest-weight crystal and the finite-Levi criterion for normality. Sections 7.3
+and 7.5–7.6 give the lowest-weight modules `^ωV(μ)`, the quasi-R-matrix and the bar involution of
+`^ωV(μ) ⊗ V(ν)`, for §4.3 with `v = q⁻¹`.
 
 ### From KacMoody
 
@@ -573,9 +592,10 @@ Sections 6.3 and 6.6 supply the graded Euler pairing and specialization.
 
 Section 6.4 supplies the integral cohomology presentation of the complex Grassmannian.
 
-### From BrundanKleshchevIsomorphism
+### From CyclotomicHeckeAlgebras
 
-Sections 3.1–3.2 identify the type A cyclotomic algebras, their ranks and the
+Section 0.3 gives the ranks of the cyclotomic Hecke algebras and §1.1 the quiver parameters.
+Sections 1.3–1.4 identify them with the type A cyclotomic KLR algebras, and §1.7 gives the
 decomposition across eigenvalue orbits.
 
 ### From QuantumEnvelopingAlgebras

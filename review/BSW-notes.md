@@ -1,6 +1,6 @@
 # Questions on the Brundan–Savage–Webster papers
 
-These are the questions to compare with an independent reading of the drafts. Section numbers below refer to the linked editions.
+These are the questions to compare with an independent reading of the drafts. Section numbers below refer to the linked editions. The roadmap no longer includes the graded Grothendieck ring of the Frobenius Heisenberg categories, so the questions about it in the next section concern the papers only.
 
 ## The degree-zero part of the unit
 
@@ -10,7 +10,7 @@ $$
 \operatorname{End}(\mathbf 1)_0=k[e_1(1)].
 $$
 
-The proof of Lemma 10.1 identifies this degree-zero algebra with $k$. The unit is indecomposable because its degree-zero endomorphism ring has only trivial idempotents. That ring is nonlocal since both $e_1(1)$ and $1-e_1(1)$ are nonunits. This refutes the degree-zero calculation and rules out the local-endomorphism-ring formulation of Krull–Schmidt here. The Grothendieck-ring and coproduct statements of Theorems 10.5–10.6 require a separate argument. [Foundations, corrected v3, §§7 and 10](https://arxiv.org/pdf/2007.01642v3) · [HeisenbergCategories §5.3](../TauCetiRoadmap/HeisenbergCategories/README.md#53-graded-categorification-and-coproduct)
+The proof of Lemma 10.1 identifies this degree-zero algebra with $k$. The unit is indecomposable because its degree-zero endomorphism ring has only trivial idempotents. That ring is nonlocal since both $e_1(1)$ and $1-e_1(1)$ are nonunits. This refutes the degree-zero calculation and rules out the local-endomorphism-ring formulation of Krull–Schmidt here. The Grothendieck-ring and coproduct statements of Theorems 10.5–10.6 require a separate argument. [Foundations, corrected v3, §§7 and 10](https://arxiv.org/pdf/2007.01642v3)
 
 **[plausible]** For nonnegative charge, filter the words $F^mE^n$ of fixed $n-m$ by length. In the longest-word corner, quotient by maps through shorter words. The candidate basis consists of the all-propagating diagrams with right-hand bubbles. The expected quotient is the tensor product of the two affine wreath algebras for $A^{\mathrm{op}}$ and $A$ with $\mathrm{Sym}(A)$. Its degree-zero part retains the polynomial algebra on the degree-zero cocenter alongside the two finite wreath algebras. Three steps would settle the proposed argument.
 
@@ -20,13 +20,13 @@ The proof of Lemma 10.1 identifies this degree-zero algebra with $k$. The unit i
 
 **[unknown]** The question for Alistair is whether these steps close the proof, or whether another argument establishes the additive basis and detects the complement. [Foundations, v3, §§6–7 and 10](https://arxiv.org/pdf/2007.01642v3) · [The degenerate Heisenberg category and its Grothendieck ring, v3, Theorems 2.2 and 7.1](https://arxiv.org/pdf/1812.03255v3)
 
-**[checked]** The split hypothesis matters for the proposed indexing by multipartitions. If $L/k$ is a separable quadratic field extension in characteristic zero, then $L\otimes_k L\cong L\times L$. The swap fixes the first factor and acts by Galois conjugation on the second. Hence $\mathrm{Wr}_2(L)\cong L\times L\times M_2(k)$ has three simple components. There are two partitions of two for the single simple $L$-module. [HeisenbergCategories §5.1](../TauCetiRoadmap/HeisenbergCategories/README.md#51-the-lattice-heisenberg-algebra)
+**[checked]** The split hypothesis matters for the proposed indexing by multipartitions. If $L/k$ is a separable quadratic field extension in characteristic zero, then $L\otimes_k L\cong L\times L$. The swap fixes the first factor and acts by Galois conjugation on the second. Hence $\mathrm{Wr}_2(L)\cong L\times L\times M_2(k)$ has three simple components. There are two partitions of two for the single simple $L$-module.
 
 ## Quantum towers and bubble signs
 
 **[checked]** In (6.1) the constant term of the tower polynomial equals the square of the scalar parameter. Thus the two-tower construction uses $f(0)=u^2 1$, $g(0)=v^2 1$ and $t=u/v$. The sentence after (8.13) instead takes the trace of the constant term. For the dual numbers above, $f(w)=w+1$ allows $u=1$ and gives $\operatorname{tr}(f(0))=0$. The second tower in (8.14) should use $g$ over $A_R^{\mathrm{op}}$. The journal proofs already have the opposite algebra, but still display $f$ on both towers. [Quantum Frobenius, v1, §§6 and 8](https://arxiv.org/pdf/2009.06690v1) · [Journal article](https://doi.org/10.1016/j.jpaa.2021.106792)
 
-**[checked]** The first tensor factor in v1 (9.6)–(9.7) has the wrong boundary sign at $r=0$. The revised manuscript and journal proofs already change both signs in that factor. The remaining convention check is to recover the trace at index zero and the ordinary bubble map at $A=k$. The degenerate comparison is (7.4) of *Foundations* against (5.22) of the ordinary paper. For the Cartan pairing compare *Foundations* (9.5) with (9.6) and (9.8). The charge-one dual-numbers commutator in the roadmap is $q+q^{-1}$. [Quantum Heisenberg, corrected v3, (3.7)–(3.9)](https://arxiv.org/pdf/1812.04779v3) · [HeisenbergCategories §§3.3 and 5.1](../TauCetiRoadmap/HeisenbergCategories/README.md#33-basis-theorems)
+**[checked]** The first tensor factor in v1 (9.6)–(9.7) has the wrong boundary sign at $r=0$. The revised manuscript and journal proofs already change both signs in that factor. The remaining convention check is to recover the trace at index zero and the ordinary bubble map at $A=k$. The degenerate comparison is (7.4) of *Foundations* against (5.22) of the ordinary paper. For the Cartan pairing compare *Foundations* (9.5) with (9.6) and (9.8). With (9.8), the charge-one dual-numbers commutator is $q+q^{-1}$. [Quantum Heisenberg, corrected v3, (3.7)–(3.9)](https://arxiv.org/pdf/1812.04779v3) · [HeisenbergCategories §3.3](../TauCetiRoadmap/HeisenbergCategories/README.md#33-basis-theorems)
 
 ## Two checks on the bridge
 

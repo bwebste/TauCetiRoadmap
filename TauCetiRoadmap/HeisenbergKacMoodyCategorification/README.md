@@ -24,7 +24,7 @@ tensor products of explicit crystals on the integers and on the integers modulo 
 
 HeisenbergCategories supplies the Heisenberg presentations and quotients.
 TwoKacMoodyAlgebras supplies the Kac–Moody 2-category, and AbelianKacMoodyCategorifications
-supplies its abelian actions, crystals and universal quotients. BrundanKleshchevIsomorphism
+supplies its abelian actions, crystals and universal quotients. CyclotomicHeckeAlgebras
 supplies the affine and cyclotomic comparisons on strands. FockSpacesAndUglovCanonicalBases
 provides the multipartition model for the branching crystals.
 
@@ -152,7 +152,7 @@ Layer 1. For an irreducible `L` the maps `k[u]/(m_L) → End(EL)` and `k[u]/(n_L
 isomorphisms (BSW-HKM Remark 5.4). In a Schurian category the sums of eigenfunctors on arbitrary
 objects are evaluated in each idempotent component, using the adjunctions.
 
-*Needs:* §2.1; BrundanKleshchevIsomorphism §2.1; TwoKacMoodyAlgebras §§1.2–1.4, §3.1;
+*Needs:* §2.1; CyclotomicHeckeAlgebras §§1.1, 1.8; TwoKacMoodyAlgebras §§1.2–1.4, §3.1;
 AbelianKacMoodyCategorifications §§1.1–1.2, §2.1.
 
 ### 2.3 Computing the spectrum from a generator
@@ -255,7 +255,7 @@ pairs, including two-cycles, use the normalized crossing units of the two presen
 both maps on the residue idempotents and generators and prove compatibility with the strand
 embedding from `d` to `d+1`.
 
-*Needs:* §4.2; BrundanKleshchevIsomorphism §§3.1–3.2.
+*Needs:* §4.2; CyclotomicHeckeAlgebras §§0.5, 1.3–1.4, 1.8–1.9; KLRAlgebras §1.3.
 
 **Check.** With `m=u`, `n=1`, `Z=k` in the degenerate case, `μ=Λ_0`, `ν=0` and `κ=−1`.
 In rank two both corners have dimension two and the Hecke corner is `kS_2`.
@@ -319,9 +319,9 @@ with content-labelled edges. In characteristic `p>0` use the level-one Fock crys
 At fixed `d`, identify the nonzero weight categories with the blocks using residue contents and
 Nakayama's theorem. Across all ranks, keep `d` with the derived affine weight, or equivalently
 use BSW-up §5's lift by the null root. In characteristic `p`, adding a rim `p`-hook changes the
-rank by `p` while leaving the derived weight unchanged. The comparison of the resulting branching
-labels with James's polytabloid labels uses the classical modular branching rule in
-SymmetricGroupBranchingAndEquivalences Layer 0.
+rank by `p` while leaving the derived weight unchanged. The labels obtained here are those of
+the crystal isomorphism. Their agreement with James's labelling of the simple modules is the
+modular branching rule, which this roadmap does not prove.
 
 *Needs:* §§2.2–2.3; AbelianKacMoodyCategorifications §§2.1–2.2, §3.1; SymmetricGroupBlocks
 §§1.2–1.3, §§2.1–2.2, §2.4; FockSpacesAndUglovCanonicalBases §§1.2–1.3.
@@ -411,7 +411,8 @@ and restriction to removing it, as in §6.1. This identifies the heads and socle
 branching. The labelling depends on the chosen charges through its multipartition realization.
 
 *Needs:* §§4.2–4.3; HeisenbergCategories §3.2, §4.2; AbelianKacMoodyCategorifications §§2.1–2.2, §3.1;
-TwoKacMoodyAlgebras §4.1; BrundanKleshchevIsomorphism §3.2; FockSpacesAndUglovCanonicalBases §§1.2–1.3.
+TwoKacMoodyAlgebras §4.1; CyclotomicHeckeAlgebras §§0.5, 1.7, 1.9;
+FockSpacesAndUglovCanonicalBases §§1.2–1.3.
 
 **Checks.** For `m=u(u−1)` in the degenerate case in characteristic zero, the one-strand algebra
 is `k×k`. Its two simples have colours `0,1`, matching the two distinct first moves at charge
@@ -434,12 +435,13 @@ baby Verma modules for `G_r`.
 
 HeisenbergCategories owns the Heisenberg categories and their quotients.
 AbelianKacMoodyCategorifications owns the abelian theory of Kac–Moody categorifications, their
-crystals and their generalized cyclotomic quotients. BrundanKleshchevIsomorphism owns the
-cyclotomic isomorphism. SymmetricGroupBlocks and SymmetricGroupBranchingAndEquivalences own the
-classical symmetric group theory. Category `O` for `gl_n` and `gl_(m|n)`, `U_q(gl_n)` at roots of
-unity, restricted enveloping algebras, rational Cherednik algebras, and the Deligne categories
-`Rep GL_d` as generalized cyclotomic quotients are further examples of BSW-HKM §1. They are
-outside this roadmap. So are the Brauer and iquantum analogues.
+crystals and their generalized cyclotomic quotients. CyclotomicHeckeAlgebras owns the
+cyclotomic isomorphism and its completed affine form. SymmetricGroupBlocks and
+SymmetricGroupBranchingAndEquivalences own the classical symmetric group theory. Category `O` for
+`gl_n` and `gl_(m|n)`, `U_q(gl_n)` at roots of unity, restricted enveloping algebras, rational
+Cherednik algebras, and the Deligne categories `Rep GL_d` as generalized cyclotomic quotients are
+further examples of BSW-HKM §1. They are outside this roadmap. So are the Brauer and iquantum
+analogues.
 
 ## Exact supplier contracts
 
@@ -463,12 +465,18 @@ perfect basis. Section 3.1 transports the action between weight lattices. Sectio
 Sections 1.2–1.4 and 3.1 supply the Kac–Moody 2-category, Brundan's presentation theorem and
 2-representations. Section 4.1 identifies the split Grothendieck group of cyclotomic KLR
 projectives with the lowest-weight module. Use the weight cover and the finite colour intervals
-described in §6.4 for the derived affine and infinite-chain cases. [Roadmap PR #4043](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4043)
+described in §6.4 for the derived affine and infinite-chain cases.
 
-### From BrundanKleshchevIsomorphism
+### From CyclotomicHeckeAlgebras
 
-Section 2.1 gives the spectral completion and the dot and crossing formulas. Sections 3.1–3.2 give
-the field-valued cyclotomic isomorphism, the tower embeddings and the componentwise Morita equivalence.
+Section 1.1 gives the quiver parameters and §1.8 the completed affine isomorphism with its dot and
+crossing formulas. Sections 1.3–1.4 give the field-valued cyclotomic isomorphism. Sections 0.5 and
+1.9 give the tower embeddings and the residue induction and restriction functors, and §1.7 the
+componentwise Morita equivalence.
+
+### From KLRAlgebras
+
+Section 1.3 gives the crossing rescaling used to reverse the sign of a single-edge polynomial.
 
 ### From SymmetricGroupBlocks
 

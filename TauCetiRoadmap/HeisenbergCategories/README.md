@@ -25,23 +25,20 @@ In the ordinary case all mixed morphism spaces in the quotient are finite free f
 monic cyclotomic parameters over a commutative ring, with the specified units and square root
 in the quantum case.
 
-Over a characteristic-zero field, assume `A` is nonnegatively graded and `A₀` is purely
-even and split semisimple. The final target is an isomorphism from the lattice Heisenberg algebra
-of the graded projective Cartan pairing to the split Grothendieck ring of the **degenerate**
-category after adjoining degree and parity shifts, finite sums and idempotent summands.
-For `A=k` the ordinary ungraded envelope gives the integral Heisenberg double, proving
-Khovanov's conjecture.
+For `A=k` over a characteristic-zero field, the final target identifies the split
+Grothendieck ring of the Karoubi envelope of the degenerate category with the integral
+Heisenberg double, proving Khovanov's conjecture.
 
 MonoidalSupercategories supplies the signed diagram calculus, envelopes and localized products.
-BrundanKleshchevIsomorphism supplies the ordinary affine and cyclotomic Hecke algebras.
+CyclotomicHeckeAlgebras supplies the ordinary affine and cyclotomic Hecke algebras.
 SchurWeyl supplies symmetric functions and Young idempotents. HeisenbergKacMoodyCategorification
 uses the ordinary presentations, bubble series and cyclotomic quotients.
 
 Layer 0 builds the wreath product algebras and the algebra of bubble labels. Layers 1 and 2
 present the degenerate and quantum categories. Layer 3 constructs comultiplication and tower
 actions, proves the bases, and identifies the effect of a full idempotent. Layer 4 treats
-generalized cyclotomic quotients. Layer 5 computes the degenerate Grothendieck ring and its
-coproduct.
+generalized cyclotomic quotients. Layer 5 computes the ordinary degenerate Grothendieck ring
+and its coproduct.
 
 ## Conventions
 
@@ -68,10 +65,11 @@ coproduct.
   `(u − x)⁻¹ = Σ_(n≥0) xⁿ u^(−n−1)`.
 - **Ordinary affine Hecke dictionary.** On `E^⊗n` for `A=k`, put `x_r` on the `r`-th string
   from the right and let `s_r` cross strings `r, r+1`, so that the degenerate dot slide is `s_r x_(r+1) − x_r s_r = 1`
-  in BrundanKleshchevIsomorphism's presentation. In the quantum case the upward crossing `τ`
+  in CyclotomicHeckeAlgebras' presentation. In the quantum case the upward crossing `τ`
   satisfies `τ − τ⁻¹ = z` (BSW-HKM (3.27)); with `ξ = q²` and `T_r = qτ_r` this is
-  BrundanKleshchevIsomorphism's `(T_r − ξ)(T_r + 1) = 0`, with `X_r` the dot. Record the full
-  translation, including `T_r X_r T_r = ξ X_(r+1)`, as a lemma.
+  CyclotomicHeckeAlgebras' `(T_r − ξ)(T_r + 1) = 0`, its parameter `q` being our `ξ`,
+  with `X_r` the dot. Record the full translation, including `T_r X_r T_r = ξ X_(r+1)`, as a
+  lemma.
 - **Quantum normalization.** Leftward cups and caps follow Brundan–Savage–Webster, *On the
   definition of quantum Heisenberg category* (cited as BSW-qH), so that `κ = 0` is the affine
   HOMFLYPT skein category of Brundan (BSW-HKM Remark 3.2). Use the `(+)`-bubble series of
@@ -126,14 +124,14 @@ TwoKacMoodyAlgebras.
   Propositions 4.13, 4.18). Forget the integer grading for inhomogeneous `f`. Take
   `W_0^f=R`. The tower maps are inclusions for `L>0` and `f=1` kills all positive ranks.
 - For `A=k` identify these presentations, bases and towers with those of
-  BrundanKleshchevIsomorphism. The finite degenerate algebra is `kS_n`. For the quantum
+  CyclotomicHeckeAlgebras. The finite degenerate algebra is `kS_n`. For the quantum
   dictionary, extend a commutative coefficient ring `Z` to `Z[q]/(q²−zq−1)` and put
   `T_i=qσ_i`, `ξ=q²`. The ordered skein monomials become unit multiples of the Bernstein
   basis. Descend the skein PBW basis to `Z` along this finite free faithfully flat extension,
   including for the cyclotomic quotient `H^f_n(Z)`. For split `f` over a field use the
   supplier's bound on dot spectra.
 
-*Needs:* §0.1; MonoidalSupercategories Layers 0, 6; BrundanKleshchevIsomorphism §§0.1–0.2, Layer 1;
+*Needs:* §0.1; MonoidalSupercategories Layers 0, 6; CyclotomicHeckeAlgebras §§0.1–0.5;
 Mathlib faithfully flat base change.
 
 **Check.** For `A=k[ε]/(ε²)` with `ε` even and `tr(1)=0, tr(ε)=1`, the rank-two dot slide is
@@ -511,48 +509,10 @@ adjunction, the one-strand corner and reflection. Their difference in the order 
 is `κ`. For the degenerate data `m(u)=u`, `n(u)=1`, the quotient is the tower of
 symmetric-group projectives. In rank two the images of `x_1,x_2` are `0,(12)` in `kS₂`.
 
-## Layer 5: the degenerate Grothendieck ring (HC5)
+## Layer 5: the ordinary Grothendieck ring (HC5)
 
-### 5.1 The lattice Heisenberg algebra
-
-Let `k` be a characteristic-zero field. Assume `A_i=0` for `i<0` and `A₀` is purely even
-and split semisimple, so every simple is absolutely irreducible of type M up to parity.
-These are the positive-grading hypothesis (†) of BSW-F and the splitting used to index
-wreath projectives by multipartitions. The trace pairs `A_i` with `A_(2d−i)`, so `d≥0`.
-Pass to a basic full corner. Choose one degree-zero primitive idempotent `e_i` for each
-indecomposable projective `P_i=e_i A` up to shifts, `1 ≤ i ≤ N`.
-
-- Form the split Grothendieck group of graded projective supermodules as a module over
-  `D=ℤ[π,q,q⁻¹]/(π²−1)`. Give it the Cartan form `⟨[P],[Q]⟩=q^(−d) gsdim Hom_A(P,Q)`,
-  with `gsdim V=Σ_(n,r) q^n π^r dim V_(n,r)` (BSW-F §9). Use the corner
-  `C_ij=q^(−d) gsdim(e_i A e_j)=⟨[P_j],[P_i]⟩` in the Heisenberg relations for right
-  projectives. Frobenius duality gives `C_ji=bar(C_ij)` with `bar(q)=q⁻¹, bar(π)=π`.
-- Construct the charge-`κ` lattice Heisenberg algebra `q-Heis_κ(A)` as the integral
-  double of two copies of `Sym_D^⊗N`. Pin the integral presentation by BSW-F (9.3),
-  (9.8)–(9.9). The two halves commute within themselves. In
-  `h^+_(m,i)e^-_(n,j)` the coefficient of `e^-_(n−r,j)h^+_(m−r,i)` is the graded
-  exterior binomial of `[κ]_d C_ij` of order `r`, for `0≤r≤min(m,n)`. Here
-  `[κ]_d=Σ_(a=0)^(κ−1) q^((κ−1−2a)d)` for `κ>0`, extended oddly in `κ` and by zero
-  at `κ=0`. Construct the binomials by the generating function (9.3), including
-  virtual classes. Prove that the Schur products form a basis with the two halves in
-  either order. Construct the conjugate-linear charge reversal
-  `s_λ,i^± ↦ s_(λᵀ),i^∓` (Lemma 9.2, Corollary 9.3).
-- For `κ=l+m` construct the coproduct `δ_(l|m)` from charge `κ` to the tensor product
-  at charges `l,m`. A power sum of index `n` maps to `p⁺⊗1+1⊗q^(−ldn)p⁺` in the positive
-  half and to `q^(mdn)p⁻⊗1+1⊗p⁻` in the negative half. Use the complete and elementary
-  functions to prove integrality (BSW-F Lemma 9.4).
-
-*Needs:* §§0.2, 3.4; MonoidalSupercategories Layer 4; SchurWeyl §§7.5–7.7; SymmetricFunctions §2.1.
-
-**Check.** For `A=k[ε]/(ε²)` with `ε` even in degree two and trace as in §0.2,
-`d=1` and the single Cartan entry is `q⁻¹+q`. At charge one the commutator
-`h⁺₁e⁻₁−e⁻₁h⁺₁` is `q⁻¹+q`.
-
-### 5.2 The ordinary ungraded specialization
-
-For `A=k` with `d=0`, `C₁₁=1` and `[κ]₀=κ`. Forget the formal degree and parity
-shifts (`q=π=1` on classes). This is the ordinary category over any characteristic-zero
-field, with the following integral statements.
+Take `A=k`, so `d=0`, over a characteristic-zero field `k`. The targets are the following
+integral statements about the ordinary degenerate category.
 
 - **The Heisenberg double** (BSW-K₀ §1). Extend `⟨p_m,p_n⟩_κ = δ_(m,n) nκ` to a Hopf pairing
   over `ℚ`. Show that it is integral on `Sym_ℤ`: the pairing of the two generating series of
@@ -585,61 +545,11 @@ field, with the following integral statements.
   `[Δ_(l|m)] γ_κ = ε_(l|m)(γ_l ⊗ γ_m) δ_(l|m)`, with `δ` from (1.7) and `ε` induced by
   the two colour inclusions into the localized product.
 
-*Needs:* §§1.2, 3.1–3.3, 5.1; SchurWeyl Layers 2–3, §§7.5–7.7; SymmetricFunctions §2.1;
+*Needs:* §§1.2, 3.1–3.3; SchurWeyl Layers 2–3, §§7.5–7.7; SymmetricFunctions §2.1;
 GrothendieckEulerForms §2.1.
 
 **Check.** For `κ=−1`, (1.6) gives `h_1^+ e_1^− = e_1^− h_1^+ − 1`. This is
 `[E][F]=[F][E]−1`, the class of the inversion isomorphism `EF ⊕ 1 ≅ FE`.
-
-### 5.3 Graded categorification and coproduct
-
-Under the hypotheses of §5.1, form the projective summands of `Wr_n(A)` from the
-idempotents `e_i` and Young idempotents, indexed by `N`-multipartitions of `n`.
-Identify their induction product, the comparison with affine wreath projectives, and
-the summands `S_λ⁺` of `E^⊗n` and their duals `S_λ⁻` (BSW-F §§3–5, especially Lemmas
-3.2–3.4 and Theorem 4.6).
-
-For `d>0` prove the additive conclusion needed for (10.1). The classes of
-`S_μ⁻ S_λ⁺` for `κ≥0`, or `S_μ⁺ S_λ⁻` for `κ≤0`, form a `D`-basis.
-
-- For `κ≥0` filter the sorted words `F^m E^n` of fixed excess `n−m` by length, as in
-  BSW-K₀ Theorem 7.1. Prove using §3.3 that the quotient at length `m+n` by maps
-  through shorter words is the tensor product of the two affine wreath algebras on
-  `m,n` strands (for `A^op,A`) and `Sym(A)`. Propagating diagrams and right bubbles
-  lift this algebra to the longest-word corner. Establish split exactness on graded
-  projective `K₀` at each step using the corner section as in §5.2, with homogeneous
-  maps between sums of shifts.
-- The quotient algebra is nonnegatively graded. Its degree-zero algebra is
-  `Wr_m(A₀^op) ⊗_k Wr_n(A₀) ⊗_k P`, where `P` is the ordinary polynomial symmetric
-  algebra on the degree-zero cocenter `C(A)₀`. The two wreath factors are split
-  semisimple. Compute the projective `K₀` of this algebra by polynomial homotopy
-  invariance. For graded projectives over the whole quotient, reduce modulo the positive
-  degrees and lift the resulting summands with their shifts. Pass to the union over the
-  finite length bounds and use reflection for `κ<0`.
-- For the direct-sum identities, first use the graded additive basis in the proof of
-  BSW-F Lemma 10.2. Its ungraded algebra map and the split maps of Corollary 10.4 give a
-  complementary summand of class zero after forgetting integer degree. Prove that this
-  summand vanishes. Use the generic two-tower evaluations of §3.3 to
-  detect its identity. On each finite-dimensional evaluation the vanishing split class
-  forces dimension zero.
-
-Prove that `γ_κ(s_λ^±)=[S_λ^±]` induces
-`q-Heis_κ(A) ≅ K₀(Kar(Heis_κ(A)_(q,π)))` over `D`. Construct the homogeneous
-direct-sum isomorphisms lifting the same-sign and mixed commutators with their degree
-and parity shifts (BSW-F Theorem 10.5). For `d=0` use the full corner, the symmetric
-product decomposition for `k^N` and §5.2. For `A=k` adjoining the shifts extends the
-ordinary Grothendieck ring from `ℤ` to `D`.
-
-Compute the images of the one-row and one-column summands under the graded
-comultiplication (BSW-F Theorem 5.15). With `ε_(l|m)` induced by the two colour
-inclusions into the localized product, prove
-`[Δ̃_(l|m)] γ_κ = ε_(l|m)(γ_l ⊗ γ_m) δ_(l|m)` (Theorem 10.6).
-
-*Needs:* §§3.1–3.4, 5.1–5.2; MonoidalSupercategories Layer 4; SchurWeyl Layers 2–3.
-
-**Check.** For the graded dual numbers of §5.1, §3.3 gives `End(1)₀=k[e₁(1)]`. The unit
-is indecomposable, and both `e₁(1)` and `1−e₁(1)` are nonunits. The polynomial factor is
-already present on the empty word.
 
 ## Downstream consumers
 
@@ -653,11 +563,15 @@ projective equivalences and all-up endomorphisms over its coefficient rings.
 This roadmap owns the finite, affine and cyclotomic wreath product algebras for a symmetric
 Frobenius superalgebra and the degenerate and quantum Frobenius Heisenberg categories of all
 charges. Its targets include their presentations, comultiplications, bases and generalized
-cyclotomic quotients, degenerate graded Morita invariance, and degenerate Grothendieck rings.
-BrundanKleshchevIsomorphism owns the ordinary affine and cyclotomic Hecke algebras.
+cyclotomic quotients, degenerate graded Morita invariance, and the Grothendieck ring of the
+ordinary degenerate category.
+CyclotomicHeckeAlgebras owns the ordinary affine and cyclotomic Hecke algebras.
 HeisenbergKacMoodyCategorification owns the Kac–Moody action built from an ordinary
-Heisenberg action. Quantum Grothendieck-ring categorification is conjectural even for
-`A=k` and lies outside the scope, as does thickened Heisenberg categorification in positive
+Heisenberg action. The graded Grothendieck ring of the degenerate Frobenius Heisenberg
+category for general `A` (BSW-F Theorems 10.5–10.6) lies outside the scope: the published proof
+assumes, in Lemma 10.1, that the degree-zero bubbles are `k`, and this fails for the even dual
+numbers, where `End(1)₀=k[e₁(1)]`. Quantum Grothendieck-ring categorification is conjectural even
+for `A=k` and lies outside the scope, as does thickened Heisenberg categorification in positive
 characteristic.
 
 ## Exact supplier contracts
@@ -666,8 +580,8 @@ characteristic.
 
 Layer 0 supplies the Frobenius superalgebra, tensor signs and symmetric superalgebra.
 Layer 2 supplies monoidal supercategories, superfunctors and endofunctors. Layer 4 supplies
-parity and degree shifts, additive Karoubi completion of the `(Q,Π)`-envelope, its
-projective-module interpretation and its split Grothendieck ring. Layer 5 supplies the
+parity and degree shifts, additive Karoubi completion of the `(Q,Π)`-envelope and its
+projective-module interpretation. Layer 5 supplies the
 presentation by signed string diagrams, inversion of matrices and pivotality. Layer 6
 supplies module supercategories, extension to supercommutative coefficients, completed
 linear products, the symmetric products `⊙` and `⊙_(2d)`, localization, and the free
@@ -677,13 +591,14 @@ symmetric monoidal supercategory on an object carrying a superalgebra.
 
 The one-object cases of §§0.2–0.3 give linear presentations by generators and relations,
 including inversion of matrices. §§0.4–0.5 supply additive and Karoubi envelopes, their
-monoidal structures and the split Grothendieck ring. [Roadmap PR #4043](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4043)
+monoidal structures and the split Grothendieck ring.
 
-### From BrundanKleshchevIsomorphism
+### From CyclotomicHeckeAlgebras
 
-§§0.1–0.2 supply the affine and cyclotomic presentations, including base change. Layer 1 supplies
-the ordered PBW bases over coefficient rings, strand-adjoining maps and bimodules, and the
-spectral bound by shifts of the cyclotomic roots over a splitting field.
+§§0.1–0.3 supply the affine and cyclotomic presentations, their ordered bases over coefficient
+rings and base change. §0.4 supplies the spectral bound by shifts of the cyclotomic roots over a
+splitting field. §0.5 supplies the strand-adjoining maps, the induction and restriction bimodules
+and the cyclotomic Mackey decomposition.
 
 ### From SchurWeyl
 

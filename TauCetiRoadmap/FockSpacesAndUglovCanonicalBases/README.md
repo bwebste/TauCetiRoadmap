@@ -20,10 +20,13 @@ Kazhdan–Lusztig formulas, and the two transition matrices satisfy a transposed
 KacMoodyPartII supplies the abstract crystal and global-basis theorems. The affine Hecke algebra
 of AffineHeckePolynomialRepresentations and the ordinary polynomials of KazhdanLusztigCombinatorics
 supply the finite-wedge calculations. HeisenbergKacMoodyCategorification uses the vacuum crystal
-to describe the branching graph of a cyclotomic Hecke tower.
+to describe the branching graph of a cyclotomic Hecke tower. CyclotomicHeckeAlgebras has the
+Fock space of a dominance-separated multicharge in the conventions of graded Specht modules, and
+§1.5 compares it with the charged spaces here.
 
 Layer 0 constructs charged diagrams and their abaci. Layer 1 gives the Fock action, the crystal
-rule, its integer-content version, and the irreducible global basis. Layers 2 and 3 construct the
+rule, its integer-content version, the irreducible global basis and the comparison with the
+Fock space of graded Specht modules. Layers 2 and 3 construct the
 parabolic Hecke modules and finite wedges. Layer 4 passes to semi-infinite wedges and their
 canonical bases. Layer 5 proves the inversion formula.
 
@@ -166,6 +169,34 @@ crystal vectors modulo `qL[𝐬]` (U Theorem 2.5).
 
 **Check.** In the charge-zero level-one example of §1.2 the bar fixes `f₁f₀|∅⟩`, so
 `G((2),0) = |(2)⟩ + q|(1,1)⟩`.
+
+### 1.5 Comparison with the dominance-separated Fock space
+
+Let `F(Λ)` be the Fock space of CyclotomicHeckeAlgebras §3.2 with `e = n` and multicharge
+`k_b = s_b mod n`. Its order puts component `b` above component `b+1`, and higher rows above lower
+rows within a component. Suppose `s_b−s_(b+1) > 2D` for all `b`. In total sizes at most `D` the
+decreasing `(content,b)` order on corners of one residue is then the order from above to below. For
+`μ = λ ∪ {γ}` this gives `N_i^>(λ,μ) = d^γ(λ)` and `N_i^<(λ,μ) = d_γ(μ)` in the notation there.
+Prove that the `ℚ`-linear bijection `θ` with `θ(q) = q⁻¹` and `θ|λ,𝐬⟩ = M_λ` satisfies
+
+`θ f_i = F_i θ`, `θ e_i = E_i θ`, `θ t_i = K_i⁻¹ θ`
+
+on vectors whose sizes, before and after the operator, are at most `D`. The assignment
+`q ↦ q⁻¹, e_i ↦ E_i, f_i ↦ F_i, t_i ↦ K_i⁻¹` is a semilinear isomorphism of the derived algebras.
+For other lifts of the residues the two orders on corners differ. There the comparison is only
+between the vacuum components, through §1.2.
+
+As `θ` exchanges `q=0` and `q=∞`, it does not carry the crystal of §1.2 to that of
+CyclotomicHeckeAlgebras §3.3. Both vacuum components are `B(Λ)`. The bijection between them
+follows equal coloured paths from the empty multipartition. At level one it matches `n`-regular
+with `n`-restricted partitions and preserves residue content, whereas transposition negates
+residues.
+
+*Needs:* §§0.1, 1.1–1.2; CyclotomicHeckeAlgebras §§3.2–3.3.
+
+**Check.** At `n=2`, level one and charge zero, `θ` sends `f₁|(1)⟩ = |(2)⟩ + q|(1,1)⟩` to
+`F₁M_((1)) = M_((2)) + q⁻¹M_((1,1))`. The path `0,1` ends at `(2)` here and at `(1,1)` in the
+restricted labelling.
 
 ## Layer 2: affine Hecke algebras and parabolic Kazhdan–Lusztig bases (FU2)
 
@@ -332,7 +363,6 @@ all others vanish.
 
 ## Downstream consumers
 
-BrundanKleshchevIsomorphism uses the charged boxes of §0.1 for its graded Specht modules.
 HeisenbergKacMoodyCategorification uses §§1.2–1.3 for the finite-cycle and infinite-chain
 branching graphs. SymmetricGroupBranchingAndEquivalences uses the level-one partition labels.
 In characteristic zero Ariki's theorem relates the specialization of the positive basis on the
@@ -343,8 +373,12 @@ two bases specialized at `q=1`, under their standard-object and charge dictionar
 
 ## Scope and ownership
 
-This roadmap owns the charged Fock models, their good-node crystals, the parabolic Hecke modules
-used for the wedges, level-rank duality, the two canonical bases and their transition formulas.
+This roadmap owns Uglov's charged Fock spaces for an arbitrary integral multicharge and their
+good-node crystals, the parabolic Hecke modules used for the wedges, level-rank duality, the two
+canonical bases and their transition formulas. CyclotomicHeckeAlgebras owns the Fock space `F(Λ)`
+in the dominance-separated order of graded Specht modules, the crystal of restricted
+multipartitions, its bar involution and dual canonical basis, and the graded decomposition
+numbers. §1.5 is the comparison.
 The geometric positivity, decomposition-number and category `O` identifications lie outside
 its scope, as does the quantum toroidal action. QuantumEnvelopingAlgebras and KacMoodyPartII
 own the general quantum algebra and its crystal theory. KazhdanLusztigCombinatorics owns the
@@ -372,6 +406,11 @@ coordinate. §2.3 supplies the highest-weight character formula used in §4.2.
 2.1–2.3 give integrable highest-weight modules, Kashiwara operators and lower crystal bases.
 §§3.2–3.4 identify the highest-weight crystal. §§5.1–5.3 supply balanced triples, the
 divided-power form and lower global bases.
+
+### From CyclotomicHeckeAlgebras
+
+§§3.2–3.3 supply the dominance-separated Fock space and the crystal of restricted
+multipartitions, for the comparison in §1.5 only.
 
 ### From AffineHeckePolynomialRepresentations
 
