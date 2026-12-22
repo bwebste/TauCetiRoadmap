@@ -292,6 +292,20 @@ Build the combinatorics, over a fixed level `ℓ`:
   `H^f_n = H^g_n`. In BK's setting
   (`Q_m = q^(k_m)`, resp. `Q_m = k_m`) every eigenvalue lies in `q^I`, resp. in `I` (Brundan–Kleshchev
   §§3.1, 4.1, citing Grojnowski; this is the special case).
+  **Alternative proof, without the cellular basis.** `H^f_n` is finite-dimensional by the spanning
+  half of §0.3, and nilpotence may be checked over an algebraic closure of the field. There, prove
+  by induction on `r` that every eigenvalue of `X_r` on a finite-dimensional `H^f_n`-module is
+  `q^m Q` with `f(Q) = 0` and `|m| < r`. For `r = 1` this is `f(X₁) = 0`. For the step, let `b` be
+  an eigenvalue of `X_(r+1)`, choose a common eigenvector `w` of the commuting `X_r` and `X_(r+1)`
+  with eigenvalues `a` and `b`, and put `Θ_r = (1 − X_(r+1)X_r⁻¹)T_r + (q − 1)X_(r+1)X_r⁻¹`. Then
+  `Θ_r X_(r+1) = X_r Θ_r` and `Θ_r² = (1 − qX_(r+1)X_r⁻¹)(1 − qX_r X_(r+1)⁻¹)` (Brundan–Kleshchev
+  (4.10)–(4.12)). If `Θ_r w ≠ 0`, it is an eigenvector of `X_r` with eigenvalue `b`; if
+  `Θ_r w = 0`, then `Θ_r² w = 0` gives `b = q^(±1) a`. In the degenerate case use
+  `θ_r = s_r(x_r − x_(r+1)) + 1`, with `θ_r x_(r+1) = x_r θ_r` and `θ_r² = 1 − (x_r − x_(r+1))²`
+  (Brundan–Kleshchev (3.10)–(3.12)), so that `b = a ± 1` when `θ_r w = 0`. The scalar `q^m Q`
+  (resp. `Q + m`) with `|m| < n` is the residue of a node in the first row or column of a
+  component. As §§1.2–1.4, 1.8 and 1.9 use nothing else from §0.4, this makes them independent of
+  the cellular bases.
 - The content corollary (as reviewed in DM §2): symmetric polynomials in the `X_r` act on `S(λ)` by
   the scalar obtained by substituting the residues of the nodes of `λ`.
 
@@ -408,6 +422,13 @@ the `X_r`. For `α` a content, `e_α = Σ_(𝐢∈J^α) e(𝐢)` is central (it 
   for `T_r` in Theorems 3.16 and 3.19 (the three cases `i_r = i_(r+1)`, `i_(r+1) = q i_r` or
   `i_r + 1`, and otherwise).
 
+**Order of evaluation.** The relations between the `ψ_r` (Brundan–Kleshchev Theorems 3.2 and 4.2)
+are proved from identities between power series in the `y`'s. Prove each identity, with every
+cancellation of a difference `y_a − y_b`, in the power series ring, which is a domain, and only
+then evaluate it at the nilpotent `y_r ∈ H^f_n`. After evaluation, `(y_a − y_b)e(𝐢)` is nilpotent
+and cannot be cancelled. For `i_r = i_(r+1)`, prove `ψ_r² e(𝐢) = 0` without the idempotent
+`(T_r + 1)/(1 + q)` (resp. `(s_r + 1)/2`), which does not exist for `e = 2`.
+
 *Needs:* §0.3, §0.4 (eigenvalue lemma); Mathlib `IsNilpotent`, `IsIdempotentElem`.
 
 **Checks.** `ℓ = 1`, `f = X − 1`, `n = 2`, `q` of infinite order, `J = {1, q, q⁻¹}`: `e(1, q)` projects to
@@ -425,12 +446,37 @@ of §1.2. The proof is that of Brundan–Kleshchev: the generators satisfy the r
 finite-dimensional with nilpotent `y_r` (Brundan–Kleshchev Lemma 2.1 and Corollary 2.2, which
 KLRAlgebras §6.2 proves for every Cartan datum).
 
+**Alternative proof, with one map and a dimension count.** Use only the homomorphism
+`⊕_α R^Λ_α → H^Λ_n` of Theorem 3.2 (resp. 4.2).
+
+- It is surjective. Its image contains the `e(𝐢)` and `y_r`, hence the `X_r` (resp. `x_r`) and
+  every power series in the `y`'s. Solving the definition of `ψ_r e(𝐢)` for the Hecke generator
+  gives `T_r e(𝐢) = (ψ_r Q_r(𝐢) − P_r(𝐢)) e(𝐢)` (resp. `s_r e(𝐢) = (ψ_r q_r(𝐢) − p_r(𝐢)) e(𝐢)`),
+  with the power series of Brundan–Kleshchev §4.3 (resp. §3.3); these are the formulas (4.43) and
+  (3.42).
+- `Σ_α dim R^Λ_α = ℓⁿ n!`, over `α` of height `n`. Forget gradings and put `E = ⊕ᵢ Eᵢ`, `F = ⊕ᵢ Fᵢ`
+  for the functors of KLRAlgebras §6.2. On `R^Λ(β)`-modules only finitely many summands are
+  nonzero. Every column of the Cartan matrix of `Γ_e` sums to `0`, so `Σᵢ ⟨hᵢ, Λ − β⟩ = ℓ`, and the
+  isomorphisms there (Kang–Kashiwara Theorems 5.1 and 5.2) give `[E][F] = [F][E] + ℓ` on classes of
+  projectives. As `E R^Λ(0) = 0`, it follows that `[Eⁿ Fⁿ R^Λ(0)] = ℓⁿ n! [R^Λ(0)]`. The left side
+  is `⊕_α R^Λ_α` as a vector space, since `Fⁿ R^Λ(0) = ⊕_𝐢 R^Λ e(𝐢)` and `Eⁿ` sums the
+  `e(𝐢)`-components.
+- `dim H^Λ_n = ℓⁿ n!` by §0.3. So the surjection is an isomorphism, and as it sends `e_α` to `e_α`
+  it restricts to `R^Λ_α ≅ H^Λ_α` for each `α`.
+
+This replaces Theorems 3.3 and 4.3, Lemmas 3.4 and 3.5, and the check that the maps are inverse.
+
 The relations depend only on `e`, not on `q` (Brundan–Kleshchev, after the Main Theorem). Both
 sides are `0` together.
 
 *Needs:* §1.2; KLRAlgebras §6.2 (finite generation; nilpotence of the `y_r` follows, since `R^Λ_α`
 is finite-dimensional and graded with `y_r` homogeneous of positive degree); Tau Ceti
 `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.lift`.
+
+**Checks.** `Λ = 2Λ₀`, `n = 2`, where `ℓⁿ n! = 8`. For every `e`, `R^Λ(2α₀)` is the cyclotomic
+nilHecke algebra `M₂(F)`, of dimension `4`, in which `y₂ = −y₁ ≠ 0` and `y₁² = 0`, so `y₁ − y₂`
+cannot be cancelled. For `e ≠ 2` the other nonzero blocks are `R^Λ(α₀ + α₁)` and `R^Λ(α₀ + α₋₁)`,
+of dimension `2` each; for `e = 2` there is one, of dimension `4`.
 
 ### 1.4 Rouquier's form for a finite set of eigenvalues
 
@@ -1075,7 +1121,11 @@ does not consume this roadmap.
   Invent. Math. 178 (2009), 451–484, arXiv:0808.2032. Main Theorem and Corollaries 1–2 (§1);
   Lemma 2.1, Corollary 2.2; §3.1 (degenerate blocks and relations), Lemma 3.1, Theorems 3.2–3.3,
   Lemmas 3.4–3.5, §3.5; §4.1 (non-degenerate relations and their consequences), Lemma 4.1,
-  Theorems 4.2–4.3, §4.5; §5; Theorems 6.1, 6.4, 6.5, Corollaries 6.2–6.3.
+  Theorems 4.2–4.3, §4.5; (3.10)–(3.12), (3.42), (4.10)–(4.12), (4.43); §5; Theorems 6.1,
+  6.4, 6.5, Corollaries 6.2–6.3.
+- S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
+  Khovanov–Lauda–Rouquier algebras*, Invent. Math. 190 (2012), 699–742, arXiv:1102.4677.
+  Theorems 5.1–5.2 (through KLRAlgebras §6.2).
 - R. Rouquier, *2-Kac–Moody algebras*, arXiv:0812.5023. §3.1.2 (degenerate affine Hecke algebras),
   §3.1.4 (affine Hecke algebras), §3.2.1 (definition of `H_n(Q)`), §3.2.4 (quivers, `Qᵢⱼ`, disjoint
   unions), §3.2.5 (type-`A` graphs), §3.2.6: Proposition 3.15, Theorem 3.16, Corollary 3.17,

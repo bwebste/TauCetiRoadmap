@@ -11,7 +11,7 @@ cd TauCetiRoadmap
 
 | Draft | What to check |
 | --- | --- |
-| [1. Cyclotomic Hecke algebras](TauCetiRoadmap/CyclotomicHeckeAlgebras/README.md), new sections only | §0.5 (the tower and the cyclotomic Mackey decomposition), §1.8 (the completed affine isomorphism, especially its proof and the units `A_r`) and §1.9 (compatibility with the tower). |
+| [1. Cyclotomic Hecke algebras](TauCetiRoadmap/CyclotomicHeckeAlgebras/README.md), new material only | §0.5 (the tower and the cyclotomic Mackey decomposition), §1.8 (the completed affine isomorphism, especially its proof and the units `A_r`) and §1.9 (compatibility with the tower). Also the passages marked *Alternative proof* in §0.4 (eigenvalue lemma) and §1.3 (one map and a dimension count), and *Order of evaluation* in §1.2. |
 | [2. Heisenberg and Frobenius Heisenberg categories](TauCetiRoadmap/HeisenbergCategories/README.md) | The general Frobenius constructions and their ordinary specializations, especially comultiplication, bases and cyclotomic quotients in §§3.1–4.2. Layer 5 covers only the ordinary case `A = k`. |
 | [3. Abelian Kac–Moody categorifications](TauCetiRoadmap/AbelianKacMoodyCategorifications/README.md) | The simple and projective crystals, the tricolore basis and which tensor product each Grothendieck group realizes, including the bar involution in §4.3. |
 | [4. Fock spaces and Uglov canonical bases](TauCetiRoadmap/FockSpacesAndUglovCanonicalBases/README.md) | The lower-crystal convention in §§0.1 and 1.2, finite-wedge actions, truncation, the inversion formula, and the comparison with the other Fock space convention in §1.5. |
