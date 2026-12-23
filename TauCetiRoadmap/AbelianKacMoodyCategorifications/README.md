@@ -219,15 +219,32 @@ to each finite-type Levi of rank at most two. There the module is locally finite
 two-sided perfect basis has the crystal of an integrable module (Berenstein–Kazhdan Theorem
 5.55, KacMoodyPartII §3.4). For a Schurian category the crystal of the dual perfect basis is
 the simple crystal transported along `P(b) ↦ hd P(b) = L(b)` (Brundan–Davidson, after
-Corollary 4.34). Sweet functors (§0.2) preserve finite dimension, so the action restricts to
-the locally finite abelian category of finite-dimensional modules, which has the same
-simples. Normality of the Schurian crystal is therefore the locally finite abelian case
-above. It needs no comparison of projective bases and no global upper bound on Schurian
-weights. Keep the original weight label, testing only the coroots of the finite Levi.
+Corollary 4.34). Sweet functors need not send simples to objects of finite length
+(Brundan–Davidson Remark 4.36), so do not restrict to finite-dimensional modules. Instead,
+for each `b` and each finite-type Levi `J` of rank at most two, pass to a finite Serre
+quotient as in the proof of Brundan–Davidson Theorem 4.27:
+- **Finite support.** Let `S` be the set of `a` such that `P(a)` is a summand of a word in
+  the `E_j, F_j` (`j ∈ J`) applied to `P(b)`. The class `[P(b)]` generates a
+  finite-dimensional module for the finite-type Levi, which acts integrably. So finitely many
+  word classes span all of them, and `S` is the union of their supports, since word classes
+  have nonnegative coefficients in the projective basis. `S` is closed under the Levi
+  functors on projectives.
+- **The quotient.** The simples outside `S` span a Serre subcategory, preserved by `E_j`
+  and `F_j`: test `Hom(P(a), E_jM) ≅ Hom(F_jP(a), M)` for `a ∈ S`. The quotient is the
+  module category of the finite-dimensional corner `eAe`, `e = Σ_(a∈S) 1_a`, in a basic
+  locally unital model, and the action, its relations and its biadjunctions descend.
+- **Same crystal.** A quotient `E_jL(a) ↠ L(c)` gives `L(a) ⊂ F_jL(c)`, so `P(c)` is a
+  summand of `E_jP(a)`, and likewise for `F_j`. So the `J`-component of `b` lies in `S`.
+  The quotient functor is exact, so the simple head and socle of §2.1 survive and carry the
+  same labels.
+- **Conclude.** The quotient is locally finite abelian, so the case above applies to its
+  `J`-action.
+
+Keep the original weight label, testing only the coroots of the finite Levi.
 Brundan–Davidson's "normal crystal" (Definition 4.30) is the rank-one notion of §2.1, not
 Kashiwara's, so their Theorem 4.31 does not supply this step.
 
-*Needs:* §§0.2, 2.1; KacMoodyPartII §§0.3, 3.2–3.4.
+*Needs:* §§0.1–0.2, 2.1; KacMoodyPartII §§0.3, 3.2–3.4.
 
 ### 2.3 Grassmannian endomorphism algebras
 
@@ -435,48 +452,81 @@ dot is `y/a−1=0`.
 For two tricolore words with the same ordered coloured strands, prove that the unrestricted
 tricolore Hom space is free over the polynomial parameter ring. A basis consists of one
 chosen minimal diagram for each compatible matching of oriented black endpoints, decorated
-with nonnegative dot powers on its arcs and a monomial of bubbles in the external region
-(CB Proposition 4.5, Unf Theorem 5.11). This holds at all exterior weights. Let `R_u` be the universal ring of homogeneous KLR coefficients, with the leading coefficients
-`t_ij` inverted, and deformation variables `z_j`. Prove spanning over `R_u` as in the first
+with nonnegative dot powers on its arcs and a monomial of bubbles in the external region.
+This holds at all exterior weights. CB Proposition 4.5 is the undeformed statement; CB v5
+footnote 8 withdraws its published proof. Unf Theorem 5.11 is the deformed statement over
+`ℂ[z]`, proved in Unf §§5.2–5.3 and 6.6; that proof is the model here. Let `R_u` be the
+universal ring of homogeneous KLR coefficients, with the leading coefficients `t_ij`
+inverted, and deformation variables `z_j`. Prove spanning over `R_u` as in the first
 paragraph of Unf §6.6: minimal diagrams for one matching agree modulo fewer crossings, and
 bigons are removed. For independence let `F` be the fraction field of the coefficient part
 of `R_u`. It has characteristic zero, so the hypotheses of §4.1 hold, and the `z_j` are
-algebraically independent over `F`. Pass to an algebraic closure `K̄` of `F(z)` and run
-Unf §§5.2–5.3 and 6.6 with `F` in place of the base field.
+algebraically independent over `F`. Work over algebraic closures of extensions of `F(z)` by
+the fresh parameters introduced below, running Unf §§5.2–5.3 and 6.6 with `F` in place of
+the base field. Write `K̄` for the current one. The test is ungraded, as in §3.3.
 
-- **Spectra.** Close `{z_j}` under `Q_ij(u,v)=0` (Unf Definition 5.6). Every eigenvalue in
-  the closure is algebraic over `F(z_m)` for exactly one `m`, because `F(z_m,z_(m′))` has
-  transcendence degree two (the argument after Unf Definition 5.7). So strands from
+- **Spectra.** For each colour `i` close `{z_m : h_i(λ_m) ≠ 0}` under `Q_ij(u,v)=0` (Unf
+  Definition 5.6). Every eigenvalue in the closure is algebraic over `F(z_m)` for exactly one
+  `m`, by the argument after Unf Definition 5.7. That argument uses unit top coefficients of
+  `Q_ij` in both variables, so algebraicity passes both ways along an edge. It also needs
+  `F(z_m,z_(m′))` to have transcendence degree two. If factoring `Q_ij` needs algebraic
+  constants, adjoin them to `F` first; the parameters stay independent. So strands from
   different coloured factors lie in different components of the unfurled diagram. The
   induced mixed category of §3.3 over `K̄` is then equivalent to the tensor product of the
   single-factor categories (Unf Lemmas 5.9–5.10, with the functor of Unf Lemma 6.7 as
   quasi-inverse, using §4.2). In each of these a single strand with eigenvalue `z_m` has
-  endomorphisms `K̄[y]/(y^|h_i(λ_m)|)` (Unf (5.7)).
+  endomorphisms `K̄[x]/((x−z_m)^N)`, `N=|h_i(λ_m)|`. That is Unf (5.7), which is stated in
+  the unfurled dot `x−z_m`; the powers `1,x,…,x^(N−1)` are a triangular change of basis.
 - **Auxiliary weights.** A relation and its derivation involve a finite set `J` of colours.
   To supply arbitrary auxiliary dominant weights there, embed `X` in `X ⊕ ℤ^J` by
   `λ ↦ (λ,0)`, take roots `(α_j,0)` and coroots `(λ,n) ↦ h_j(λ)+n_j`. Region labelling
-  identifies each original word Hom with its Hom in this realization as in §3.1. Adding a
-  cancelling pair `(μ,−μ)` of a dominant and an antidominant factor leaves the exterior
-  weight unchanged.
-- **Testing a relation** (Unf §6.6). Given a nontrivial relation among the proposed basis
-  elements, compose with the diagrams that pull all black strands to the left. Choose a
-  matching `D` with the most crossings among its terms. For each arc `a` of `D` add a
+  identifies each original word Hom with its Hom in this realization as in §3.1. This keeps
+  any dependence among the simple roots; where a cited argument assumes independent roots,
+  first pass to the independent-root cover of §3.1. As in Unf §6.6, evaluate on an auxiliary
+  sequence of coloured factors placed to the left of the relation's own coloured strands,
+  acting on its empty black word. Keep the relation's coloured strands and their parameters.
+  The auxiliary sequence has total weight the left exterior weight `μ`. For this choose
+  `n ∈ ℤ^J` with `(μ,n)` and `(0,n)` dominant, and use the factors `(μ,n)` and `(0,−n)`.
+  Further cancelling pairs `(ν,−ν)` of a dominant and an antidominant factor leave the
+  exterior weight unchanged.
+- **Testing a relation** (Unf §6.6, pp. 54–56). Given a nontrivial relation among the
+  proposed basis elements, compose with the diagram pulling all black strands to the left and
+  with its reflection. After the projection below this loses nothing: the double crossing of
+  a black strand of eigenvalue `β` with a coloured strand of parameter `z` is a power of
+  `x−z`, a unit since the fresh eigenvalues differ from every parameter of the relation.
+  Choose a matching `D` with the most crossings among the terms. For each arc `a` of `D` add a
   cancelling pair whose factor `λ_a` is dominant or antidominant according to the arc's
   orientation at its left end and pairs nonzero with the arc's coroot. Project to the
-  eigenspace where both ends of `a` have eigenvalue `z_a`. Only terms with matching `D`
-  survive, since any other matching joins ends with different eigenvalues or has fewer
-  crossings. In the single-factor categories the diagrams with matching `D` and fewer than
-  `|h_(i_a)(λ_a)|` dots on each arc `a` form a basis, by Unf (5.7), adjunction and the
-  commutation of functors from different components. Take the `λ_a` large enough for the
-  dot powers in the relation. A clockwise bubble at the left evaluates to a coefficient of
-  `∏_m (w−z_m)^(h_i(λ_m))`, and a counterclockwise one to a coefficient of its inverse.
-  Further pairs `(ν,−ν)` with `ν` strictly dominant and fresh parameters make any finitely
-  many monomials in the clockwise bubbles algebraically independent over `F`. So every
-  coefficient of the relation vanishes.
-- **Descent.** The proposed basis is therefore independent over `F(z)`, hence over the
-  domain `R_u`, where it spans, so it is a basis over `R_u`. Hom spaces commute with base
-  change, since they are cokernels of maps between free modules. This gives the basis before
-  the induced quotient over every coefficient ring and at `z=0`.
+  eigenspace where both ends of `a` have the eigenvalue `z_a` of `λ_a`. By Unf (6.14)–(6.15)
+  and (6.20)–(6.22), the projection of a diagram is the image of one with at most as many
+  crossings, with equality only if the eigenvalues agree at the two ends of each strand. The
+  projected endpoints admit only the matching `D`, so every term with another matching
+  projects to zero. Bend arcs to vertical strands by adjunction and separate components by
+  the invertible interchanges. Use the same minimal lift and dot positions throughout, so the
+  common invertible factor is tracked. Then, as a Hom in the unfurled test category, the
+  diagrams with matching `D` and fewer than `|h_(i_a)(λ_a)|` dots on each arc `a` are
+  linearly independent, by Unf (5.7) on each strand. Take the `λ_a` large enough for the dot
+  powers in the relation.
+- **Bubbles.** A clockwise `i`-bubble at the left evaluates to a coefficient of
+  `∏_m (w−z_m)^(h_i(λ_m))`, and a counterclockwise one to a coefficient of its inverse. Let
+  `N_i` bound the indices of the `i`-bubbles in the relation. For each `i ∈ J` add `N_i`
+  further pairs `(ω_i,−ω_i)`, where `ω_i` has coroot coordinates `δ_ij` in `ℤ^J`, with fresh
+  parameters `u_s` and `v_s`, disjoint for different colours. The normalized clockwise
+  `i`-series, in `T=w⁻¹` with constant term 1, acquires the factor
+  `∏_s (1−u_sT)/(1−v_sT)`. Setting the `v_s` to zero makes its first `N_i` coefficients a
+  unitriangular affine change of the elementary symmetric polynomials in the `u_s`. So these
+  coefficients are algebraically independent over the field generated by `F` and all other
+  parameters. Distinct bubble monomials are then linearly independent over the field of
+  coefficients of the relation. Express counterclockwise bubbles through the clockwise ones,
+  so every coefficient of the relation vanishes. (Unf §6.6 asks for "monomials" to be
+  algebraically independent; it is the bubbles themselves that are.)
+- **Descent.** The proposed basis is therefore independent over `F(z)`, the fraction field
+  of the domain `R_u`, where it spans, so it is a basis over `R_u`. Each Hom space is the
+  cokernel of the map from the free module on local relations in all diagram contexts to the
+  free module on diagrams with the given boundary. Tensoring preserves this presentation,
+  along any specialization and without flatness. This gives the basis before the induced
+  quotient over every coefficient ring and at `z=0`. The homogeneous presentation at `z=0`
+  gives the graded statement.
 
 - Forget grading shifts. The split `K₀(X^λ)` at `q=1` identifies the word projective
   classes with the iterated Chevalley vectors in the tensor product of the integral
@@ -510,7 +560,7 @@ Unf §§5.2–5.3 and 6.6 with `F` in place of the base field.
   properties for the map induced by diagram reflection, on the empty word and on the
   divided-power words.
 
-*Needs:* §§3.3, 4.2; GrothendieckEulerForms §§2.1, 2.6, 6.3, 6.6;
+*Needs:* §§3.1, 3.3, 4.2; GrothendieckEulerForms §§2.1, 2.6, 6.3, 6.6;
 QuantumEnvelopingAlgebras §1.2; KacMoodyPartII §§1.2, 1.4, 7.3, 7.5–7.6.
 
 **Check.** With no coloured strands the unrestricted diagrams still have the bubble algebra
@@ -611,11 +661,11 @@ Section 1.2 supplies the Chevalley coproduct used in the graded tensor product.
 - R. Rouquier, *2-Kac–Moody algebras*, [arXiv:0812.5023](https://arxiv.org/abs/0812.5023).
 - R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, Algebra Colloq. 19 (2012), 359–410.
 - J. Brundan and N. Davidson, *Categorical actions and crystals*, Contemp. Math. 683 (2017), 105–147.
-  [DOI](https://doi.org/10.1090/conm/683/13724), [arXiv:1603.08938](https://arxiv.org/abs/1603.08938)
+  [DOI](https://doi.org/10.1090/conm/683/13724), [arXiv:1603.08938v2](https://arxiv.org/abs/1603.08938v2) for numbering
 - J. Brundan and C. Stroppel, *Semi-infinite highest weight categories*, Mem. Amer. Math. Soc. 293
   (2024), [arXiv:1808.08022](https://arxiv.org/abs/1808.08022), §2.
 - A. Berenstein and D. Kazhdan, *Geometric and unipotent crystals II*, Contemp. Math. 433 (2007),
-  13–88. [arXiv:math/0601391](https://arxiv.org/abs/math/0601391)
+  13–88. [arXiv:math/0601391v4](https://arxiv.org/abs/math/0601391v4) for numbering
 - B. Webster, *Canonical bases and higher representation theory*, Compos. Math. 151 (2015), 121–166,
   using the proof reference for Proposition 4.5 in [arXiv:1209.0051v5](https://arxiv.org/abs/1209.0051v5).
 - I. Losev and B. Webster, *On uniqueness of tensor products of irreducible categorifications*,
