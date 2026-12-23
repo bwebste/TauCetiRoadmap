@@ -323,8 +323,9 @@ the central characters of simple `A_R`-supermodules. Use left multiplication on
   the eigenvalues of `z c₁` and `μ²−ημ−1=0`. Require
   `(Γ_R Ξ_f) ∩ (Γ_R Ξ_g)=∅` (BSW-qF (8.16), Lemma 8.5).
 
-Bound all dot spectra by the indicated translates or orbits (BSW-F Corollary 6.6,
-BSW-qF Corollary 8.4). The localization then acts on the additive, parity- and
+Bound the dot spectra on each tower by the indicated translates or orbits (BSW-F Corollary 6.6,
+BSW-qF Corollary 8.4). These bounds hold for each tower alone; the separation is used only to
+extend the product action across the localization (BSW-qF Lemma 8.5). The localization then acts on the additive, parity- and
 idempotent-completed `R`-linear product of `V(f)` and `V(g)∨`. Identify this product
 `V(f|g)` with finite-support families of projectives over
 `W_r^f(A_R) ⊗_R W_s^g(A_R^op)`. Compose with `Δ_(−a|b)`. On the pair of rank-zero regular
@@ -457,7 +458,11 @@ For the general Frobenius algebra take the finite-dimensional coefficient supera
 §3.2. Evaluation at the vacuum factors through the ideal of §4.1 and induces an equivalence
 of module supercategories `Kar(H_R(f|g)_π) ≃ V(f|g)` (BSW-F Theorem 6.9, BSW-qF Theorem
 8.7). Show fullness, faithfulness and generation by the mixed induction and restriction
-words. When `g=1` separation is automatic and only the `f`-tower survives (BSW-F Remark
+words. In the quantum case the vacuum and generation calculations use the two towers of §3.2,
+each with the data of BSW-qF (6.1), Theorems 6.2–6.3 and Lemma 6.4: `V(f)` with
+`f(0)=u²·1`, and `V(g)∨`, the `g`-tower over `A_R^op` with `g(0)=v²·1`. The trace
+conditions printed after BSW-qF (8.13), and the label `W^f` on the second tower in (8.14),
+are replaced by these. When `g=1` separation is automatic and only the `f`-tower survives (BSW-F Remark
 6.10, BSW-qF Remark 8.8). The completion here includes parity shifts.
 
 For **`A=k`**, use the ordinary additive Karoubi envelope and the full range of commutative
@@ -527,7 +532,11 @@ integral statements about the ordinary degenerate category.
   stably finite exactly when `eRe` and `S` are. Also prove the version for a multiplicative
   `k`-linear section into the corner `(1−e)R(1−e)`. Adjoining an external unit gives
   a unital section between the unitizations of `S` and `R`, whose extra `K₀(k)` factors
-  map isomorphically. Over the field `k`, the inclusions of finite group algebras induce
+  map isomorphically. The induction step of BSW-K₀ Theorem 7.1 uses this version, with `R`
+  the truncation to words of length at most `2n+|d|`, `e` the sum of the idempotents of
+  the shorter words, and the lift `π(φθ) ↦ φθ` on diagrams `φ` without cups or caps and
+  bubble polynomials `θ`. The map `π(φθ) ↦ φθ+e` displayed in that proof is multiplicative
+  and unital but not additive, so it is not a ring section. Over the field `k`, the inclusions of finite group algebras induce
   `K₀(⊗_i kS_(n_i)) ≅ K₀((⊗_i AH_(n_i)) ⊗ B)` for every finite family and polynomial
   `k`-algebra `B`, including infinitely many variables. Prove the filtered-ring comparison
   here by the argument of BSW-K₀ Theorem 4.1 (Quillen's filtered-ring theorem), using the

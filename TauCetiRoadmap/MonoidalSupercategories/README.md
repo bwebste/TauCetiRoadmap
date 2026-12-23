@@ -220,7 +220,7 @@ and odd symmetric functions are outside this roadmap.
 `GradedAlgebra`, `GradedTensorProduct`, `DirectSum`, `Bicategory`, `MonoidalCategory`,
 `Pseudofunctor`, `Karoubi`, `Mat_`.
 
-### From TwoKacMoodyAlgebras (#4043)
+### From TwoKacMoodyAlgebras
 
 §§0.2–0.3: presentations of linear 2-categories, which Layer 5 extends to parities.
 

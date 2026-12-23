@@ -593,7 +593,9 @@ section compares the affine algebras themselves, before any cyclotomic quotient.
   `γ_b(e(𝐢)) = e(𝐢)`, `γ_b(X_r e(𝐢)) = i_r b(y_r) e(𝐢)`,
   `γ_b(Φ_r e(𝐢)) = A_r^𝐢(y_r, y_(r+1)) ψ_r e(𝐢)`.
 
-  Here `Φ_r` is the intertwiner of §1.2 and `A_r^𝐢` is an invertible power series: for `𝐢` with
+  Here `Φ_r` is the intertwiner of §1.2 and `A_r^𝐢` is an invertible power series. It multiplies
+  on the left: as `ψ_r e(𝐢) = e(s_r𝐢) ψ_r`, it is evaluated on the target block `e(s_r𝐢)`, where
+  `X_r` and `X_(r+1)` take the values `j b(y_r)` and `i b(y_(r+1))`. For `𝐢` with
   `(i_r, i_(r+1)) = (i, j)` put `N = (j b(y_r) − qi b(y_(r+1)))/(i b(y_(r+1)) − j b(y_r))`, and let
   `A_r^𝐢` be `(y_r − y_(r+1))N` if `i = j`, `N/(y_r − y_(r+1))` if `j = qi`, and `N` otherwise. In
   the degenerate case the same holds with `x_r e(𝐢) ↦ (i_r + y_r) e(𝐢)`, the intertwiner `φ_r`, and
