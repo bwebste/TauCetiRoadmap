@@ -240,7 +240,7 @@ strong 2-natural transformation `𝕀 ⇒ 𝕀`. For `mn ≠ nm`, `m` followed b
   subcategory of its supercategory `Kar(𝒞_(q,π))`; that subcategory is `GSKar(𝒞)`. Krull–Schmidt for
   Hom-finite supercategories with parity.
 
-*Needs:* Layers 1–3; GrothendieckEulerForms Layer 2.
+*Needs:* Layers 1–3; GrothendieckEulerForms §§2.1, 2.6.
 
 **Check.** Over a field, `K₀(SKar(I)) = ℤ_π` with `[k^(m|n)] = m + nπ`, and
 `K₀(GSKar(I)) = ℤ_π[q, q⁻¹]` with `[Q^m Π^a k] = q^m π^a`. Classes up to all isomorphisms of `I_(q,π)`
@@ -262,7 +262,8 @@ of nonzero degree.
 - **Duals and pivotality.** Biadjunctions, mates and pivotal structures in any bicategory; pivotal
   extensions of presentations; cyclicity of generators.
 
-*Needs:* Layers 2–4; TwoKacMoodyAlgebras §§0.2–0.3; DiagrammaticCoherence Layer 2.
+*Needs:* Layers 2–4; TwoKacMoodyAlgebras §§0.2–0.3; DiagrammaticCoherence §§0.1–0.3, 2.1, 4.1, 5.1;
+MatesDoubleCategories §M3.
 
 ## Layer 6: module supercategories, symmetric products and localization (MSC6)
 
@@ -321,11 +322,17 @@ and odd symmetric functions are outside this roadmap.
 
 ### From DiagrammaticCoherence
 
-Layer 2 supplies planar coherence.
+§§0.1–0.3 supply signatures, congruences and interpretations of presentations, and §§2.1, 4.1
+and 5.1 the planar, rigid and pivotal coherence theorems, which Layer 5 extends with Koszul signs.
+
+### From MatesDoubleCategories
+
+§M3 supplies mates in an arbitrary bicategory, used for the biadjunctions and pivotal structures
+of Layer 5.
 
 ### From GrothendieckEulerForms
 
-Layer 2 supplies split Grothendieck groups.
+§2.1 supplies split Grothendieck groups and §2.6 their graded form, used in Layer 4.
 
 ### Existing formalizations
 
