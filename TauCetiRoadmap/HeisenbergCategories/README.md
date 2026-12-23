@@ -83,16 +83,19 @@ and its coproduct.
     `cw(a;u)=Σ_r cw_r(a)u^(−r−1) ∈ −tr(a)u^(−κ)+⋯`, with
     `Σ_(c∈B) ccw(ac;u)cw(c∨b;u)=−tr(ab)` (BSW-up (3.12)–(3.14) at `A=k`);
   - quantum, at infinity: `ccw⁺(a;u)=Σ_r ccw⁺_r(a)u^(−r) ∈ tz⁻¹tr(a)u^κ+⋯` and
-    `cw⁺(a;u)=Σ_r cw⁺_r(a)u^(−r) ∈ −t⁻¹z⁻¹tr(a)u^(−κ)+⋯`, with product `−z⁻²tr(ab)`
-    (BSW-up (8.9)–(8.11) at `A=k`);
+    `cw⁺(a;u)=Σ_r cw⁺_r(a)u^(−r) ∈ −t⁻¹z⁻¹tr(a)u^(−κ)+⋯`, with
+    `Σ_(c∈B) ccw⁺(ac;u)cw⁺(c∨b;u)=−z⁻²tr(ab)` (BSW-up (8.9)–(8.11) at `A=k`);
   - quantum, at zero: `ccw⁻(a;w)=Σ_r ccw⁻_r(a)w^(−r) ∈ −t⁻¹z⁻¹tr(a)+w(⋯)` and
-    `cw⁻(a;w)=Σ_r cw⁻_r(a)w^(−r) ∈ tz⁻¹tr(a)+w(⋯)`, with product `−z⁻²tr(ab)`.
+    `cw⁻(a;w)=Σ_r cw⁻_r(a)w^(−r) ∈ tz⁻¹tr(a)+w(⋯)`, with the same contraction
+    `−z⁻²tr(ab)` (BSW-qH (3.16)–(3.17) at `A=k`).
 
   The sources scale differently; translate each cited relation. BSW-HKM (3.12)–(3.13),
   B-H, BSW-K₀ (5.19)–(5.21) and BSW-F (5.26)–(5.28) use `−cw` as their clockwise series
-  (leading term `+u^(−κ)`, product `+1`; the footnote to BSW-up §3). BSW-HKM (3.35)–(3.36),
-  BSW-qH (3.16)–(3.17) and BSW-qF (4.12)–(4.15) use the leading-one series `t⁻¹z·ccw⁺`,
-  `−tz·cw⁺`, `−tz·ccw⁻` and `t⁻¹z·cw⁻`.
+  (leading term `+u^(−κ)`, product `+1`; the footnote to BSW-up §3). BSW-HKM (3.35)–(3.36)
+  (`(+)`-series only), BSW-qH (3.16)–(3.17) and BSW-qF (4.12)–(4.15) use the leading-one series
+  `t⁻¹z·ccw⁺`, `−tz·cw⁺`, `−tz·ccw⁻` and `t⁻¹z·cw⁻`, whose contractions are `tr(ab)`. BSW-qF
+  v1 prints `−z⁻¹tr(ab)` for the raw contraction in (4.7) and `z tr(ab)` in (4.16). Its own
+  proof gives `−z⁻²tr(ab)` and `tr(ab)`, and (4.12), (4.14) misplace the factor `w^κ`.
 - **Module actions and completions.** Use right supermodules. A left action is a monoidal
   superfunctor to superendofunctors with `EF` acting as first `F`, then `E`. In the ordinary
   one-object bicategory use `CategoryTheory.EndMonoidal` and the tensor-reversed version of
@@ -273,7 +276,9 @@ Composing the two reflections gives the identity.
 At `A=k` recover BSW-qH §§2–4 and its reflection (3.3). Prove BSW-up (8.9)–(8.12) and its
 curl and alternating quadratic relations: `ccw⁺(u) cw⁺(u)=−z⁻²` and the bubble slide with
 `R_q(u,x)=1−z²ux(u−x)⁻²`. BSW-HKM (3.35)–(3.39) and Lemma 3.3 state them for the leading-one
-series of the Conventions. Prove the matching relations for `ccw⁻, cw⁻` at zero. At `κ=0` identify
+series of the Conventions; the alternating quadratic relations at infinity are BSW-up (8.14).
+For `ccw⁻, cw⁻` prove the expansions at zero of BSW-qF (5.15)–(5.22) at `A=k`, rescaled as in
+the Conventions. At `κ=0` identify
 `Heis_0(z,t)` with Brundan's affine HOMFLYPT skein category in the normalization of BSW-qH.
 
 *Needs:* §2.1; MonoidalSupercategories Layer 5; Tau Ceti `TauCeti.PivotalCategory`; DiagrammaticCoherence §5.1.
@@ -313,7 +318,9 @@ zero the undotted circle of (3.22) has value `(t−t⁻¹) tr(a)/z`.
   and labelled bubble series (Theorem 7.5). For `A=k` and a chosen `z=q−q⁻¹` factor the
   mixed crossing coefficient and place one factor on each crossing as in BSW-qF Remark 7.4.
   This gives the ordinary BSW-qH Theorem 8.9 formulas (8.14)–(8.17), with the leading-one
-  bubble series multiplying by (8.21)–(8.22); rescale by the factors in the Conventions. The general formula places the unfactored
+  bubble series multiplying by (8.21)–(8.22). For `t=uv`, the series of the source are the
+  products of those of the two factors, multiplied by `z`, `−z`, `−z` and `z` for
+  `ccw⁺, cw⁺, ccw⁻, cw⁻` respectively. The general formula places the unfactored
   coefficient on one crossing and uses only `z`.
 
 *Needs:* §§1.2, 2.2; MonoidalSupercategories Layers 4, 6.
@@ -386,18 +393,21 @@ quantum case.
 - Over an **integral domain** prove that these diagrams are a basis of `Hom(X,Y)` as a
   free right module over `Sym(A)` in the degenerate case (BSW-F Theorem 7.2, Remark 10.8)
   and over `Sym(A) ⊗_k Sym(A)` in the quantum case (BSW-qF Theorem 9.2). The action
-  is `φ·p=φ⊗β(p)`. In the normalization of the Conventions define `β` by
+  is `φ·p=φ⊗β(p)`. Define `β` on the free generators `e_n(h)`, `n>0`, and deduce the images
+  of the `h_n(h)` from the contraction of §0.3 and the products of the Conventions. In the
+  normalization of the Conventions this gives
   - degenerate: `ccw(h;u)=u^κ β(e(h;u))` and `cw(h;u)=−u^(−κ) β(h(h;−u))`, so
     `β(e_n(h))=ccw_(n−κ−1)(h)` and `β(h_n(h))=(−1)^(n−1) cw_(n+κ−1)(h)`;
   - quantum: `ccw⁺(h;u)=tz⁻¹u^κ β(e(h;u)⊗1)`, `cw⁺(h;u)=−t⁻¹z⁻¹u^(−κ) β(h(h;−u)⊗1)`,
     `ccw⁻(h;w)=−t⁻¹z⁻¹ β(1⊗e(h;w⁻¹))` and `cw⁻(h;w)=tz⁻¹ β(1⊗h(h;−w⁻¹))`.
 
   By §0.3 the two lines in each case agree, and the products of the Conventions follow. At
-  `A=k` these are BSW-K₀ (5.22) and BSW-qH (3.7)–(3.9). BSW-F (7.4) and BSW-qF (9.6)–(9.7)
-  put the sign `(−1)^(n−1)` on `e_n` instead of `h_n`. That rule still defines a
-  homomorphism with the same image, since `Sym(A)` is free on the `e_n`, so their basis
-  theorems stand. But its formula for `h_n` fails at `A=k` already for `n=2`: compare
-  `h₂=e₁²−e₂` with the product relation, and for BSW-qF compare BSW-qH (3.7)–(3.9).
+  `A=k` these are BSW-K₀ (5.22) and BSW-qH (3.7)–(3.9). BSW-F (7.4), and the first factor of
+  BSW-qF (9.6)–(9.7), put the sign `(−1)^(n−1)` on `e_n` instead of `h_n`. That rule still
+  defines a homomorphism with the same image, since `Sym(A)` is free on the `e_n`, so their
+  basis theorems and bubble-algebra isomorphisms stand. But its formula for `h_n` fails at
+  `A=k` already for `n=2` (Check). The second factor of BSW-qF is consistent: it is ours
+  composed with the automorphism `e_n ↦ (−1)^n e_n`, `h_n ↦ (−1)^n h_n` of `Sym(A)`.
   The empty matching gives the bubble algebra isomorphisms (Corollaries 7.3 and 9.3,
   respectively). Straighten for spanning. For independence use the generic tower products
   of §3.2 with independently varying central coefficients. In the quantum case first
@@ -420,6 +430,11 @@ quantum case.
 
 **Checks.** For a single upward strand the algebra before the bubble factor is `A[x]`
 or `A[X,X⁻¹]`. Taking `A=k` gives a polynomial or Laurent polynomial ring over `End(1)`.
+At `A=k` write `C(T)=1+c₁T+⋯` for `u^(−κ)ccw(u)` and `D(T)` for `−u^κ cw(u)`, with `T=u⁻¹`.
+Then `CD=1`, so `d₂=c₁²−c₂`. Our `β` sends `e₂ ↦ c₂` and `h₂ ↦ d₂`, matching `h₂=e₁²−e₂`.
+The rule of BSW-F (7.4) sends `e₁ ↦ c₁`, `e₂ ↦ −c₂` and `h₂ ↦ −d₂=c₂−c₁²`, whereas
+`e₁²−e₂ ↦ c₁²+c₂`. On the vacuum of §3.2 with `f=w−1`, `g=1` over `ℚ`, `C(T)=(1−T)⁻¹`
+gives `2` and `0`.
 For `X=EF, Y=FE` the sideways crossing and `c ∘ d_R` lift the two matchings. Each
 of the two strands takes its own basis token and dot power.
 
@@ -503,14 +518,15 @@ rings `Z` and parameters in §4.1.
 
 - **Vacuum and all-up endomorphisms.** For every `Z` and the data of §4.1, prove
   `End(∅)=Z` and `H^m_d(Z) ≅ End(E^d)` by dots and crossings. In the polynomial algebra of
-  bubbles, the closed relations `x^s m(x)=0` determine the higher coefficients recursively by
-  monicity and, for negative powers in the quantum case, by the unit `m(0)` (BSW-HKM Lemmas
-  5.11–5.12, over `Z`). Let `d` be the comparison map of BSW-HKM (5.26), written `j_d`
-  there, from affine Hecke times right-hand bubbles (an isomorphism onto `End(E^d)` before
-  the quotient, by §3.3) to `End(E^d)` in the quotient. The bubble generators evaluate to
-  scalars as above. Every insertion of `m(x₁)` at the rightmost strand lies in the ideal of
-  §4.1. So `d` factors through `H^m_d(Z)` and is surjective. (BSW-HKM Remark 5.9 makes the
-  same argument for the quiver Hecke map (5.13).)
+  bubbles, setting the bubbles closing the dots `x^s m(x)` to zero determines the higher
+  coefficients recursively by monicity and, for negative powers in the quantum case, by the
+  unit `m(0)` (BSW-HKM Lemmas 5.11–5.12, over `Z`). The map from affine Hecke times right-hand
+  bubbles to `End(E^d)` (an isomorphism before the quotient, by §3.3) followed by the quotient
+  map is surjective. The bubble generators evaluate to scalars as above, in every right bubble
+  context, and every insertion of `m(x₁)` at the rightmost strand lies in the ideal of §4.1.
+  So it factors through `H^m_d(Z)` as a surjection `j_d : H^m_d(Z) → End(E^d)`, the map of
+  BSW-HKM (5.26). (BSW-HKM Remark 5.9 makes the same argument for the quiver Hecke map
+  (5.13).) The rank formula uses `H^m_0(Z)=Z`.
   For injectivity, reduce to universal parameters. Let `Z_u` be the polynomial ring over `ℤ`
   in the non-leading coefficients of `m` and `n`. In the quantum case adjoin `z^(±1)` and
   `t^(±1)`. If `a,b>0`, also adjoin `n(0)^(±1)` and put `m(0)=t²n(0)`; if `a=0<b`, put
@@ -518,13 +534,16 @@ rings `Z` and parameters in §4.1.
   with these degrees is a base change of it. When `a=0` both sides vanish for `d>0`, since
   `m=1` kills the upward strand, so only `End(∅)=Z` is at issue. The quantum case
   `a=b=0` has `t²=1`, and its universal ring `ℤ[z^(±1),t^(±1)]/(t²−1)` is not a domain.
-  Treat it directly. Both strand identities vanish (`f(x)=1`, `g(y)=1`), so the bubbles do
-  too. Sending `E` and `F` to zero gives an action on `Z`, since the scalar bubble relation
-  at charge zero reads `(t−t⁻¹)/z=0` (BSW-HKM (3.31)). It detects the scalars.
+  Treat it directly and exclude it from the fraction-field argument below. Both strand
+  identities vanish (`f(x)=1`, `g(y)=1`), so every actual dotted circle vanishes. The
+  boundary bubbles are fake bubbles with the prescribed scalar values: the four series are
+  `t/z`, `−t⁻¹/z`, `−t⁻¹/z` and `t/z`. Sending `E` and `F` to zero gives an action on `Z`,
+  since the scalar bubble relation at charge zero reads `(t−t⁻¹)/z=0` (BSW-HKM (3.31)). It
+  detects the scalars.
   Hom spaces of the quotient commute with base change: they are cokernels of maps between
   the free Hom spaces of §3.3, and the ideal is generated by the base change of its
   generators. Over `Z_u`, `H^m_d(Z_u)` is free by the cyclotomic PBW basis (§0.2), so the
-  kernel of `d` is torsion-free. Pass to an algebraic closure of the fraction field of
+  kernel of `j_d` is torsion-free. Pass to an algebraic closure of the fraction field of
   `Z_u`, which has characteristic zero. There `m` and `n` are separated in the sense of §3.2.
   In the degenerate case no root of `m` lies in `ℤ·1` plus a root of `n`. In the quantum case
   none lies in the `q²`-orbit of a root of `n`, with `q²−zq−1=0` (BSW-qF (8.16)). Both
@@ -537,7 +556,7 @@ rings `Z` and parameters in §4.1.
   of ups applied to the vacuum only induction acts, so `E^d` goes to the rank-`d` regular
   `H^m_d`-module paired with the rank-zero module of the `n`-tower. The composite from
   `H^m_d` is left multiplication on the regular module, which is faithful (test on 1). So
-  the kernel vanishes at the generic point, hence over `Z_u`. Then `d` is an isomorphism over
+  the kernel vanishes at the generic point, hence over `Z_u`. Then `j_d` is an isomorphism over
   `Z_u`, and so after every base change. The case `d=0` gives `End(∅)=Z`. In particular
   `End(E^d)` is free of rank `a^d d!`, giving the dimension `a^d d! dim_k Z` of BSW-HKM
   Corollary 5.14 when `Z` is finite-dimensional over a field. BSW-HKM instead prove
@@ -574,7 +593,7 @@ rings `Z` and parameters in §4.1.
   same inversion maps to obtain full faithfulness.
   The image of `F^s E^r` on the vacuum contains the regular `H^f_r ⊗ H^g_s`-module as a summand.
 
-*Needs:* §§3.2–3.3, §4.1.
+*Needs:* §0.2, §§3.2–3.3, §4.1.
 
 **Checks.** The ranks of `Hom(∅,FE)` and `Hom(∅,EF)` are respectively `a` and `b` by
 adjunction, the one-strand corner and reflection. Their difference in the order `EF−FE`
@@ -752,6 +771,9 @@ algebras is known here. [string-diagrams-lean](https://github.com/apellis/string
   [arXiv:1812.03255v3](https://arxiv.org/abs/1812.03255v3) for numbering.
 - J. Brundan, A. Savage and B. Webster, *Heisenberg and Kac–Moody categorification*, Selecta
   Math. 26 (2020), Paper 74, [arXiv:1907.11988v2](https://arxiv.org/abs/1907.11988v2) for numbering.
+- J. Brundan, A. Savage and B. Webster, *An update on Heisenberg and Kac–Moody categorification*,
+  [arXiv:2508.14378v1](https://arxiv.org/abs/2508.14378v1) for numbering and for the bubble
+  normalization of the Conventions.
 - J. Brundan, J. Comes, D. Nash and A. Reynolds, *A basis theorem for the affine oriented Brauer
   category and its cyclotomic quotients*, Quantum Topol. 8 (2017), 75–112,
   [arXiv:1404.6574](https://arxiv.org/abs/1404.6574).
