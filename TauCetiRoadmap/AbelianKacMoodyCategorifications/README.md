@@ -217,19 +217,17 @@ highest-weight module after fixing its highest vector, and dually for lowest wei
 Prove normality in Kashiwara's sense on the locally finite abelian crystal by restricting
 to each finite-type Levi of rank at most two. There the module is locally finite and the
 two-sided perfect basis has the crystal of an integrable module (Berenstein–Kazhdan Theorem
-5.55, KacMoodyPartII §3.4). For a Schurian category apply the dual perfect graph comparison
-(Kahng–Kang–Kashiwara–Suh Theorem 6.1) on finite pieces of each such Levi. Starting
-from one projective, only finitely many indecomposable projectives occur in all its
-Levi words: its class generates a finite-dimensional Levi module and the word classes
-have nonnegative coefficients in the projective basis. Their combined support is stable
-under both functors by additivity. Its span is a semisimple finite-dimensional Levi
-module, so its intersection with each divided-power image is the image inside that span.
-The projective triangularity restricts there and the extremal bases in the comparison
-can be matched in the multiplicity spaces. This gives the normal crystal locally,
-without a global upper bound on Schurian weights. Keep the original weight label,
-testing only the coroots of the finite Levi.
+5.55, KacMoodyPartII §3.4). For a Schurian category the crystal of the dual perfect basis is
+the simple crystal transported along `P(b) ↦ hd P(b) = L(b)` (Brundan–Davidson, after
+Corollary 4.34). Sweet functors (§0.2) preserve finite dimension, so the action restricts to
+the locally finite abelian category of finite-dimensional modules, which has the same
+simples. Normality of the Schurian crystal is therefore the locally finite abelian case
+above. It needs no comparison of projective bases and no global upper bound on Schurian
+weights. Keep the original weight label, testing only the coroots of the finite Levi.
+Brundan–Davidson's "normal crystal" (Definition 4.30) is the rank-one notion of §2.1, not
+Kashiwara's, so their Theorem 4.31 does not supply this step.
 
-*Needs:* §2.1; KacMoodyPartII §§0.3, 3.2–3.4.
+*Needs:* §§0.2, 2.1; KacMoodyPartII §§0.3, 3.2–3.4.
 
 ### 2.3 Grassmannian endomorphism algebras
 
@@ -438,22 +436,47 @@ For two tricolore words with the same ordered coloured strands, prove that the u
 tricolore Hom space is free over the polynomial parameter ring. A basis consists of one
 chosen minimal diagram for each compatible matching of oriented black endpoints, decorated
 with nonnegative dot powers on its arcs and a monomial of bubbles in the external region
-(CB Proposition 4.5, Unf Theorem 5.11). This holds at all exterior weights. Prove spanning
-over the universal ring of homogeneous KLR coefficients and deformation variables.
-For independence pass to the algebraic closure of its fraction field. A relation and
-its derivation involve a finite set `J` of colours. To supply arbitrary auxiliary
-dominant weights there, embed `X` in `X ⊕ ℤ^J` by `λ ↦ (λ,0)`, take roots `(α_j,0)`
-and coroots `(λ,n) ↦ h_j(λ)+n_j`. Region labelling identifies each original word Hom with
-its Hom in this realization as in §3.1. On the induced mixed categories of §3.3, close
-the spectra of the coloured strands under `Q_ij(u,v)=0`.
-Prove the generic equivalence with the tensor product of the single-factor categories
-on those unfurled components by constructing the strongly equivariant functor of
-Unf Lemma 5.10 and its quasi-inverse in its proof, using §4.2. Test a proposed relation
-on these categories, adding pairs of opposite weights to preserve the exterior weight.
-Distinct generic endpoint eigenvalues
-isolate its maximal matching, and the single-factor cyclotomic dot bounds separate its
-decorations (Unf §6.6). Base change gives the basis before the induced quotient, over
-every coefficient ring and at zero.
+(CB Proposition 4.5, Unf Theorem 5.11). This holds at all exterior weights. Let `R_u` be the universal ring of homogeneous KLR coefficients, with the leading coefficients
+`t_ij` inverted, and deformation variables `z_j`. Prove spanning over `R_u` as in the first
+paragraph of Unf §6.6: minimal diagrams for one matching agree modulo fewer crossings, and
+bigons are removed. For independence let `F` be the fraction field of the coefficient part
+of `R_u`. It has characteristic zero, so the hypotheses of §4.1 hold, and the `z_j` are
+algebraically independent over `F`. Pass to an algebraic closure `K̄` of `F(z)` and run
+Unf §§5.2–5.3 and 6.6 with `F` in place of the base field.
+
+- **Spectra.** Close `{z_j}` under `Q_ij(u,v)=0` (Unf Definition 5.6). Every eigenvalue in
+  the closure is algebraic over `F(z_m)` for exactly one `m`, because `F(z_m,z_(m′))` has
+  transcendence degree two (the argument after Unf Definition 5.7). So strands from
+  different coloured factors lie in different components of the unfurled diagram. The
+  induced mixed category of §3.3 over `K̄` is then equivalent to the tensor product of the
+  single-factor categories (Unf Lemmas 5.9–5.10, with the functor of Unf Lemma 6.7 as
+  quasi-inverse, using §4.2). In each of these a single strand with eigenvalue `z_m` has
+  endomorphisms `K̄[y]/(y^|h_i(λ_m)|)` (Unf (5.7)).
+- **Auxiliary weights.** A relation and its derivation involve a finite set `J` of colours.
+  To supply arbitrary auxiliary dominant weights there, embed `X` in `X ⊕ ℤ^J` by
+  `λ ↦ (λ,0)`, take roots `(α_j,0)` and coroots `(λ,n) ↦ h_j(λ)+n_j`. Region labelling
+  identifies each original word Hom with its Hom in this realization as in §3.1. Adding a
+  cancelling pair `(μ,−μ)` of a dominant and an antidominant factor leaves the exterior
+  weight unchanged.
+- **Testing a relation** (Unf §6.6). Given a nontrivial relation among the proposed basis
+  elements, compose with the diagrams that pull all black strands to the left. Choose a
+  matching `D` with the most crossings among its terms. For each arc `a` of `D` add a
+  cancelling pair whose factor `λ_a` is dominant or antidominant according to the arc's
+  orientation at its left end and pairs nonzero with the arc's coroot. Project to the
+  eigenspace where both ends of `a` have eigenvalue `z_a`. Only terms with matching `D`
+  survive, since any other matching joins ends with different eigenvalues or has fewer
+  crossings. In the single-factor categories the diagrams with matching `D` and fewer than
+  `|h_(i_a)(λ_a)|` dots on each arc `a` form a basis, by Unf (5.7), adjunction and the
+  commutation of functors from different components. Take the `λ_a` large enough for the
+  dot powers in the relation. A clockwise bubble at the left evaluates to a coefficient of
+  `∏_m (w−z_m)^(h_i(λ_m))`, and a counterclockwise one to a coefficient of its inverse.
+  Further pairs `(ν,−ν)` with `ν` strictly dominant and fresh parameters make any finitely
+  many monomials in the clockwise bubbles algebraically independent over `F`. So every
+  coefficient of the relation vanishes.
+- **Descent.** The proposed basis is therefore independent over `F(z)`, hence over the
+  domain `R_u`, where it spans, so it is a basis over `R_u`. Hom spaces commute with base
+  change, since they are cokernels of maps between free modules. This gives the basis before
+  the induced quotient over every coefficient ring and at `z=0`.
 
 - Forget grading shifts. The split `K₀(X^λ)` at `q=1` identifies the word projective
   classes with the iterated Chevalley vectors in the tensor product of the integral
@@ -593,8 +616,6 @@ Section 1.2 supplies the Chevalley coproduct used in the graded tensor product.
   (2024), [arXiv:1808.08022](https://arxiv.org/abs/1808.08022), §2.
 - A. Berenstein and D. Kazhdan, *Geometric and unipotent crystals II*, Contemp. Math. 433 (2007),
   13–88. [arXiv:math/0601391](https://arxiv.org/abs/math/0601391)
-- B. H. Kahng, S.-J. Kang, M. Kashiwara and U. R. Suh, *Dual perfect bases and dual perfect
-  graphs*, Mosc. Math. J. 15 (2015), 319–335. [arXiv:1405.1820](https://arxiv.org/abs/1405.1820)
 - B. Webster, *Canonical bases and higher representation theory*, Compos. Math. 151 (2015), 121–166,
   using the proof reference for Proposition 4.5 in [arXiv:1209.0051v5](https://arxiv.org/abs/1209.0051v5).
 - I. Losev and B. Webster, *On uniqueness of tensor products of irreducible categorifications*,

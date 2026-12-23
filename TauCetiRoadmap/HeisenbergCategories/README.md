@@ -469,15 +469,28 @@ For **`A=k`**, use the ordinary additive Karoubi envelope and the full range of 
 rings `Z` and parameters in §4.1.
 
 - **Vacuum and all-up endomorphisms.** For every `Z` and the data of §4.1, prove
-  `End(∅)=Z` and `H^m_d(Z) ≅ End(E^d)` by dots and crossings. Use the argument of BSW-HKM
-  Lemmas 5.11–5.13 over `Z`. In the polynomial algebra of bubbles, the closed relations
-  `x^s m(x)=0` determine the higher coefficients recursively by monicity and, for negative
-  powers in the quantum case, by the unit `m(0)`. Straighten a diagram with a marked ideal
-  generator on the right boundary. A marked `m(x)` lies on a propagating strand or closes to
-  a bubble. Thus under §3.3 the quotient imposes just the cyclotomic ideal and the evaluation
-  of the bubble algebra, as in BSW-HKM (5.26). In particular `End(E^d)` is free of rank
-  `a^d d!`, giving the dimension `a^d d! dim_k Z` of BSW-HKM Corollary 5.14 when `Z`
-  is finite-dimensional over a field.
+  `End(∅)=Z` and `H^m_d(Z) ≅ End(E^d)` by dots and crossings. In the polynomial algebra of
+  bubbles, the closed relations `x^s m(x)=0` determine the higher coefficients recursively by
+  monicity and, for negative powers in the quantum case, by the unit `m(0)` (BSW-HKM Lemmas
+  5.11–5.12, over `Z`). Under §3.3 the comparison map `d` of BSW-HKM (5.26) from `H^m_d(Z)`
+  to `End(E^d)` is surjective, as in BSW-HKM Remark 5.9.
+  For injectivity, reduce to universal parameters. Let `Z_u` be the polynomial ring over `ℤ`
+  in the non-leading coefficients of `m` and `n`; in the quantum case adjoin `z^(±1)`,
+  `t^(±1)` and `n(0)^(±1)` and put `m(0)=t²n(0)`. It is a domain, and every datum of §4.1 is
+  a base change of it. Hom spaces of the quotient commute with base change, since they are
+  cokernels of maps between the free Hom spaces of §3.3. Over `Z_u` the kernel of `d` lies
+  in a free module, so it is torsion-free. Over an algebraic closure of the fraction field
+  of `Z_u`, `m` and `n` are separated, and in the quantum case `t=u/v` with `u²=m(0)`,
+  `v²=n(0)`. There the vacuum equivalence above with `A=k` sends `E^d` to a module whose
+  endomorphism algebra is the cyclotomic Hecke algebra of the `m`-tower, of dimension
+  `a^d d!`. So the kernel vanishes at the generic point, hence over `Z_u`, and `d` is an
+  isomorphism after every base change. The case `d=0` gives `End(∅)=Z`. In particular
+  `End(E^d)` is free of rank `a^d d!`, giving the dimension `a^d d! dim_k Z` of BSW-HKM
+  Corollary 5.14 when `Z` is finite-dimensional over a field. BSW-HKM instead prove
+  injectivity by straightening a diagram with the ideal generator fixed on the right
+  boundary until it lies on a propagating strand or closes to a dotted bubble (proof of
+  Lemma 5.13, following that of Lemma 5.6). That route needs those two normal forms proved
+  over `Z`.
 - **Mixed Hom spaces.** Strengthen BSW-HKM Corollary 5.15 to finite freeness over every such
   `Z`. For `κ ≥ 0`, biadjunction identifies `Hom(X,Y)` with `Hom(∅,X^* Y)`. The latter is
   zero unless the target has equally many up and down arrows. In a balanced word replace
