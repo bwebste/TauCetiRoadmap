@@ -417,7 +417,8 @@ all others vanish.
 ## Downstream consumers
 
 HeisenbergKacMoodyCategorification uses §§1.2–1.3 for the finite-cycle and infinite-chain
-branching graphs. SymmetricGroupBranchingAndEquivalences uses the level-one partition labels.
+branching graphs. The planned roadmap on branching and block equivalences described in
+SymmetricGroupBlocks would use the level-one partition labels.
 In characteristic zero Ariki's theorem relates the specialization of the positive basis on the
 vacuum component to projective classes for cyclotomic Hecke algebras. The expansion indices
 range over all standard multipartitions. For cyclotomic rational Cherednik category `O` over
