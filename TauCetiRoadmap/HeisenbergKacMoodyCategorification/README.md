@@ -271,13 +271,25 @@ finitely generated object and `Σ_i ⟨h_i,λ⟩ = κ` whenever `R_λ ≠ 0`.
 Form `R = ⊕_λ R_λ` in the locally finite abelian case and `R = ∏_λ R_λ` in the Schurian
 case. For a finitely generated indecomposable `V ∈ R_λ`, multiply its normalized coloured bubble
 series in the coordinates of §4.1, with the indicated leading factors. Write the resulting monic
-rational function as `n_V(u)/m_V(u)`. In the quantum case its value at zero is a unit. Fix a
-central automorphism `t_R` of the identity, commuting with `E_i,F_i`, such that
-`t_V² = m_V(0)/n_V(0)` on these objects. When `2 ∈ kˣ`, choose one square root for each residue
-scalar `∏_i (−i)^(−⟨h_i,λ⟩)`. This scalar is unchanged by every root shift since
-`i⁺i⁻ = i²`. Lift the chosen roots by Layer 0, and check naturality and compatibility with
-`E_i,F_i` on the cyclic quotients as in BSW-HKM Theorem 5.22. In characteristic two the
-compatible lift is part of the quantum data.
+rational function as `n_V(u)/m_V(u)`.
+
+In the quantum case the action also needs the central parameter.
+- **The central unit.** For finitely generated `V ∈ R_λ` put
+  `c_V = ∏_i i^(−⟨h_i,λ⟩) A_(V,i)(−1)⁻¹`, over the finitely many colours acting on `V`. Here
+  `A_(V,i)(v)` is the coloured series in the coordinate `v=u/i−1`. By §3.2 it is a ratio of monic
+  polynomials whose denominator reduces to a power of `v`, so its value at `v=−1` is a unit. On an
+  indecomposable `V` this is `c_V = m_V(0)/n_V(0)`. The `c_V` are natural in `V`, since bubbles
+  are. They extend to a central unit `c` of `R`, by filtered colimits in the Schurian case.
+- **Compatibility.** `c` commutes with `E_i` and `F_i`. By the bubble slide of §1.2 the series
+  of a subquotient of `E_iV` is that of `V` times `(u−i)²/((u−i⁺)(u−i⁻))`, whose value at `u=0`
+  is `i²/(i⁺i⁻)=1`; use the same argument for `F_i`. The residue of `c` on `R_λ` is
+  `∏_i (−i)^(−⟨h_i,λ⟩)`, which therefore depends only on the coset `λ+Q`.
+- **The square root.** Fix a central automorphism `t_R` of the identity, commuting with
+  `E_i,F_i`, with `t_R²=c`. When `2 ∈ kˣ` it exists: choose a square root of the residue for
+  each coset `λ+Q` meeting the support. Lift it by Layer 0 on each finitely generated object.
+  Uniqueness of the lift gives naturality and commutation with `E_i,F_i`, since `E_i` carries one
+  lift to a square root of `c` with the same residue. In characteristic two `t_R` need not exist
+  (Check) and is part of the quantum data.
 
 **Theorem** (BSW-HKM Theorem 5.22). There is a unique Heisenberg action with this normalization,
 `E = ⊕_i E_i`, `F = ⊕_i F_i`, and the prescribed generator formulas. On the `i`-summand the
@@ -285,9 +297,14 @@ Heisenberg dot is `i+y` or `i(1+y)` respectively. For a Schurian category the su
 finitely generated object. On an arbitrary object, test their local finite-dimensionality by
 adjunction against finitely generated projectives and extend by filtered colimits.
 Verify the defining relations on the cyclic examples of §4.2 using the universal property, and
-prove the product formulas for the bubbles. Applying Theorem A returns the original Kac–Moody
-action on its active colours. Starting from a Heisenberg action recovers it with its original
-central parameter.
+prove the product formulas for the bubbles. The short presentation uses only upward dots and
+crossings, rightward cups and caps and `t`. So the generator formulas, the inverse of those of
+§2.2, do not depend on the normalization of the leftward adjunction. BSW-HKM Theorem 5.22 gives
+them for its crossing normalization; rewrite them for that of BSW-up Theorems 4.2 and 8.2. The
+bubble product formulas are those of BSW-up (7.10) and (8.28) in its normalization. Applying
+Theorem A returns the original Kac–Moody action on its active colours, with the weight of `R_λ`
+restricted to them. Starting from a Heisenberg action with parameter `t_R` recovers it with the
+same `t_R`, since there §1.2 gives `t_V²=m_V(0)/n_V(0)=c_V`.
 
 *Needs:* Layer 0; §§2.1–2.2, §§4.1–4.2; AbelianKacMoodyCategorifications §§0.1–0.2, §1.2, §3.2;
 TwoKacMoodyAlgebras §4.1.
