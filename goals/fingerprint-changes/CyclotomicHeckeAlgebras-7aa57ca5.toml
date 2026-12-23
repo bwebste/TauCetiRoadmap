@@ -1,10 +1,10 @@
 [[section]]
 key = "CyclotomicHeckeAlgebras.0.4"
 from_fp = "8d0884defe78"
-to_fp = "df3227c5dbca"
+to_fp = "c553f2364437"
 fp_rule = 1
 kind = "editorial"
-note = "adds an alternative proof of the eigenvalue lemma by intertwiners; statements unchanged"
+note = "adds an alternative proof of the eigenvalue lemma by intertwiners, applied to the regular module; statements unchanged"
 
 [[section]]
 key = "CyclotomicHeckeAlgebras.1.2"
@@ -17,7 +17,7 @@ note = "adds a remark on the order of evaluation of power series; statements unc
 [[section]]
 key = "CyclotomicHeckeAlgebras.1.3"
 from_fp = "c9c22faf5323"
-to_fp = "a8f32267fa03"
+to_fp = "e8d32bd340ff"
 fp_rule = 1
 kind = "editorial"
-note = "adds an alternative proof by one map and a dimension count, and Checks; statement unchanged"
+note = "adds an alternative proof by one map and a dimension count, and Checks; the Needs line keeps the same inputs; statement unchanged"
