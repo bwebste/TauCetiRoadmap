@@ -63,23 +63,39 @@ def chargedContent {l : Nat} (s : Fin l → Int) (b : Fin l) (box : Nat × Nat) 
 example : chargedContent (fun _ : Fin 1 => 0) 0 (1, 0) = -1 := rfl
 ```
 
-Order the addable and removable boxes of one residue by increasing `(content,b)`.
-Prove that this orders those corners uniquely.
+Order the addable and removable boxes of residue `i`, the `i`-corners, by increasing
+`(content,b)`. Prove that this orders those corners uniquely.
 For `μ = λ ∪ {γ}` define `N_i^>(λ,μ)` and `N_i^<(λ,μ)` as the number of addable minus
 removable `i`-nodes of `λ` strictly greater than `γ` for `N_i^>` and strictly smaller for
 `N_i^<`. Define `N_i(λ)` by the same difference over all corners and `M_i(λ)` as the number
 of boxes of residue `i`.
 
-In increasing order write `A` for addable and `R` for removable. Cancel adjacent `RA` pairs.
-Prove uniqueness of the surviving ordered list `A…AR…R`. The good addable box is its **rightmost
-A**, the good removable box its **leftmost R**. Prove that these moves are partial inverses and
-that the numbers of surviving `A` and `R` are their forward and backward string lengths.
+Prove that toggling one `i`-corner leaves the others in place. Adding an addable `i`-corner `γ`,
+or removing a removable one, changes whether a box is addable or removable only for `γ` and its
+four edge-neighbours in the same component. These have contents `c(γ)±1`, hence residues
+`i±1 ≠ i` as `n ≥ 2`. So the result has the same `i`-corners, and only `γ` changes between
+addable and removable. The multipartitions obtained from `λ` by toggling `i`-corners form its
+`i`-class. Writing `A` for addable and `R` for removable at the positions `γ₁ < ⋯ < γ_k`
+identifies the class with the words in `{A,R}^k`. Toggling `γ_j` changes only the `j`-th letter,
+and the word `A^k` is the unique member without removable `i`-nodes. For `γ = γ_j`,
+`N_i^>(λ,μ)` and `N_i^<(λ,μ)` are the number of `A` minus the number of `R` after and before
+position `j`, equally in the words of `λ` and `μ`. `N_i(λ)` is that difference over the whole word.
+
+In the word of `λ` cancel adjacent `RA` pairs recursively. Prove uniqueness of the surviving
+ordered list `A…AR…R`. The good addable box is its **rightmost A**, the good removable box its
+**leftmost R**. Prove that these moves are partial inverses and that the numbers of surviving
+`A` and `R` are their forward and backward string lengths.
 
 *Needs:* Mathlib `Nat.Partition`, `YoungDiagram`, `ZMod` and finite lists.
 
-**Check.** For `n=2`, `l=2`, `𝐬=(0,0)` the two addable boxes of the vacuum have equal content.
-Component 2 supplies the good box. The resulting signature is `AR` and removing its `R` returns
-to the vacuum.
+**Checks.**
+
+- For `n=2`, `l=2`, `𝐬=(0,0)` the two addable boxes of the vacuum have equal content.
+  Component 2 supplies the good box. The resulting signature is `AR` and removing its `R`
+  returns to the vacuum.
+- In U Example 2.3, with `n=3`, `l=4` and `𝐬=(5,0,2,1)`, the ten `0`-corners spell
+  `ARRRAARAAR`. Cancelling four `RA` pairs leaves `A_(−3,4)R_(9,1)` in U's labels, one
+  surviving letter of each kind.
 
 ### 0.2 Charged abaci and dominance
 
@@ -112,14 +128,41 @@ vacuum degrees are respectively `0` and `−1`.
 
 ### 1.2 The lower crystal and its vacuum component
 
-Prove that the `A₀`-span of the standard basis and its reductions modulo `q` form a lower
-crystal basis (U Theorem 2.4). Identify `f̃_i` with good addition and `ẽ_i` with good removal
-from §0.1. For one colour, the factors in the rank-one tensor product are the corner positions
-in **decreasing** `(content,b)` order. Kashiwara's tensor rule cancels an addable position against
-a later removable one in this order. This gives the cancellation and the two surviving ends in
-§0.1. The text preceding U Theorem 2.4 chooses the opposite ends in increasing order. The
-coefficient of the good addition in U Theorem 2.1 fixes the choice at the vacuum and in the
-level-one check below.
+Prove that `L = ⊕_λ A₀|λ⟩` and the set `B` of classes of the `|λ⟩` modulo `qL` form a lower
+crystal basis of the Fock space, with `f̃_i` the good addition and `ẽ_i` the good removal of §0.1
+(U Theorem 2.4). By §1.1, and as each `e_i` removes a box, the Fock space lies in `O_int`. Its
+Kashiwara operators of colour `i` are those of its restriction to the subalgebra `U_i` on
+`e_i, f_i, t_i^(±1)`, a quotient of the rank-one algebra (KacMoodyPartII §§0.1, 2.2). The `|λ⟩`
+are weight vectors, and the remaining conditions of KacMoodyPartII §2.2 involve one colour at a
+time, so fix `i`.
+
+By §1.1 the span `F_C` of the `|λ⟩` with `λ` in one `i`-class `C` of §0.1 is a `U_i`-submodule,
+and the Fock space is the direct sum of these. Let `γ₁ < ⋯ < γ_k` be the positions of `C`. Send
+the member with word `w₁⋯w_k` to `u_(w_k) ⊗ ⋯ ⊗ u_(w₁)` in `V_i(1)^(⊗k)`, with `u_A = u₀` and
+`u_R = u₁` of KacMoodyPartII §1.1. The factors are thus the corners in **decreasing**
+`(content,b)` order. By the coproduct of the Conventions, `f_i` acts on one factor with `t_i` on
+the factors before it and `1` on those after it, and `e_i` with `1` before and `t_i⁻¹` after.
+Turning one `A` into `R` therefore has coefficient `q` to the power `#A − #R` over the larger
+corners, which is `q^(N_i^>(λ,μ))` by §0.1. The reverse move has coefficient `q^(−N_i^<(λ,μ))`,
+from the smaller corners, and `t_i` acts by `q^(N_i(λ))`. These are the formulas of U Theorem
+2.1, so the map is an isomorphism of modules over the rank-one algebra. In increasing order `f_i`
+would carry the exponent `N_i^<`, so the order is forced.
+
+The map carries `L ∩ F_C` onto the `A₀`-span `L_i(1)^(⊗k)` of the pure tensors, for
+`L_i(1) = A₀u₀ ⊕ A₀u₁`, and the classes in `B` onto `B(1)^(⊗k)`. By the rank-one case of
+KacMoodyPartII §2.2 and the tensor product theorem of its §2.3, this is a crystal basis on which
+`ẽ_i, f̃_i` act by Kashiwara's rule. Kashiwara operators commute with the projections onto the
+`F_C` (KacMoodyPartII §2.1), so `(L,B)` is a crystal basis for `U_i`.
+
+Write `b_A, b_R` for the classes of `u₀, u₁`. In the tensor product of KacMoodyPartII §0.3, `f̃`
+acts on the first factor of `b ⊗ b'` exactly when `φ(b) > ε(b')`, and `ẽ` exactly when
+`φ(b) ≥ ε(b')`. By induction on `k`, splitting off the first factor, a factor `b_A` immediately
+followed by `b_R` cancels, recursively, leaving `R…RA…A` in factor order. Then `f̃` changes the
+leftmost surviving `A` and `ẽ` the rightmost surviving `R`, and their numbers are `φ` and `ε`.
+Read in increasing order this is the `RA` cancellation of §0.1 with its rightmost `A` and
+leftmost `R`. The paragraph before U Theorem 2.4 names the leftmost `A` and the rightmost `R`
+instead. U Example 2.3 has one surviving letter of each kind and cannot decide, while U Theorem
+2.1 decides, as the first Check shows.
 
 Prove that the vacuum component `Π⁽ˡ⁾(𝐬)` is `B(Λ)`. At level one it consists of the `n`-regular
 partitions (each positive part occurs fewer than `n` times). Transposing exchanges regular and restricted
@@ -134,11 +177,21 @@ most `D`, lifts with `s_b−s_(b+1) > 2D` put every corner of component `b` befo
 in decreasing order. There the rule becomes Kashiwara's componentwise tensor rule in factor order
 `1,…,l`. This gives the explicit path translation to the separated-charge (Kleshchev) labels.
 
-*Needs:* §1.1; KacMoodyPartII §§0.3, 2.1–2.3, 3.2–3.4.
+*Needs:* §§0.1, 1.1; KacMoodyPartII §§0.1, 0.3, 1.1, 2.1–2.3, 3.2–3.4.
 
-**Check.** At `n=2`, level one and charge zero, `f₀|∅⟩ = |(1)⟩` and
-`f₁|(1)⟩ = |(2)⟩ + q|(1,1)⟩`. The residue-one corner of content `1` therefore gives
-`f̃₁(1) = (2)`. Only `(2)` of the two shapes of size two belongs to the vacuum component.
+**Checks.**
+
+- At `n=2`, level one and charge zero, `f₀|∅⟩ = |(1)⟩` and `f₁|(1)⟩ = |(2)⟩ + q|(1,1)⟩`. The
+  `1`-corners of `(1)` are its addable boxes of contents `−1` and `1`. The map above sends
+  `|(1)⟩` to `u₀ ⊗ u₀`, with the content-`1` factor first, and
+  `f(u₀ ⊗ u₀) = u₁ ⊗ u₀ + q u₀ ⊗ u₁` is the displayed formula. Since `e₁|(1)⟩ = 0`,
+  `f̃₁|(1)⟩ = f₁|(1)⟩ ≡ |(2)⟩`. The good box is the rightmost `A`, of content `1`; the leftmost
+  `A` would give `(1,1)`. Only `(2)` of the two shapes of size two belongs to the vacuum
+  component.
+- In the same space the `1`-word of `(1,1)` is `RA`, which cancels. Here
+  `f₁|(1,1)⟩ = |(2,1)⟩` and `e₁|(1,1)⟩ = |(1)⟩`, but `|(1,1)⟩` goes to `u₀ ⊗ u₁`, and the Check
+  of KacMoodyPartII §2.3 gives `f̃₁|(1,1)⟩ ≡ 0` and `ẽ₁|(1,1)⟩ ≡ 0` modulo `qL`. Cancelling
+  `AR` pairs instead, or reducing `f₁` modulo `q`, gives `(2,1)`.
 
 ### 1.3 The integer-content crystal
 
