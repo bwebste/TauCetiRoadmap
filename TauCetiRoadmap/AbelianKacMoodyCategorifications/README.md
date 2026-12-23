@@ -579,7 +579,8 @@ highest-weight vector. In weight zero `Ψ` fixes `ξ ⊗ η` and sends `Eξ ⊗ 
   Proposition 5.7 replaces `−μ` by `μ* = −w₀μ` in the two-factor category, and Theorem 5.3
   identifies the all-dominant category with `T^(μ*,ν)`-pmod. That roadmap owns the resulting
   comparison with `Kar(Add H_k(μ|ν))`.
-- **SymmetricGroupBranchingAndEquivalences** can read the modular branching crystal off Layer 2.
+- **A planned roadmap on branching and block equivalences**, described in SymmetricGroupBlocks,
+  can read the modular branching crystal off Layer 2.
 
 ## Scope and ownership
 
@@ -590,10 +591,12 @@ property; the mixed-sequence categories `X^λ`; and the unfurling of non-nilpote
 including the completed-KLR isomorphism of Webster's *Unfurling* paper.
 
 TwoKacMoodyAlgebras owns `𝒰`, nondegeneracy, 2-representations, biadjointness,
-`sl₂`-categorifications, cyclotomic 2-representations, Rickard complexes and the 2-functor
-`𝒰(𝔤) → 𝒰̂(𝔤̃)`. KLRAlgebras owns quiver Hecke algebras and their cyclotomic quotients.
-KacMoodyPartII owns abstract crystals and `B(λ)`. AffineCategoricalBlocks owns the equivalences
-`F_i^(n) : R_λ → R_(s_iλ)` when `ε_i = 0` on `B_λ`, and Scopes chambers.
+`sl₂`-categorifications, cyclotomic 2-representations and Rickard complexes. Unfurling, the
+completed-KLR isomorphism and the refined action of §§4.1–4.2, is built here. KLRAlgebras owns quiver Hecke algebras and their
+cyclotomic quotients. KacMoodyPartII owns abstract crystals and `B(λ)`. The equivalences
+`F_i^(n) : R_λ → R_(s_iλ)` when `ε_i = 0` on `B_λ`, and Scopes chambers, are outside this roadmap;
+for symmetric groups they belong to the planned roadmap on branching and block equivalences
+described in SymmetricGroupBlocks.
 TensorProductAlgebrasAndKnotHomology owns the tensor product algebras `T^λ` of highest-weight
 sequences, the uniqueness of simple and of tensor product categorifications (Losev–Webster
 Proposition 3.2 and Theorem 6.1), and knot invariants.

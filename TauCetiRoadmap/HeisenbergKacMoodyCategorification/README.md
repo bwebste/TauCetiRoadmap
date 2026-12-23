@@ -421,10 +421,10 @@ bipartition has only one good `0`-arrow at charge `(0,0)`.
 
 ## Downstream consumers
 
-- **SymmetricGroupBranchingAndEquivalences** compares the action of §6.1 with the cyclotomic KLR
-  action on the symmetric-group tower and compares its crystal labels with James's simple modules.
-- **AffineCategoricalBlocks** applies its Scopes and RoCK criteria to the type `A` categorifications
-  of cyclotomic Hecke algebras, `Rep(GL_n)` and `Rep(G_r)`.
+- **A planned roadmap on branching and block equivalences**, described in SymmetricGroupBlocks,
+  would compare the action of §6.1 with the cyclotomic KLR action on the symmetric-group tower,
+  compare its crystal labels with James's simple modules, and apply Scopes and RoCK criteria to
+  the type `A` categorifications of cyclotomic Hecke algebras, `Rep(GL_n)` and `Rep(G_r)`.
 
 ## Scope and ownership
 
@@ -436,8 +436,9 @@ baby Verma modules for `G_r`.
 HeisenbergCategories owns the Heisenberg categories and their quotients.
 AbelianKacMoodyCategorifications owns the abelian theory of Kac–Moody categorifications, their
 crystals and their generalized cyclotomic quotients. CyclotomicHeckeAlgebras owns the
-cyclotomic isomorphism and its completed affine form. SymmetricGroupBlocks and
-SymmetricGroupBranchingAndEquivalences own the classical symmetric group theory. Category `O` for
+cyclotomic isomorphism and its completed affine form. SymmetricGroupBlocks owns the classical
+modular theory of symmetric groups; branching and block equivalences are left to the planned
+roadmap it describes. Category `O` for
 `gl_n` and `gl_(m|n)`, `U_q(gl_n)` at roots of unity, restricted enveloping algebras, rational
 Cherednik algebras, and the Deligne categories `Rep GL_d` as generalized cyclotomic quotients are
 further examples of BSW-HKM §1. They are outside this roadmap. So are the Brauer and iquantum
