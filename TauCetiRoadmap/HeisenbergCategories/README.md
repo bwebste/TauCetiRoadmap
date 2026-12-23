@@ -52,7 +52,8 @@ and its coproduct.
   unless specified. Write `Sym_k = k ⊗_ℤ Sym_ℤ`.
 - **Sources and parameters.** BSW-F denotes *Foundations of Frobenius Heisenberg categories*,
   BSW-qF denotes *Quantum Frobenius Heisenberg categorification*, and BSW-HKM
-  *Heisenberg and Kac–Moody categorification*, all by Brundan–Savage–Webster. BSW-HKM's
+  *Heisenberg and Kac–Moody categorification*, and BSW-up *An update on Heisenberg and
+  Kac–Moody categorification* (arXiv v1), all by Brundan–Savage–Webster. BSW-HKM's
   universal ordinary quantum category uses `k[t,t⁻¹]`. When comparing skein and Hecke
   normalizations choose `q²−zq−1=0`, so `z=q−q⁻¹`. The variable `q` in the degenerate
   Grothendieck ring records integer degree.
@@ -61,8 +62,9 @@ and its coproduct.
 - **Diagrams.** Morphisms are read bottom to top; `a ⊗ b` draws `a` to the **left** of `b`
   (B-H Definition 1.1). Words are written right to left, `X = X_r ⊗ ⋯ ⊗ X_1` (BSW-HKM §2.3). A dot
   labelled by a polynomial, or in the quantum case a Laurent polynomial, `p(x)` means `p` applied to
-  the dot. Generating functions follow BSW-HKM §2.1: `[f(u)]_(u^r)` is a coefficient and
-  `(u − x)⁻¹ = Σ_(n≥0) xⁿ u^(−n−1)`.
+  the dot. Generating functions follow BSW-up §2: `[f(u)]_(u:r)` is the `u^r`-coefficient,
+  `[f(u)]_(u:<0)` the part in negative powers, and `(u − x)⁻¹ = Σ_(n≥0) xⁿ u^(−n−1)`. In the
+  quantum case positive dot powers are collected by `x/(u−x)` (BSW-up (8.8)).
 - **Ordinary affine Hecke dictionary.** On `E^⊗n` for `A=k`, put `x_r` on the `r`-th string
   from the right and let `s_r` cross strings `r, r+1`, so that the degenerate dot slide is `s_r x_(r+1) − x_r s_r = 1`
   in CyclotomicHeckeAlgebras' presentation. In the quantum case the upward crossing `τ`
@@ -72,8 +74,25 @@ and its coproduct.
   lemma.
 - **Quantum normalization.** Leftward cups and caps follow Brundan–Savage–Webster, *On the
   definition of quantum Heisenberg category* (cited as BSW-qH), so that `κ = 0` is the affine
-  HOMFLYPT skein category of Brundan (BSW-HKM Remark 3.2). Use the `(+)`-bubble series of
-  BSW-HKM (3.35)–(3.36) and the `(−)`-bubble series of BSW-qH (3.16)–(3.17).
+  HOMFLYPT skein category of Brundan (BSW-HKM Remark 3.2).
+- **Bubble series: signs follow BSW-up.** Write `ccw_r(a)` and `cw_r(a)` for the
+  counterclockwise and clockwise bubbles labelled `a` with `r` dots, fake bubbles included,
+  and `ccw^±_r(a)`, `cw^±_r(a)` for the `(±)`-bubbles in the quantum case (BSW-qH §3). The
+  series are the unscaled sums:
+  - degenerate: `ccw(a;u)=Σ_r ccw_r(a)u^(−r−1) ∈ tr(a)u^κ+⋯` and
+    `cw(a;u)=Σ_r cw_r(a)u^(−r−1) ∈ −tr(a)u^(−κ)+⋯`, with
+    `Σ_(c∈B) ccw(ac;u)cw(c∨b;u)=−tr(ab)` (BSW-up (3.12)–(3.14) at `A=k`);
+  - quantum, at infinity: `ccw⁺(a;u)=Σ_r ccw⁺_r(a)u^(−r) ∈ tz⁻¹tr(a)u^κ+⋯` and
+    `cw⁺(a;u)=Σ_r cw⁺_r(a)u^(−r) ∈ −t⁻¹z⁻¹tr(a)u^(−κ)+⋯`, with product `−z⁻²tr(ab)`
+    (BSW-up (8.9)–(8.11) at `A=k`);
+  - quantum, at zero: `ccw⁻(a;w)=Σ_r ccw⁻_r(a)w^(−r) ∈ −t⁻¹z⁻¹tr(a)+w(⋯)` and
+    `cw⁻(a;w)=Σ_r cw⁻_r(a)w^(−r) ∈ tz⁻¹tr(a)+w(⋯)`, with product `−z⁻²tr(ab)`.
+
+  The sources scale differently; translate each cited relation. BSW-HKM (3.12)–(3.13),
+  B-H, BSW-K₀ (5.19)–(5.21) and BSW-F (5.26)–(5.28) use `−cw` as their clockwise series
+  (leading term `+u^(−κ)`, product `+1`; the footnote to BSW-up §3). BSW-HKM (3.35)–(3.36),
+  BSW-qH (3.16)–(3.17) and BSW-qF (4.12)–(4.15) use the leading-one series `t⁻¹z·ccw⁺`,
+  `−tz·cw⁺`, `−tz·ccw⁻` and `t⁻¹z·cw⁻`.
 - **Module actions and completions.** Use right supermodules. A left action is a monoidal
   superfunctor to superendofunctors with `EF` acting as first `F`, then `E`. In the ordinary
   one-object bicategory use `CategoryTheory.EndMonoidal` and the tensor-reversed version of
@@ -145,7 +164,9 @@ Define `Sym(A)` as the symmetric superalgebra on `C(A)[x]`, with `x` even of deg
 the graded version. For `r>0` put `e_r(a)=[a]x^(r−1)`, put `e₀(a)=tr(a)`, and set negative
 indices to zero. Construct the complete functions `h_r` using the unique solution of
 `Σ_(b∈B) e(ab;−u) h(b∨c;u)=tr(ac)`, where both series use powers `u^(−r)` (BSW-F Lemma
-7.1, BSW-qF Lemma 9.1).
+7.1, BSW-qF Lemma 9.1). The recursion is `h_n(a)=Σ_(r=1)^n (−1)^(r−1) Σ_b e_r(ab)h_(n−r)(b∨)`
+for `n ≥ 1`. The proof of BSW-F Lemma 7.1 prints it without the sign `(−1)^(r−1)`, which would
+give `h₁=−e₁` at `A=k`.
 
 For `A=k` identify these with ordinary elementary and complete symmetric functions. For
 commuting coefficients prove the inverse-series determinant of BSW-HKM (2.1). If
@@ -192,17 +213,18 @@ commuting coefficients prove the inverse-series determinant of BSW-HKM (2.1). If
   tokens (BSW-F (5.12)–(5.16), Savage Theorem 1.3). Downward tokens act by `A^op` with
   super-opposite multiplication. Strict pivotality sends a diagram to its half-turn
   times `(−1)^binom(o,2)`, where `o` counts odd tokens. Derive the labelled Grassmannian,
-  curl, bubble-slide and alternating braid relations, and the series (5.26)–(5.33).
-  A token on a bubble factors through `C(A)`.
+  curl, bubble-slide and alternating braid relations, and the series (5.26)–(5.33), in the
+  normalization of the Conventions (BSW-F (5.26) is `−cw`). A token on a bubble factors through
+  `C(A)`.
 - Horizontal reflection gives a monoidal superisomorphism
   `Ω_κ : Heis_κ(A) → Heis_(−κ)(A)^op` exchanging `E,F` (BSW-F (5.17)). The target is the
   opposite **supercategory** with the same tensor order and Frobenius algebra. The
   diagram sign is `(−1)^(c+l+binom(o,2))` for `c` crossings and `l` left cups and caps.
 - For `A=k` recover the relations of B-H Theorem 1.3 (i)–(vi), the reflection of B-H
-  Lemma 2.1 and the ordinary pivotal structure in `TauCeti.PivotalCategory`. In BSW-HKM
-  (3.11)–(3.18) the normalized counterclockwise and clockwise series satisfy
-  `𝔒(u)𝔒′(u)=1`, and moving a bubble past a strand gives the factor `1−(u−x)⁻²`.
-  Prove BSW-HKM Lemma 3.1 with this normalization.
+  Lemma 2.1 and the ordinary pivotal structure in `TauCeti.PivotalCategory`. Prove the
+  relations of BSW-up (3.12)–(3.17): `ccw(u) cw(u)=−1`, the bubble slides with
+  `R(u,x)=1−(u−x)⁻²`, the curl relations and the alternating quadratic relations. BSW-HKM
+  (3.11)–(3.18) and Lemma 3.1 state them for `−cw`, with `𝔒(u)𝔒′(u)=1`.
 - In the ordinary category the lowest-degree bubble `•◦^(−κ)` is strictly central.
   Setting it to `δ` defines `Heis_κ(δ)`. For `κ=−Σλ_i` and `δ=Σiλ_i` identify its
   additive envelope with Mackaay–Savage's category (B-H Theorem 1.4). This gives
@@ -248,8 +270,10 @@ and sends tokens to their downward mates. Use the images in (4.3) including the 
 `(−1)^(c+l+binom(o,2))` with the crossing and ordinary left cup/cap count specified there.
 Composing the two reflections gives the identity.
 
-At `A=k` recover BSW-qH §§2–4 and its reflection (3.3). Prove the BSW-HKM series
-(3.35)–(3.39) and Lemma 3.3 with bubble-slide factor `1−z²xu(u−x)⁻²`. At `κ=0` identify
+At `A=k` recover BSW-qH §§2–4 and its reflection (3.3). Prove BSW-up (8.9)–(8.12) and its
+curl and alternating quadratic relations: `ccw⁺(u) cw⁺(u)=−z⁻²` and the bubble slide with
+`R_q(u,x)=1−z²ux(u−x)⁻²`. BSW-HKM (3.35)–(3.39) and Lemma 3.3 state them for the leading-one
+series of the Conventions. Prove the matching relations for `ccw⁻, cw⁻` at zero. At `κ=0` identify
 `Heis_0(z,t)` with Brundan's affine HOMFLYPT skein category in the normalization of BSW-qH.
 
 *Needs:* §2.1; MonoidalSupercategories Layer 5; Tau Ceti `TauCeti.PivotalCategory`; DiagrammaticCoherence §5.1.
@@ -279,15 +303,17 @@ zero the undotted circle of (3.22) has value `(t−t⁻¹) tr(a)/z`.
   zero. At `A=k` *this* crossing formula recovers BSW-K₀ Theorem 4.2. The crossing formula
   of BSW-F Theorem 4.3 has a different specialization. Extend the ordinary symmetric
   formula to `Heis_κ → Add(Heis_l ⊙̂ Heis_m)` with the crossings, cups and caps of
-  BSW-K₀ Theorem 5.4, (5.32)–(5.33), and the product of bubble series (5.35).
+  BSW-K₀ Theorem 5.4, (5.32)–(5.33), and the product of bubble series (5.35). There the
+  clockwise series is `−cw`, so in the Conventions' normalization `ccw ↦ ccw_l ccw_m` and
+  `cw ↦ −cw_l cw_m`.
 - In the quantum case factor `t=uv` with `u,v` units. Construct the localized affine
   intertwiner presentation and its comultiplication (BSW-qF Theorems 7.1–7.2 and
   Corollary 7.3). Extend (7.21)–(7.22) to the unique monoidal superfunctor
   `Heis_κ(A;z,t) → Add(Heis_l(A;z,u) ⊙̂ Heis_m(A;z,v))`, with (7.27)–(7.32) on adjunctions
   and labelled bubble series (Theorem 7.5). For `A=k` and a chosen `z=q−q⁻¹` factor the
   mixed crossing coefficient and place one factor on each crossing as in BSW-qF Remark 7.4.
-  This gives the ordinary BSW-qH Theorem 8.9 formulas (8.14)–(8.17), with the normalized
-  bubble series multiplying by (8.21)–(8.22). The general formula places the unfactored
+  This gives the ordinary BSW-qH Theorem 8.9 formulas (8.14)–(8.17), with the leading-one
+  bubble series multiplying by (8.21)–(8.22); rescale by the factors in the Conventions. The general formula places the unfactored
   coefficient on one crossing and uses only `z`.
 
 *Needs:* §§1.2, 2.2; MonoidalSupercategories Layers 4, 6.
@@ -329,17 +355,18 @@ extend the product action across the localization (BSW-F Corollary 6.7, BSW-qF L
 idempotent-completed `R`-linear product of `V(f)` and `V(g)∨`. Identify this product
 `V(f|g)` with finite-support families of projectives over
 `W_r^f(A_R) ⊗_R W_s^g(A_R^op)`. Compose with `Δ_(−a|b)`. On the pair of rank-zero regular
-modules prove that the labelled normalized bubble series at infinity act by
-`tr_R(h g(w)/f(w))` and `tr_R(h f(w)/g(w))` for token `h` (BSW-F Lemma 6.8, BSW-qF
-Lemma 8.6). Here `tr_R=id⊗tr`.
+modules prove that, for token `h`, `ccw(h;w)` and `cw(h;w)` act by `tr_R(h g(w)/f(w))` and
+`−tr_R(h f(w)/g(w))`, and `ccw⁺(h;w)`, `cw⁺(h;w)` by `tz⁻¹tr_R(h g(w)/f(w))` and
+`−t⁻¹z⁻¹tr_R(h f(w)/g(w))`, expanded at infinity (BSW-F Lemma 6.8 and BSW-qF Lemma 8.6, which
+state this for their leading-one series). Here `tr_R=id⊗tr`.
 
 For `A=k` and split `f,g` over any field, the conditions reduce to
 `λ−μ ∉ ℤ·1` or `λ/μ ∉ q^(2ℤ)` for roots `λ` of `f` and `μ` of `g`, using `z=q−q⁻¹` in
 the quantum formula. Use the ordinary comultiplications of §3.1 for the projective product
-of the two Hecke towers. On the vacuum, the two orientations give `g(w)/f(w)` and
-`f(w)/g(w)` at infinity. In the quantum case the normalized series at zero are
-`t²g(w)/f(w)` and `t⁻²f(w)/g(w)` (BSW-K₀ Lemmas 6.1–6.3, BSW-qH (9.3)–(9.6)
-and Theorem 9.5).
+of the two Hecke towers. On the vacuum `ccw(w)=g(w)/f(w)` and `cw(w)=−f(w)/g(w)` at infinity.
+In the quantum case `ccw⁺(w)=tz⁻¹g(w)/f(w)` and `cw⁺(w)=−t⁻¹z⁻¹f(w)/g(w)` at infinity, and
+`ccw⁻(w)=−tz⁻¹g(w)/f(w)` and `cw⁻(w)=t⁻¹z⁻¹f(w)/g(w)` at zero, using `t²=f(0)/g(0)`
+(BSW-K₀ Lemmas 6.1–6.3, BSW-qH (9.3)–(9.6) and Theorem 9.5, in their leading-one form).
 
 *Needs:* §§0.2, 3.1; MonoidalSupercategories Layer 6.
 
@@ -359,12 +386,18 @@ quantum case.
 - Over an **integral domain** prove that these diagrams are a basis of `Hom(X,Y)` as a
   free right module over `Sym(A)` in the degenerate case (BSW-F Theorem 7.2, Remark 10.8)
   and over `Sym(A) ⊗_k Sym(A)` in the quantum case (BSW-qF Theorem 9.2). The action
-  is `φ·p=φ⊗β(p)`. Use the bubble maps of BSW-F §7 and BSW-qF §9 with the ordinary
-  BSW-K₀ (5.22) and BSW-qH (3.7)–(3.9) generator conventions. Explicitly, write
-  `B_j(h)` for the counterclockwise bubble of index `j` labelled by `h`. For `r>0` send
-  `e_r(h)` to `B_(r−κ−1)(h)` in the degenerate case. In the first and second quantum factors
-  send it to `t⁻¹z B⁺_(r−κ)(h)` and `−tz B⁻_(−r)(h)`, respectively. The contraction
-  in §0.3 determines all `h_r(h)` and gives `e₀(h)=h₀(h)=tr(h)` on bubbles.
+  is `φ·p=φ⊗β(p)`. In the normalization of the Conventions define `β` by
+  - degenerate: `ccw(h;u)=u^κ β(e(h;u))` and `cw(h;u)=−u^(−κ) β(h(h;−u))`, so
+    `β(e_n(h))=ccw_(n−κ−1)(h)` and `β(h_n(h))=(−1)^(n−1) cw_(n+κ−1)(h)`;
+  - quantum: `ccw⁺(h;u)=tz⁻¹u^κ β(e(h;u)⊗1)`, `cw⁺(h;u)=−t⁻¹z⁻¹u^(−κ) β(h(h;−u)⊗1)`,
+    `ccw⁻(h;w)=−t⁻¹z⁻¹ β(1⊗e(h;w⁻¹))` and `cw⁻(h;w)=tz⁻¹ β(1⊗h(h;−w⁻¹))`.
+
+  By §0.3 the two lines in each case agree, and the products of the Conventions follow. At
+  `A=k` these are BSW-K₀ (5.22) and BSW-qH (3.7)–(3.9). BSW-F (7.4) and BSW-qF (9.6)–(9.7)
+  put the sign `(−1)^(n−1)` on `e_n` instead of `h_n`. That rule still defines a
+  homomorphism with the same image, since `Sym(A)` is free on the `e_n`, so their basis
+  theorems stand. But its formula for `h_n` fails at `A=k` already for `n=2`: compare
+  `h₂=e₁²−e₂` with the product relation, and for BSW-qF compare BSW-qH (3.7)–(3.9).
   The empty matching gives the bubble algebra isomorphisms (Corollaries 7.3 and 9.3,
   respectively). Straighten for spanning. For independence use the generic tower products
   of §3.2 with independently varying central coefficients. In the quantum case first
@@ -430,8 +463,8 @@ polynomial relations are homogeneous with `deg(w)=2d`.
   The equivalent generators use `g(y)=0` and the clockwise `(+)`-bubble value
   `−(tz)⁻¹ tr_R(h [w^(−r)]O⁻¹)` for `κ < r < b`. These are expansions at infinity.
   The two boundary values at `−κ,κ` are `(t/z)tr_R(h)` and `−(tz)⁻¹tr_R(h)`.
-  Identify the normalized `(−)`-series with the trace against `h` of the expansions at
-  zero of `t²O` and `t⁻²O⁻¹`.
+  Then `ccw⁻(h;w)` and `cw⁻(h;w)` are the traces against `h` of the expansions at zero of
+  `−tz⁻¹O` and `t⁻¹z⁻¹O⁻¹`. The leading-one series of BSW-qH give `t²O` and `t⁻²O⁻¹`.
 - **Ordinary specialization.** With `A=k` write `Z` for any commutative coefficient
   algebra, `m=f, n=g` in `Z[w]`. Use `Z` itself as ground ring, allowing quantum units
   `z,t,m(0),n(0) ∈ Zˣ` with `t²=m(0)/n(0)`. The preceding generators at `h=1` give
