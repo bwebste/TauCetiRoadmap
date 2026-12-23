@@ -612,7 +612,9 @@ section compares the affine algebras themselves, before any cyclotomic quotient.
   `s_r ↦ −1`) of the finite Hecke algebra (resp. of `S_n`). By the Bernstein relation
   `T_r · g = −g^(s_r) + (q − 1)X_(r+1)(g − g^(s_r))/(X_(r+1) − X_r)`. Over `Frac(P)` the operator of
   `T_w` is triangular in `S_n` with nonzero leading coefficient, so the action is faithful by
-  independence of automorphisms. It remains faithful on `P̂`, as `Ẑ` is flat over `Z`. There `Φ_r`
+  independence of automorphisms. This is the sign-character analogue of the polynomial
+  representation of AffineHeckePolynomialRepresentations §1.3, which is induced from `T_r ↦ t`, and
+  its faithfulness is proved the same way. It remains faithful on `P̂`, as `Ẑ` is flat over `Z`. There `Φ_r`
   sends `g e(𝐢)` to `(X_r − qX_(r+1))/(X_(r+1) − X_r) · g^(s_r) e(s_r𝐢)` if `i_r ≠ i_(r+1)`, and to
   `(X_r − qX_(r+1))/(X_(r+1) − X_r) · (g^(s_r) − g) e(𝐢)` if `i_r = i_(r+1)`. The quiver side acts
   faithfully on `∏_𝐢 F[[y₁, …, yₙ]]e(𝐢)`: `ψ_r e(𝐢)` acts by
