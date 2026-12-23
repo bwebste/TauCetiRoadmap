@@ -190,6 +190,9 @@ reducing to powers of `v`, with the difference of their degrees equal to `h_i`, 
 order of the *reduced ratio* at `i`. In particular `A_i(v) ∈ v^h_i (1 + v⁻¹J[v⁻¹])`. Factor the
 numerator and denominator by Layer 0 and use the disjoint poles to prove uniqueness, successively
 modulo the powers of `J`. A factor with `h_i=0` can still carry a nontrivial nilpotent coefficient.
+This class of factors is smaller than the one in BSW-up Lemma 7.5, which asks only for the
+expansion `v^h_i(1+v⁻¹J⟦v⁻¹⟧)` at infinity. Uniqueness fails in that larger class (see the
+Check), and the series recovered below lie in the smaller one.
 
 On each finitely generated indecomposable `V ∈ R_λ` take `Z = Z(End V)`. The normalized
 Heisenberg series is rational and each coloured series has poles only at the origin of its own

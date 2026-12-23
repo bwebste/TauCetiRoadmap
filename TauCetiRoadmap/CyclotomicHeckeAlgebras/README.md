@@ -304,8 +304,10 @@ Build the combinatorics, over a fixed level `ℓ`:
   `θ_r = s_r(x_r − x_(r+1)) + 1`, with `θ_r x_(r+1) = x_r θ_r` and `θ_r² = 1 − (x_r − x_(r+1))²`
   (Brundan–Kleshchev (3.10)–(3.12)), so that `b = a ± 1` when `θ_r w = 0`. The scalar `q^m Q`
   (resp. `Q + m`) with `|m| < n` is the residue of a node in the first row or column of a
-  component. As §§1.2–1.4, 1.8 and 1.9 use nothing else from §0.4, this makes them independent of
-  the cellular bases.
+  component. The argument divides only by the units `X_r`, never by a difference of
+  eigenvalues. Applied to the regular module, which is finite-dimensional by §0.3, it gives the
+  nilpotence assertion. As §§1.2–1.4, 1.8 and 1.9 use nothing else from §0.4, this makes them
+  independent of the cellular bases.
 - The content corollary (as reviewed in DM §2): symmetric polynomials in the `X_r` act on `S(λ)` by
   the scalar obtained by substituting the residues of the nodes of `λ`.
 
@@ -346,7 +348,10 @@ For `ℓ = 0` the algebras are `H^f_0 = k` and `H^f_n = 0` for `n ≥ 1`. For `�
   `H^f_(n+1) = H^f_n T_n H^f_n + Σ_r X_(n+1)^r H^f_n`. As `T_n` commutes with `H^f_(n−1)`, freeness
   in rank `n` turns the first term into the sum of the `X_j^r T_j ⋯ T_n H^f_n`, `j ≤ n`. The
   `ℓ(n + 1)` displayed elements therefore generate, and a surjection between free `k`-modules of the
-  same finite rank `ℓ^(n+1) (n+1)!` is an isomorphism. The same count proves the bimodule statement.
+  same finite rank `ℓ^(n+1) (n+1)!` is an isomorphism over any commutative ring (a surjective
+  endomorphism of a finitely generated module is bijective; Mathlib
+  `OrzechProperty.bijective_of_surjective_endomorphism`, `CommRing.orzechProperty`). The same
+  count proves the bimodule statement.
 - **Induction and restriction.** `Ind_n = H^f_(n+1) ⊗_(H^f_n) −` is left adjoint to restriction
   `Res_n` along `ι_n`. Both are exact and preserve finitely generated projective modules. Right
   multiplication by `X_(n+1)` on `H^f_(n+1)` and by `T_(n+1)` on `H^f_(n+2)` give endomorphisms of
@@ -469,9 +474,11 @@ This replaces Theorems 3.3 and 4.3, Lemmas 3.4 and 3.5, and the check that the m
 The relations depend only on `e`, not on `q` (Brundan–Kleshchev, after the Main Theorem). Both
 sides are `0` together.
 
-*Needs:* §1.2; KLRAlgebras §6.2 (finite generation; nilpotence of the `y_r` follows, since `R^Λ_α`
-is finite-dimensional and graded with `y_r` homogeneous of positive degree); Tau Ceti
-`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.lift`.
+*Needs:* §1.2; KLRAlgebras §6.2; Tau Ceti `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.lift`.
+
+From KLRAlgebras §6.2 the main proof uses only that `R^Λ_α` is finite-dimensional, from which
+nilpotence of the `y_r` follows, since `R^Λ_α` is graded with `y_r` homogeneous of positive degree.
+The alternative proof also uses the categorical commutator isomorphisms of `Eᵢ` and `Fᵢ` there.
 
 **Checks.** `Λ = 2Λ₀`, `n = 2`, where `ℓⁿ n! = 8`. For every `e`, `R^Λ(2α₀)` is the cyclotomic
 nilHecke algebra `M₂(F)`, of dimension `4`, in which `y₂ = −y₁ ≠ 0` and `y₁² = 0`, so `y₁ − y₂`
@@ -653,8 +660,13 @@ in the Check of §1.4.
 - **Cyclotomic level.** Fix `Λ`, `f` as in §1.4 and `N ≥ 1`, and let `J` satisfy the hypothesis
   there for every `n ≤ N`, for instance `J = {q^m j : Λ_j ≠ 0, |m| < N}` (resp. `{j + m}`). For
   `n < N` the isomorphisms of §1.4 carry `ι_n` of §0.5 to the strand-adjoining map
-  `R^Λ_n(Γ_J) → R^Λ_(n+1)(Γ_J)`. The same holds for those of §1.3, whose `ψ_r e(𝐢)` is `Φ_r e(𝐢)`
-  (resp. `φ_r e(𝐢)`) divided by a power series depending only on `(i_r, i_(r+1))`. Replacing `J` by
+  `R^Λ_n(Γ_J) → R^Λ_(n+1)(Γ_J)`. This holds for one normalization used at every rank: the same
+  `b` in §1.8, and the same choice of Rouquier's generators. The formulas for `e(𝐢)`, `y_r` and
+  `ψ_r` then depend only on `i_r`, `i_(r+1)`, `y_r` and `y_(r+1)`, not on `n`. Isomorphisms with
+  different normalizations at different ranks need not commute with `ι_n`. The same holds for those
+  of §1.3, whose `ψ_r e(𝐢)` is `Φ_r e(𝐢)` (resp. `φ_r e(𝐢)`) divided by a power series depending
+  only on `(i_r, i_(r+1))`. At rank zero both sides are the ground field, `H^f_0 = F` and
+  `R^Λ_0 = F`, and the cyclotomic relation `f(X₁)` is imposed from rank one on. Replacing `J` by
   a larger finite set, with `Λ` extended by zero, changes neither side, so the isomorphisms for all
   `n` assemble over the union of the full orbits meeting the roots of `f`, in the algebras `R^Λ(ν)`
   of finite support.
