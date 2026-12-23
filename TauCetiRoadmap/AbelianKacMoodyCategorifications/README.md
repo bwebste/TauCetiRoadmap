@@ -219,8 +219,8 @@ to each finite-type Levi of rank at most two. There the module is locally finite
 two-sided perfect basis has the crystal of an integrable module (Berenstein–Kazhdan Theorem
 5.55, KacMoodyPartII §3.4). For a Schurian category the crystal of the dual perfect basis is
 the simple crystal transported along `P(b) ↦ hd P(b) = L(b)` (Brundan–Davidson, after
-Corollary 4.34). Sweet functors need not send simples to objects of finite length
-(Brundan–Davidson Remark 4.36), so do not restrict to finite-dimensional modules. Instead,
+Corollary 4.34). Sweetness does not give the finite-length preservation needed to restrict to
+finite-dimensional modules (Brundan–Davidson Remark 4.36). Instead,
 for each `b` and each finite-type Levi `J` of rank at most two, pass to a finite Serre
 quotient as in the proof of Brundan–Davidson Theorem 4.27:
 - **Finite support.** Let `S` be the set of `a` such that `P(a)` is a summand of a word in
@@ -229,16 +229,21 @@ quotient as in the proof of Brundan–Davidson Theorem 4.27:
   word classes span all of them, and `S` is the union of their supports, since word classes
   have nonnegative coefficients in the projective basis. `S` is closed under the Levi
   functors on projectives.
-- **The quotient.** The simples outside `S` span a Serre subcategory, preserved by `E_j`
-  and `F_j`: test `Hom(P(a), E_jM) ≅ Hom(F_jP(a), M)` for `a ∈ S`. The quotient is the
-  module category of the finite-dimensional corner `eAe`, `e = Σ_(a∈S) 1_a`, in a basic
-  locally unital model, and the action, its relations and its biadjunctions descend.
-- **Same crystal.** A quotient `E_jL(a) ↠ L(c)` gives `L(a) ⊂ F_jL(c)`, so `P(c)` is a
-  summand of `E_jP(a)`, and likewise for `F_j`. So the `J`-component of `b` lies in `S`.
-  The quotient functor is exact, so the simple head and socle of §2.1 survive and carry the
-  same labels.
+- **The quotient.** In a basic locally unital model put `e = Σ_(a∈S) 1_a`. Let the Serre
+  subcategory be the kernel `{M : Me = 0}`, the objects all of whose simple subquotients lie
+  outside `S`. The quotient functor is the exact `M ↦ Me` to finite-dimensional
+  `eAe`-modules (Brundan–Davidson §2.5). `E_j` and `F_j` preserve the kernel: test
+  `Hom(P(a), E_jM) ≅ Hom(F_jP(a), M)` for `a ∈ S`. So the action, its relations and its
+  biadjunctions descend, and nilpotence holds with a uniform bound on the finitely many
+  projective generators of the quotient.
+- **Same crystal.** A quotient `E_jL(a) ↠ L(c)` composed with `E_jP(a) ↠ E_jL(a)` makes
+  `P(c)` a summand of `E_jP(a)`, and likewise for `F_j`. So the `J`-component of `b` lies in
+  `S`. The quotient functor is exact, so the simple head and socle of §2.1 survive. By the
+  rank-one theorem in the quotient they carry the same labels, including the zero case.
 - **Conclude.** The quotient is locally finite abelian, so the case above applies to its
-  `J`-action.
+  `J`-action. For Berenstein–Kazhdan Theorem 5.55 compare with the union of the specialized
+  global bases of the simple summands of the finite-type Levi module (Remarks 5.57–5.58). This
+  works componentwise, although the finite quotient depends on the starting projective.
 
 Keep the original weight label, testing only the coroots of the finite Levi.
 Brundan–Davidson's "normal crystal" (Definition 4.30) is the rank-one notion of §2.1, not
@@ -474,11 +479,19 @@ the base field. Write `K̄` for the current one. The test is ungraded, as in §3
   different coloured factors lie in different components of the unfurled diagram. The
   induced mixed category of §3.3 over `K̄` is then equivalent to the tensor product of the
   single-factor categories (Unf Lemmas 5.9–5.10, with the functor of Unf Lemma 6.7 as
-  quasi-inverse, using §4.2). In each of these a single strand with eigenvalue `z_m` has
+  quasi-inverse, using §4.2). The universal-functor step in the proof of Lemma 5.10 uses
+  Webster, *Knot invariants and higher representation theory*, Proposition 3.25 for the
+  highest-weight quotient and Corollary 3.27 for the fully faithful equivariant functor, with
+  the componentwise highest/lowest involution, the empty word and generation by the word
+  functors. In each of these a single strand with eigenvalue `z_m` has
   endomorphisms `K̄[x]/((x−z_m)^N)`, `N=|h_i(λ_m)|`. That is Unf (5.7), which is stated in
   the unfurled dot `x−z_m`; the powers `1,x,…,x^(N−1)` are a triangular change of basis.
-- **Auxiliary weights.** A relation and its derivation involve a finite set `J` of colours.
-  To supply arbitrary auxiliary dominant weights there, embed `X` in `X ⊕ ℤ^J` by
+- **Auxiliary weights.** A relation and a finite derivation of it involve a finite set `J` of
+  colours, including those of all bubble decorations and local relations used. Restrict the
+  relation and its derivation to the full Cartan submatrix on `J`, with the visible factors
+  restricted to it, and build the test action for that datum; no injectivity of the inclusion
+  of the smaller presentation is needed. Dominance below means dominance for this datum. To
+  supply arbitrary auxiliary dominant weights there, embed `X` in `X ⊕ ℤ^J` by
   `λ ↦ (λ,0)`, take roots `(α_j,0)` and coroots `(λ,n) ↦ h_j(λ)+n_j`. Region labelling
   identifies each original word Hom with its Hom in this realization as in §3.1. This keeps
   any dependence among the simple roots; where a cited argument assumes independent roots,
@@ -494,6 +507,8 @@ the base field. Write `K̄` for the current one. The test is ungraded, as in §3
   with its reflection. After the projection below this loses nothing: the double crossing of
   a black strand of eigenvalue `β` with a coloured strand of parameter `z` is a power of
   `x−z`, a unit since the fresh eigenvalues differ from every parameter of the relation.
+  Straighten the pulled relation as in the first paragraph of Unf §6.6, so the minimal black
+  diagram of each matching is the leading term and corrections have fewer black crossings.
   Choose a matching `D` with the most crossings among the terms. For each arc `a` of `D` add a
   cancelling pair whose factor `λ_a` is dominant or antidominant according to the arc's
   orientation at its left end and pairs nonzero with the arc's coroot. Project to the
@@ -675,6 +690,8 @@ Section 1.2 supplies the Chevalley coproduct used in the graded tensor product.
   Selecta Math. 21 (2015), 345–377. [Journal article](https://doi.org/10.1007/s00029-014-0172-8) · [Revised crystal conventions, arXiv:1303.1336v3](https://arxiv.org/abs/1303.1336v3)
 - B. Webster, *Unfurling Khovanov–Lauda–Rouquier algebras*,
   [arXiv:1603.06311v4](https://arxiv.org/abs/1603.06311v4) for theorem numbering.
+- B. Webster, *Knot invariants and higher representation theory*, Mem. Amer. Math. Soc. 250
+  (2017), no. 1191, [arXiv:1309.3796v3](https://arxiv.org/abs/1309.3796v3) for numbering.
 - P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, Theorem 1.9.15.
 - J. Brundan, A. Savage and B. Webster, *Heisenberg and Kac–Moody categorification*, Selecta
   Math. 26 (2020), Paper 74, [arXiv:1907.11988](https://arxiv.org/abs/1907.11988), §§2.2, 3.3, 5.1–5.2.
