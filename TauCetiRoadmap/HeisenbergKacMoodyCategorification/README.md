@@ -1,7 +1,9 @@
 # Roadmap: from Heisenberg to Kac–Moody categorification
 
-**Summary.** Over an algebraically closed field, a degenerate or quantum Heisenberg action on a
-locally finite abelian or Schurian category gives a type `A` Kac–Moody action. The dot on the
+**Summary.** Take a degenerate or quantum Heisenberg action on a locally finite abelian or Schurian
+category over a field `k`. Suppose its simple objects have endomorphism algebra `k` and its
+spectrum lies in `k`, as is automatic over an algebraically closed field. Then the action gives a
+type `A` Kac–Moody action. The dot on the
 creation functor `E` determines the Dynkin diagram. Its eigenvalues occur in orbits under addition
 by one, or multiplication by `q²` in the quantum case. Its generalized eigenspaces give the
 Chevalley functors `E_i`, their adjoints give `F_i`, and the action of closed diagrams determines
@@ -35,10 +37,20 @@ symmetric-group, general-linear-group, Frobenius-kernel and cyclotomic Hecke exa
 
 ## Conventions
 
-- **Field and parameters.** `k` is an algebraically closed field and `κ ∈ ℤ` is the central charge.
+- **Field and parameters.** `k` is a field and `κ ∈ ℤ` is the central charge.
   In the degenerate case `z = 0`. In the quantum case choose `q ∈ kˣ` with `z = q − q⁻¹ ≠ 0` and use
   HeisenbergCategories' category over `k[t,t⁻¹]`, regarded as `k`-linear. Its action specifies a unit
   `t_R` of the centre of the module category commuting with `E` and `F`.
+- **Splitting.** Every categorification `R` below satisfies two hypotheses, both automatic when `k`
+  is algebraically closed:
+  - every irreducible `L` has `End(L) = k`, as AbelianKacMoodyCategorifications requires;
+  - `R` has **spectrum in `k`**: on each finitely generated `V`, the dots on `EV` and `FV` have all
+    their eigenvalues in `k`, so `m_V` and `n_V` (§1.1) split over `k`.
+
+  BSW-HKM assumes `k` algebraically closed (§2). It uses this for Schur's lemma (§2.2), for
+  `Z/J = k` in its Hensel lemma (§2.4), and tacitly for roots of minimal polynomials and for the
+  square roots in its Theorem 5.22. Layer 0 removes the condition on `Z/J`, and Layer 5 states
+  the square roots it needs.
 - **Shifts.** Write `i^± = i ± 1` in the degenerate case and `i^± = q^(±2)i` in the quantum case.
   A shift-stable `I`, contained in `kˣ` in the quantum case, has arrows `i → i⁺`. Write `p` for
   `char(k)` in the degenerate case and for the multiplicative order of `q²` in the quantum case,
@@ -58,15 +70,19 @@ symmetric-group, general-linear-group, Frobenius-kernel and cyclotomic Hecke exa
 
 ## Layer 0: Hensel's lemma for monic polynomials (HKC0)
 
-Let `Z` be a finite-dimensional commutative local `k`-algebra with maximal ideal `J`, so `Z/J = k`.
+Let `Z` be a finite-dimensional commutative local `k`-algebra with maximal ideal `J`. Its residue
+field `Z/J` is a finite extension of `k`. It can be a proper one even when simple objects split:
+`Z` may be the centre of the endomorphisms of an indecomposable object (AbelianKacMoodyCategorifications,
+Conventions).
 
 - **Lemma** (BSW-HKM Lemma 2.2). Let `I ⊂ Z` be an ideal with `I² = 0` and `Z̄ = Z/I`. (1) A lift
   `f̂` of a monic `f̄ ∈ Z̄[u]` factors uniquely as `f q` with `f` a monic lift of the same degree and
   `q ∈ 1 + I[u]`. (2) A coprime monic factorization `f̄ = ḡ h̄` lifts to `f = g h` with `g, h`
   monic. (3) This lift is unique.
-- **Corollaries** (BSW-HKM Corollaries 2.3, 2.4). Coprime monic factorizations over `k` lift
-  uniquely to monic factorizations over `Z`. If `i` has multiplicity `p_i` as a root of the reduction
-  `f̄`, there are unique monic `f_i(u) ∈ u^(p_i) + J[u]` with `f(u) = Π_i f_i(u − i)`.
+- **Corollaries** (BSW-HKM Corollaries 2.3, 2.4). Coprime monic factorizations over `Z/J` lift
+  uniquely to monic factorizations over `Z`. Suppose the reduction `f̄` splits over `k`, with
+  `i ∈ k` a root of multiplicity `p_i`. Then there are unique monic `f_i(u) ∈ u^(p_i) + J[u]` with
+  `f(u) = Π_i f_i(u − i)`.
 
 For the coprime factorization step apply `Ideal.existsUnique_monic_mul_eq` from
 `TauCeti.RingTheory.Henselian.Factorization` to the nilpotent ideal. For a unit `c ∈ Zˣ` and
@@ -211,7 +227,8 @@ infinity alone would fail to distinguish this spurious factorization from the tw
 
 ### 4.1 Matching the cyclotomic data and the vacuum
 
-Fix a finite-dimensional commutative local `k`-algebra `Z` and monic `m,n ∈ Z[u]`. The central
+Fix a finite-dimensional commutative local `k`-algebra `Z` and monic `m,n ∈ Z[u]` whose reductions
+`m̄, n̄ ∈ (Z/J)[u]` split over `k`. The central
 charge is the integer `κ = deg n − deg m`. In the quantum case `m(0),n(0)` are units and the data
 include `t ∈ Zˣ` with `t² = m(0)/n(0)`. A chosen residue square root lifts uniquely if `2 ∈ kˣ`.
 
@@ -294,8 +311,8 @@ In the quantum case the action also needs the central parameter.
   every simple root to `1` (count a repeated neighbour twice in a two-cycle), so it depends only
   on the coset `λ+Q`.
 - **The square root.** The converse takes as data a central automorphism `t_R` of the identity,
-  commuting with `E_i,F_i`, with `t_R²=c`. When `2 ∈ kˣ` one exists: choose a scalar square root
-  `s` of the residue on each coset `λ+Q` meeting the support. On each finitely generated object
+  commuting with `E_i,F_i`, with `t_R²=c`. One exists when `2 ∈ kˣ` and the residue on each
+  coset `λ+Q` meeting the support is a square in `k`: choose a square root `s ∈ kˣ` of it. On each finitely generated object
   write `c=s²(1+N)` with `N` nilpotent and put `t=s·√(1+N)`, the binomial series truncated at a
   joint nilpotence bound. This is natural, also between different indecomposables, and commutes
   with `E_i,F_i` because `c` does. Different `t_R` can give the same Kac–Moody action, and a
@@ -346,13 +363,18 @@ unitriangular change of basis. The translated dots are still nilpotent. For the 
 
 ## Layer 6: examples (HKC6)
 
+Each example satisfies the splitting hypotheses of the Conventions over the fields stated. Its
+simple objects have endomorphism algebra `k`, by the reference given in each section. Its
+spectrum is computed there and lies in `k`.
+
 ### 6.1 Symmetric groups
 
 On `⊕_(d≥0) kS_d-mod^fd`, induction `E` and restriction `F` give a degenerate Heisenberg action
 of charge `−1`. The dot on induction is right multiplication by `x_(d+1) = Σ_(a≤d) (a,d+1)` on
 the induction bimodule. The crossing is right multiplication by `(d+1,d+2)`. Verify the Mackey
 inversion `FE ≅ EF ⊕ Id` using the explicit coset bases of BSW-up §5. The rank-zero simple is
-a generator of weight `−Λ_0`, and §2.3 computes the spectrum as the image of `ℤ` in `k`.
+a generator of weight `−Λ_0`, and §2.3 computes the spectrum as the image of `ℤ` in `k`. Every
+field splits the symmetric groups (SymmetricGroupBlocks §1.3).
 
 With the tower rank retained, prove `ℂ ⊗ G₀ ≅ V(−Λ_0)`. In characteristic zero count the simples by
 split semisimplicity and the conjugacy classes of each cycle type. In characteristic `p>0` use
@@ -386,6 +408,8 @@ On finite-dimensional rational modules take `E=V⊗−` and `F=V*⊗−` for the
 The upward dot acts by `Ω=Σ_(a,b) e_ab⊗e_ba`, and the upward crossing flips the two copies of `V`.
 Verify the Heisenberg relations at central charge zero. Taking the adjoint mate gives the downward
 dot `−Ω−n Id` on `V*⊗−`, with `Ω` evaluated in the dual representation on its first factor.
+Each simple `L(λ)` has endomorphism algebra `k`. An endomorphism acts on the one-dimensional
+`λ`-weight space by a scalar, and that space generates `L(λ)`.
 
 Compute the Weyl filtration of each residue functor (BSW-up Lemma 6.1, using the mate for `F`).
 The sections of `E_i Δ(λ)` are `Δ(λ+δ_j)` for the dominant additions with `λ_j ≡ i (mod p)`.
@@ -431,7 +455,7 @@ For `r≥1` let `G_r=ker(Frob^r)`, `B_r=B∩G_r` and `T_r=T∩G_r`. For
 `λ̄∈X(T_r)=X(T)/p^r X(T)`, inflate its character to `B_r` and form the baby Verma module
 `Z_r(λ̄)=Dist(G_r) ⊗_(Dist(B_r)) k_λ̄`. Use the triangular PBW basis to prove
 `dim Z_r(λ̄)=p^(r n(n−1)/2)`. Prove that its head `L_r(λ̄)` is simple, that these heads exhaust the
-simples without repetition. For every dominant `λ` the restriction of `L(λ)` to `G_r` is
+simples without repetition, and that `End(L_r(λ̄)) = k` by the weight-space argument of §6.2. For every dominant `λ` the restriction of `L(λ)` to `G_r` is
 completely reducible, and it is irreducible exactly when `λ` is `p^r`-restricted, and then
 isomorphic to `L_r(λ̄)` (Jantzen II.3.15 with the Steinberg tensor product theorem, II.3.17).
 In the shifted coordinates of §6.2 restricted means `1 ≤ λ_j−λ_(j+1) ≤ p^r`.
@@ -470,8 +494,10 @@ dominant `λ=λ⁰+p^rμ` with `λ⁰` restricted and `μ` of last coordinate ze
 
 ### 6.4 Cyclotomic Hecke algebras
 
-Let `m(u)∈k[u]` be monic of degree `ℓ`. In the quantum case require `m(0)≠0`, take the Hecke
-parameter `ξ=q²` and choose `t²=m(0)`. Equip `⊕_(d≥0) H_d^m-mod^fd` with the Heisenberg action
+Let `m(u)∈k[u]` be monic of degree `ℓ` and split over `k`, so the spectrum lies in `k`. In the
+quantum case require `m(0)≠0`, take the Hecke parameter `ξ=q²`, and choose `t ∈ kˣ` with `t²=m(0)`.
+This needs `m(0)` to be a square in `k`. The simple modules have endomorphism algebra `k`, since
+`H_d^m` is cellular (CyclotomicHeckeAlgebras §0.4). Equip `⊕_(d≥0) H_d^m-mod^fd` with the Heisenberg action
 of charge `−ℓ` by induction and restriction. For `n(u)=1` the **additive Karoubi envelope** of the
 Heisenberg quotient is equivalent to the tower of projectives. Transport the action to finite
 modules using its induction and restriction bimodules (Brundan Theorem 1.7 in positive level in the
@@ -500,7 +526,7 @@ and restriction to removing it, as in §6.1. This identifies the heads and socle
 branching. The labelling depends on the chosen charges through its multipartition realization.
 
 *Needs:* §§4.2–4.3; HeisenbergCategories §3.2, §4.2; AbelianKacMoodyCategorifications §§2.1–2.2, §3.1;
-TwoKacMoodyAlgebras §4.1; CyclotomicHeckeAlgebras §§0.5, 1.7, 1.9;
+TwoKacMoodyAlgebras §4.1; CyclotomicHeckeAlgebras §§0.4–0.5, 1.7, 1.9;
 FockSpacesAndUglovCanonicalBases §§1.2–1.3.
 
 **Checks.** For `m=u(u−1)` in the degenerate case in characteristic zero, the one-strand algebra
