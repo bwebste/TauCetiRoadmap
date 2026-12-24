@@ -522,7 +522,7 @@ both forms, the explicit second adjunction and bubble formulas, Theorem B and it
 the Brundan–Kleshchev isomorphism, the converse theorem, and the four families of examples, including
 baby Verma modules for `G_r`.
 
-HeisenbergCategories owns the Heisenberg categories and their quotients.
+HeisenbergCategories owns the Heisenberg and Frobenius Heisenberg categories and their quotients.
 AbelianKacMoodyCategorifications owns the abelian theory of Kac–Moody categorifications, their
 crystals and their generalized cyclotomic quotients. CyclotomicHeckeAlgebras owns the
 cyclotomic isomorphism and its completed affine form. SymmetricGroupBlocks owns the classical
