@@ -276,20 +276,31 @@ rational function as `n_V(u)/m_V(u)`.
 In the quantum case the action also needs the central parameter.
 - **The central unit.** For finitely generated `V ∈ R_λ` put
   `c_V = ∏_i i^(−⟨h_i,λ⟩) A_(V,i)(−1)⁻¹`, over the finitely many colours acting on `V`. Here
-  `A_(V,i)(v)` is the coloured series in the coordinate `v=u/i−1`. By §3.2 it is a ratio of monic
-  polynomials whose denominator reduces to a power of `v`, so its value at `v=−1` is a unit. On an
-  indecomposable `V` this is `c_V = m_V(0)/n_V(0)`. The `c_V` are natural in `V`, since bubbles
-  are. They extend to a central unit `c` of `R`, by filtered colimits in the Schurian case.
-- **Compatibility.** `c` commutes with `E_i` and `F_i`. By the bubble slide of §1.2 the series
-  of a subquotient of `E_iV` is that of `V` times `(u−i)²/((u−i⁺)(u−i⁻))`, whose value at `u=0`
-  is `i²/(i⁺i⁻)=1`; use the same argument for `F_i`. The residue of `c` on `R_λ` is
-  `∏_i (−i)^(−⟨h_i,λ⟩)`, which therefore depends only on the coset `λ+Q`.
-- **The square root.** Fix a central automorphism `t_R` of the identity, commuting with
-  `E_i,F_i`, with `t_R²=c`. When `2 ∈ kˣ` it exists: choose a square root of the residue for
-  each coset `λ+Q` meeting the support. Lift it by Layer 0 on each finitely generated object.
-  Uniqueness of the lift gives naturality and commutation with `E_i,F_i`, since `E_i` carries one
-  lift to a square root of `c` with the same residue. In characteristic two `t_R` need not exist
-  (Check) and is part of the quantum data.
+  `A_(V,i)(v)` is the coloured series in the coordinate `v=u/i−1`. It is a ratio of monic
+  polynomials whose denominator reduces to a power of `v`: a power of the nilpotent dot kills
+  `E_iV` and `F_iV`, and the Kac–Moody bubble–dot relations (AbelianKacMoodyCategorifications
+  §1.2) turn the annihilators into numerator and denominator, as in §3.2. So its value at `v=−1`
+  is a unit. On an indecomposable `V` this is `c_V = m_V(0)/n_V(0)`. For naturality along a
+  morphism, clear denominators by common powers on source and target, over the union of their
+  colour supports with unit factors outside each, apply naturality of the coefficients and
+  evaluate at `−1`. The `c_V` extend to a central unit `c` of `R`, by filtered colimits in the
+  Schurian case.
+- **Compatibility.** `c E_i = E_i c` as an identity over `End(E_iV)`, not only on simple
+  subquotients. The Kac–Moody bubble slides, multiplied over the colours as in BSW-up (8.28),
+  give the product of coloured series on `E_iV` as that on `V` times
+  `(u−X)²/((u−q²X)(u−q⁻²X))`, with `X=i(1+y)` the actual dot on the `i`-strand. At `u=0` this
+  is `1`. For `F_i` take the mate of `cE_i=E_ic` through the rightward unit and counit. The
+  residue of `c` on `R_λ` is `∏_i (−i)^(−⟨h_i,λ⟩)`; the character `λ ↦ ∏_i (−i)^(−⟨h_i,λ⟩)` sends
+  every simple root to `1` (count a repeated neighbour twice in a two-cycle), so it depends only
+  on the coset `λ+Q`.
+- **The square root.** The converse takes as data a central automorphism `t_R` of the identity,
+  commuting with `E_i,F_i`, with `t_R²=c`. When `2 ∈ kˣ` one exists: choose a scalar square root
+  `s` of the residue on each coset `λ+Q` meeting the support. On each finitely generated object
+  write `c=s²(1+N)` with `N` nilpotent and put `t=s·√(1+N)`, the binomial series truncated at a
+  joint nilpotence bound. This is natural, also between different indecomposables, and commutes
+  with `E_i,F_i` because `c` does. A given `t_R` need not be of this form: the charge-zero action
+  with `E=F=0` admits `t_R=±1`, with the same Kac–Moody action. In characteristic two `t_R` need
+  not exist (Check).
 
 **Theorem** (BSW-HKM Theorem 5.22). There is a unique Heisenberg action with this normalization,
 `E = ⊕_i E_i`, `F = ⊕_i F_i`, and the prescribed generator formulas. On the `i`-summand the
@@ -298,13 +309,17 @@ finitely generated object. On an arbitrary object, test their local finite-dimen
 adjunction against finitely generated projectives and extend by filtered colimits.
 Verify the defining relations on the cyclic examples of §4.2 using the universal property, and
 prove the product formulas for the bubbles. The short presentation uses only upward dots and
-crossings, rightward cups and caps and `t`. So the generator formulas, the inverse of those of
-§2.2, do not depend on the normalization of the leftward adjunction. BSW-HKM Theorem 5.22 gives
-them for its crossing normalization; rewrite them for that of BSW-up Theorems 4.2 and 8.2. The
-bubble product formulas are those of BSW-up (7.10) and (8.28) in its normalization. Applying
+crossings, rightward cups and caps and `t`. With these, the dot coordinates and `t_R` fixed, the
+generator formulas, the inverse of those of §2.2, do not depend on the normalization of the
+leftward adjunction. Take them from the projected crossing formulas displayed before BSW-up
+Theorems 4.2 and 8.2, on every ordered colour block, including the forward edge of a two-cycle
+and the additional quantum relation after BSW-HKM (3.34); BSW-HKM Theorem 5.22 gives them in its
+own crossing normalization. The leftward Kac–Moody data are those of the BSW-up §2 normalization
+on both sides. The bubble product formulas are BSW-up (7.10) and, in its raw normalization,
+(8.28); convert the latter to the monic `O` of the Conventions when computing `c`. Applying
 Theorem A returns the original Kac–Moody action on its active colours, with the weight of `R_λ`
-restricted to them. Starting from a Heisenberg action with parameter `t_R` recovers it with the
-same `t_R`, since there §1.2 gives `t_V²=m_V(0)/n_V(0)=c_V`.
+restricted to them. Starting from a Heisenberg action with parameter `t_R`, Theorem A followed by
+the converse with the same `t_R` (a square root of `c` by §1.2) recovers it.
 
 *Needs:* Layer 0; §§2.1–2.2, §§4.1–4.2; AbelianKacMoodyCategorifications §§0.1–0.2, §1.2, §3.2;
 TwoKacMoodyAlgebras §4.1.
@@ -364,15 +379,24 @@ The sections of `E_i Δ(λ)` are `Δ(λ+δ_j)` for the dominant additions with `
 The sections of `F_i Δ(λ)` are `Δ(λ−δ_j)` for the dominant removals with `λ_j−1 ≡ i (mod p)`.
 Each occurs once. For the filtration of `V⊗Δ(λ)`, let `M_j` be generated by `M_(j−1)` and
 `v_j⊗v_+`, for a highest-weight vector `v_+`. Its section is a quotient of `Δ(λ+δ_j)`, or zero
-when `λ+δ_j` is not dominant, and Weyl's dimension formula makes it equal; dually for `V*`.
+when `λ+δ_j` is not dominant. `M_n=V⊗Δ(λ)`, by generating with the divided powers of the negative
+root vectors, and the Weyl dimension formula makes the dimensions add up, so each section equals
+`Δ(λ+δ_j)`. For `V*` use the weight basis in reverse order.
 The existence of good filtrations does not give the eigenvalues. Compute them with the
 Harish-Chandra central elements `z_r` of `Dist(G)`, which act on `Δ(ν)` by the elementary
-symmetric polynomial `e_r(ν_1,…,ν_n)` in shifted coordinates. By Brundan, *Centers of
-degenerate cyclotomic Hecke algebras and parabolic category O*, Lemma 5.1, `z₂` acts on
-`V⊗M` as `1⊗z₂+1⊗z₁−Ω`, and on `V*⊗M` as `1⊗z₂+1⊗(1−n−z₁)−Ω` with the raw `Ω`. So `Ω`
+symmetric polynomial `e_r(ν_1,…,ν_n)` in shifted coordinates. Brundan, *Centers of
+degenerate cyclotomic Hecke algebras and parabolic category O*, Lemma 5.1, is over `ℂ`; redo it
+integrally in the Kostant form. With `H=Σ_a e_aa`, `ρ=(0,−1,…,1−n)` and `z₂` the degree-two
+coefficient `Σ_(a<b)[(e_aa+ρ_a)(e_bb+ρ_b)−e_ba e_ab]` of the column determinant,
+`Δz₂=z₂⊗1+1⊗z₂−e₂(ρ)+H⊗H−Ω` and `z₁=H+e₁(ρ)`. On `V`, `H=1`; on `V*`, `H=−1`. So `z₂` acts on
+`V⊗M` as `1⊗z₂+1⊗z₁−Ω`, and on `V*⊗M` as `1⊗z₂+1⊗(1−n−z₁)−Ω` with the raw `Ω`, which therefore
 preserves the filtrations. Comparing `e₂` on a section gives `Ω=λ_j` on `Δ(λ+δ_j)`, and raw
-`Ω=1−n−λ_j`, hence downward dot `λ_j−1`, on `Δ(λ−δ_j)`. This identifies the spectrum as `ℤ/p`.
-BSW-up Lemma 6.1 states the removal condition for the raw `Ω`, as `λ_j−1 ≡ −n−i`.
+`Ω=1−n−λ_j`, hence downward dot `λ_j−1`, on `Δ(λ−δ_j)`. Projection to generalized eigenspaces
+is exact on the filtrations, and twisting by determinant powers shows every residue occurs, so
+the spectrum is `ℤ/p`. BSW-up Lemmas 6.1 and 6.4 write `F_i` but state the removal condition
+`λ_j−1 ≡ −n−i` of the raw `Ω`; for `F_i` cut out by the downward dot, reindex. For `GL_1` in
+characteristic three at weight `0`, raw `Ω=0` and the downward dot is `−1`, so the removal lies
+in `F_(−1)`, while the printed condition gives `0`.
 
 Compute the heads and socles of these functors on the simples `L(λ)` to identify their actual
 labels with the tensor product rule (BSW-up Theorem 6.3, Remark 6.2). On `ℤ` one has
@@ -409,8 +433,15 @@ of §6.2 interpreted cyclically. Take a restricted lift `λ` of `λ̄`. Then
 `E_iL_r(λ̄) ≅ res(E_iL(λ))`, which is nonzero exactly when `ε_i(λ)>0`, and it surjects onto
 `res L(ẽ_iλ)`. That restriction is completely reducible, while `E_iL_r(λ̄)` has a simple head
 by §2.1 for `Rep(G_r)`. So `res L(ẽ_iλ)` is irreducible, `ẽ_iλ` is restricted, and the head is
-`L_r` of its reduction. Argue likewise for `F_i` and socles. Reduction modulo `p^r` is a
-morphism of crystals from the `X(T)` crystal of §6.2.
+`L_r` of its reduction. A nonzero semisimple quotient of a module with simple head is that
+head, which gives this step. Argue dually with socles and `F_i`. After each nonzero move the
+new weight is again a restricted lift, so the argument iterates. The string lengths
+`ε_i, φ_i` are read off the reduced signatures, which agree before and after reduction modulo
+`p^r`, and the weights agree factor by factor. So reduction modulo `p^r` is a morphism of
+crystals from the `X(T)` crystal of §6.2. A restricted lift exists: choose the successive
+shifted differences in `{1,…,p^r}` working back from a lift of the last coordinate. For a
+dominant `λ=λ⁰+p^rμ` with `λ⁰` restricted and `μ` of last coordinate zero, Steinberg gives
+`res L(λ)` as `dim L(μ)` copies of `L_r(λ̄)`, irreducible exactly when `μ=0`.
 
 *Needs:* §6.2; AbelianKacMoodyCategorifications §2.1; ReductiveGroups §9C, §10B.
 
@@ -458,8 +489,8 @@ bipartition has only one good `0`-arrow at charge `(0,0)`.
 
 - **A planned roadmap on branching and block equivalences**, described in SymmetricGroupBlocks,
   would compare the action of §6.1 with the cyclotomic KLR action on the symmetric-group tower,
-  compare its crystal labels with James's simple modules, and apply Scopes and RoCK criteria to
-  the type `A` categorifications of cyclotomic Hecke algebras, `Rep(GL_n)` and `Rep(G_r)`.
+  compare its crystal labels with James's simple modules, and apply Scopes and RoCK criteria
+  there. The categorifications of §§6.2–6.4 are possible inputs for similar applications.
 
 ## Scope and ownership
 
