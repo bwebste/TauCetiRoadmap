@@ -21,7 +21,7 @@ normalization requires a compatible central square root.
 
 For symmetric groups and cyclotomic Hecke algebras this gives the branching crystal on simple
 modules, with induction raising a lowest-weight vector. For rational representations of `GL_n` in
-positive characteristic and for its Frobenius kernels, the simple-module crystals are described by
+every characteristic and, in positive characteristic, for its Frobenius kernels, the simple-module crystals are described by
 tensor products of explicit crystals on the integers and on the integers modulo `p^r`.
 
 HeisenbergCategories supplies the Heisenberg presentations and quotients.
@@ -49,8 +49,10 @@ symmetric-group, general-linear-group, Frobenius-kernel and cyclotomic Hecke exa
 
   BSW-HKM assumes `k` algebraically closed (§2). It uses this for Schur's lemma (§2.2), for
   `Z/J = k` in its Hensel lemma (§2.4), and tacitly for roots of minimal polynomials and for the
-  square roots in its Theorem 5.22. Layer 0 removes the condition on `Z/J`, and Layer 5 states
-  the square roots it needs.
+  square roots in its Theorem 5.22. Here:
+  - Layer 0 holds for any residue field.
+  - Layers 4–5 keep `Z/J = k` and prove Theorem B by extending scalars to `k̄`.
+  - Layer 5 states the square roots it needs.
 - **Shifts.** Write `i^± = i ± 1` in the degenerate case and `i^± = q^(±2)i` in the quantum case.
   A shift-stable `I`, contained in `kˣ` in the quantum case, has arrows `i → i⁺`. Write `p` for
   `char(k)` in the degenerate case and for the multiplicative order of `q²` in the quantum case,
@@ -71,9 +73,8 @@ symmetric-group, general-linear-group, Frobenius-kernel and cyclotomic Hecke exa
 ## Layer 0: Hensel's lemma for monic polynomials (HKC0)
 
 Let `Z` be a finite-dimensional commutative local `k`-algebra with maximal ideal `J`. Its residue
-field `Z/J` is a finite extension of `k`. It can be a proper one even when simple objects split:
-`Z` may be the centre of the endomorphisms of an indecomposable object (AbelianKacMoodyCategorifications,
-Conventions).
+field `Z/J` is a finite extension of `k`. The lemmas below hold for any such `Z`; Layers 4–5 use
+them with `Z/J = k`.
 
 - **Lemma** (BSW-HKM Lemma 2.2). Let `I ⊂ Z` be an ideal with `I² = 0` and `Z̄ = Z/I`. (1) A lift
   `f̂` of a monic `f̄ ∈ Z̄[u]` factors uniquely as `f q` with `f` a monic lift of the same degree and
@@ -227,8 +228,11 @@ infinity alone would fail to distinguish this spurious factorization from the tw
 
 ### 4.1 Matching the cyclotomic data and the vacuum
 
-Fix a finite-dimensional commutative local `k`-algebra `Z` and monic `m,n ∈ Z[u]` whose reductions
-`m̄, n̄ ∈ (Z/J)[u]` split over `k`. The central
+Fix a finite-dimensional commutative local `k`-algebra `Z` with residue field `Z/J = k`, and monic
+`m,n ∈ Z[u]` whose reductions `m̄, n̄ ∈ k[u]` split over `k`. With a larger residue field the
+quotients below can have simple objects whose endomorphism algebra is bigger than `k`. For
+example, take `k=ℝ`, `Z=ℂ` and `m=n=1`: the only simple object is the vacuum, with endomorphism
+algebra `ℂ`. The central
 charge is the integer `κ = deg n − deg m`. In the quantum case `m(0),n(0)` are units and the data
 include `t ∈ Zˣ` with `t² = m(0)/n(0)`. A chosen residue square root lifts uniquely if `2 ∈ kˣ`.
 
@@ -262,6 +266,13 @@ Compare the Kac–Moody upper dimension bound with the exact Heisenberg dimensio
 inversion isomorphisms. Restriction along `θ` is a strongly equivariant equivalence on the
 locally finite-dimensional module categories (BSW-HKM Corollary 5.20).
 
+When `k` is not algebraically closed, define `θ` over `Z` by the same generator formulas. Their
+coefficients lie in `Z` because the roots lie in `k` and the Hensel factors of Layer 0 are defined
+over `Z`. Then prove that `θ ⊗_k k̄` is the isomorphism above for `Z ⊗_k k̄`, which is local with
+residue field `k̄`. An algebra map that becomes bijective after the faithfully flat extension
+`k → k̄` is bijective. This avoids applying Theorem A to the module category of `H_Z(m|n)` before
+its simple objects are known to split.
+
 *Needs:* §4.1; §2.2; AbelianKacMoodyCategorifications §3.2; HeisenbergCategories §4.2.
 
 ### 4.3 The ordinary cyclotomic corner
@@ -288,7 +299,9 @@ finitely generated object and `Σ_i ⟨h_i,λ⟩ = κ` whenever `R_λ ≠ 0`.
 Form `R = ⊕_λ R_λ` in the locally finite abelian case and `R = ∏_λ R_λ` in the Schurian
 case. For a finitely generated indecomposable `V ∈ R_λ`, multiply its normalized coloured bubble
 series in the coordinates of §4.1, with the indicated leading factors. Write the resulting monic
-rational function as `n_V(u)/m_V(u)`.
+rational function as `ñ_V(u)/m̃_V(u)`, with the model polynomials `m̃_V, ñ_V` formed below. They
+need not be the minimal polynomials `m_V, n_V` of §1.1. In the Check below, `FP=0` but `ñ_P` has
+degree one.
 
 In the quantum case the action also needs the central parameter.
 - **The central unit.** For finitely generated `V ∈ R_λ` put
@@ -297,7 +310,7 @@ In the quantum case the action also needs the central parameter.
   polynomials whose denominator reduces to a power of `v`: a power of the nilpotent dot kills
   `E_iV` and `F_iV`, and the Kac–Moody bubble–dot relations (AbelianKacMoodyCategorifications
   §1.2) turn the annihilators into numerator and denominator, as in §3.2. So its value at `v=−1`
-  is a unit. On an indecomposable `V` this is `c_V = m_V(0)/n_V(0)`. For naturality along a
+  is a unit. On an indecomposable `V` this is `c_V = m̃_V(0)/ñ_V(0)`. For naturality along a
   morphism, clear denominators by common powers on source and target, over the union of their
   colour supports with unit factors outside each, apply naturality of the coefficients and
   evaluate at `−1`. The `c_V` extend to a central unit `c` of `R`, by filtered colimits in the
@@ -326,16 +339,30 @@ Heisenberg dot is `i+y` or `i(1+y)` respectively. For a Schurian category the su
 finitely generated object. On an arbitrary object, test their local finite-dimensionality by
 adjunction against finitely generated projectives and extend by filtered colimits.
 Verify the defining relations on cyclic examples, as in the proof of BSW-HKM Theorem 5.22. For a
-finitely generated indecomposable `V ∈ R_κ`:
-- Let `Z` be the centre of `End V`, a finite-dimensional commutative local algebra.
+finitely generated indecomposable `V ∈ R_λ`:
 - Let `μ_i(v) = v^(a_i)`, where `a_i` is the nilpotency degree of the dot on `E_iV`.
 - Put `ν_i = A_(V,i) μ_i`. It is monic by the Kac–Moody bubble–dot relations.
-- Form `m_V, n_V` from the `μ_i, ν_i` as in §4.1.
+- Let `Z` be the subalgebra of the centre of `End V` generated by the coefficients of the `ν_i`
+  and, in the quantum case, by `t_R(V)^(±1)`.
+  - Each generator comes from an endomorphism of the identity functor. So it acts on each
+    isotypic part of the head of `V` by a scalar.
+  - These scalars agree, since the centre of `End V` is local and its image in the endomorphisms
+    of the head has no nontrivial idempotents.
+  - So each generator is a scalar plus an element of the radical, and `Z` is local with
+    `Z/J = k`. The whole centre of `End V` can have a larger residue field, as for the
+    Kronecker quiver over `ℝ` (AbelianKacMoodyCategorifications, Conventions).
+- Form the model polynomials `m̃_V, ñ_V ∈ Z[u]` from the `μ_i, ν_i` as in §4.1.
 
-The universal property of the Kac–Moody quotient gives a `Z`-linear functor `H_Z(μ|ν) → R`
-sending the vacuum to `V`. Compose it with the inverse of Theorem B for `H_Z(m_V|n_V)`. In the
-quantum case give the model the parameter `t = t_R(V)`. It lies in `Zˣ` and
-`t_R(V)² = c_V = m_V(0)/n_V(0)`, so it is an admissible parameter in every characteristic. As
+`R` is only `k`-linear, so define the functor on the word category by evaluation:
+- a word `G` goes to `GV`;
+- a diagram `α` goes to `α_V`;
+- `α ⊗ z` goes to `α_V ∘ G(z)`.
+
+Naturality of `α` makes this compatible with composition. The generators of BSW-HKM (5.7) act on
+`V` by zero, so the functor factors through `H_Z(μ|ν)`, as in the universal property of
+AbelianKacMoodyCategorifications §3.2. Compose it with the inverse of Theorem B for
+`H_Z(m̃_V|ñ_V)`. In the quantum case give the model the parameter `t = t_R(V)`. It lies in `Zˣ`
+and `t_R(V)² = c_V = m̃_V(0)/ñ_V(0)`, so it is an admissible parameter in every characteristic. As
 `t_R` commutes with `E_i,F_i`, it acts on each word applied to `V` as that word applied to
 `t_R(V)`, which is how `t` acts on the model. The relations hold in the model, hence on `V`.
 Then prove the product formulas for the bubbles. The short presentation uses only upward dots and
@@ -402,7 +429,7 @@ both have derived weight `−Λ_0`.
 
 ### 6.2 Rational representations of `GL_n`
 
-Let `n≥1`, let `p=char(k)>0`, and take the diagonal torus `T` and upper triangular Borel `B` in
+Let `n≥1` and `p=char(k)≥0`, reading `ℤ/0` as `ℤ`, and take the diagonal torus `T` and upper triangular Borel `B` in
 `G=GL_n`. Write `ρ=−Σ_j(j−1)δ_j` and `λ_j=(λ+ρ,δ_j)`, so `λ_1>⋯>λ_n` for a dominant weight.
 On finite-dimensional rational modules take `E=V⊗−` and `F=V*⊗−` for the natural representation.
 The upward dot acts by `Ω=Σ_(a,b) e_ab⊗e_ba`, and the upward crossing flips the two copies of `V`.
@@ -444,7 +471,7 @@ coordinate and the leftmost surviving `−` lowers its coordinate. The dominant 
 of connected components.
 
 *Needs:* §2.2; AbelianKacMoodyCategorifications §§2.1–2.2; KacMoodyPartII §0.3; ReductiveGroups
-§9C, §10A, §10B; LanglandsParameterStacks §4.1.
+§9C, §10A, §10B.
 
 **Check.** For `GL_1` in characteristic five, `E_0 k_0=k_1` and adjunction gives `F_0 k_1=k_0`.
 The raw Casimir on `V*⊗k_1` is `−1` while the downward dot is `−(−1)−1=0`.
@@ -455,7 +482,12 @@ For `r≥1` let `G_r=ker(Frob^r)`, `B_r=B∩G_r` and `T_r=T∩G_r`. For
 `λ̄∈X(T_r)=X(T)/p^r X(T)`, inflate its character to `B_r` and form the baby Verma module
 `Z_r(λ̄)=Dist(G_r) ⊗_(Dist(B_r)) k_λ̄`. Use the triangular PBW basis to prove
 `dim Z_r(λ̄)=p^(r n(n−1)/2)`. Prove that its head `L_r(λ̄)` is simple, that these heads exhaust the
-simples without repetition, and that `End(L_r(λ̄)) = k` by the weight-space argument of §6.2. For every dominant `λ` the restriction of `L(λ)` to `G_r` is
+simples without repetition, and that `End(L_r(λ̄)) = k`. The weight-space argument of §6.2 does not
+apply, since a `T_r`-weight space can have dimension greater than one. For example, for `GL₃` in
+characteristic two with `r=1`, the weights `(2,1,0)` and `(0,1,2)` of the restricted simple module
+agree modulo `2X(T)`. Instead, take a restricted lift `λ`, so that `L_r(λ̄) ≅ L(λ)|_(G_r)`.
+Extending scalars to `k̄` gives `L(λ)` again, whose restriction stays simple. So
+`End(L_r(λ̄)) ⊗_k k̄ = k̄`. For every dominant `λ` the restriction of `L(λ)` to `G_r` is
 completely reducible, and it is irreducible exactly when `λ` is `p^r`-restricted, and then
 isomorphic to `L_r(λ̄)` (Jantzen II.3.15 with the Steinberg tensor product theorem, II.3.17).
 In the shifted coordinates of §6.2 restricted means `1 ≤ λ_j−λ_(j+1) ≤ p^r`.
@@ -496,8 +528,12 @@ dominant `λ=λ⁰+p^rμ` with `λ⁰` restricted and `μ` of last coordinate ze
 
 Let `m(u)∈k[u]` be monic of degree `ℓ` and split over `k`, so the spectrum lies in `k`. In the
 quantum case require `m(0)≠0`, take the Hecke parameter `ξ=q²`, and choose `t ∈ kˣ` with `t²=m(0)`.
-This needs `m(0)` to be a square in `k`. The simple modules have endomorphism algebra `k`, since
-`H_d^m` is cellular (CyclotomicHeckeAlgebras §0.4). Equip `⊕_(d≥0) H_d^m-mod^fd` with the Heisenberg action
+This needs `m(0)` to be a square in `k`. Neither square root is needed for the residue functors
+or for the branching statements below. For any Hecke parameter `ξ ∈ kˣ ∖ {1}` and split `m` with
+`m(0) ≠ 0`, these follow from CyclotomicHeckeAlgebras §§1.8–1.9 and
+AbelianKacMoodyCategorifications Layer 2 directly. The square roots matter only for the
+Heisenberg action itself. The simple modules have endomorphism algebra `k`, since `H_d^m` is
+cellular (CyclotomicHeckeAlgebras §0.4). Equip `⊕_(d≥0) H_d^m-mod^fd` with the Heisenberg action
 of charge `−ℓ` by induction and restriction. For `n(u)=1` the **additive Karoubi envelope** of the
 Heisenberg quotient is equivalent to the tower of projectives. Transport the action to finite
 modules using its induction and restriction bimodules (Brundan Theorem 1.7 in positive level in the
@@ -515,6 +551,13 @@ the graded lifts of indecomposable projectives. Use the degreewise pairing
 `V(−μ)`, hence with `V(−μ)`. For an infinite chain, take the union of the finite intervals of
 colours containing the charge and the words being compared. Identify the simple and crystal bases
 by the perfect-basis theorem at the common vacuum.
+
+CyclotomicHeckeAlgebras §1.9 and Layer 3 use the highest-weight convention: induction is `F_j`,
+restriction is `E_j`, and `K₀ ≅ V(Λ)`. Here induction is `E`, and the vacuum has lowest weight `−μ`.
+Translate by exchanging `E_j` with `F_j`, and `V(Λ)` for `Λ = μ` with `V(−μ)`, by the Chevalley
+involution. Matching the crystal labels here with the Specht-head labels `D(λ)` of
+CyclotomicHeckeAlgebras §3.6 is the cyclotomic branching rule. As in §6.1, this roadmap does not
+prove it.
 
 For each orbit choose an origin `a` and an ordered list of integral charges `s_j` for its roots,
 with repetitions. Thus the roots are `a+s_j` or `a q^(2s_j)`. For a finite orbit use the
@@ -554,9 +597,11 @@ crystals and their generalized cyclotomic quotients. CyclotomicHeckeAlgebras own
 cyclotomic isomorphism and its completed affine form. SymmetricGroupBlocks owns the classical
 modular theory of symmetric groups; branching and block equivalences are left to the planned
 roadmap it describes. Category `O` for
-`gl_n` and `gl_(m|n)`, `U_q(gl_n)` at roots of unity, restricted enveloping algebras, rational
+`gl_n` and `gl_(m|n)`, `U_q(gl_n)` at roots of unity, reduced enveloping algebras `u_χ(gl_n)` with
+nonzero `p`-character, rational
 Cherednik algebras, and the Deligne categories `Rep GL_d` as generalized cyclotomic quotients are
-further examples of BSW-HKM §1. They are outside this roadmap. So are the Brauer and iquantum
+further examples of BSW-HKM §1. They are outside this roadmap. The restricted enveloping algebra
+`u(gl_n) = Dist(G₁)` is the case `r=1` of §6.3. So are the Brauer and iquantum
 analogues.
 
 ## Exact supplier contracts
@@ -613,10 +658,6 @@ Section 0.3 gives the abstract crystal tensor product with Kashiwara's tie conve
 Section 9C gives `Dist(GL_n)` and the triangular bases for the Frobenius kernel distributions.
 Sections 10A–10B give rational representations, integral torus weights and Weyl modules with
 their simple heads.
-
-### From LanglandsParameterStacks
-
-Section 4.1 gives tensor stability of good filtrations and hence, by duality, of Weyl filtrations.
 
 ## References
 

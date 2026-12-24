@@ -18,13 +18,18 @@ main theorems compare the various super notions, and the roadmap proves them.
   forgetful 2-functor.
 - *Supercategories versus `Π`-categories* (BE Lemma 5.1, Theorem 5.3, Corollary 5.6). Taking even
   morphisms makes a `Π`-supercategory into a `Π`-category: an ordinary category with an endofunctor
-  `Π` and an isomorphism `ξ : Π² ≅ id`. The associated-supercategory construction inverts this, and
-  the 2-categories of `Π`-supercategories and of `Π`-categories are 2-superequivalent.
+  `Π` and an isomorphism `ξ : Π² ≅ id`. The associated-supercategory construction inverts this:
+  the 2-supercategory of `Π`-supercategories is 2-superequivalent to the 2-supercategory
+  `D₂(Π-ℭ𝔞𝔱)` associated to the 2-category of `Π`-categories (BE Corollary 5.6).
 - *Monoidal versions* (BE Theorem 1.15). The same comparison holds for monoidal `Π`-supercategories
-  and monoidal `Π`-categories. The `Π`-envelope of a monoidal supercategory is monoidal, with BE's
-  sign formula.
-- *2-supercategories* (BE Theorems 4.9 and 5.5, Lemma 5.4). The same for 2-supercategories and
-  `Π`-2-categories. This is the setting for super Kac–Moody 2-categories.
+  and monoidal `Π`-categories, as an equivalence of categories. The `Π`-envelope of a monoidal
+  supercategory is monoidal, with BE's sign formula. Monoidal superfunctors extend along `A → A_π`
+  uniquely up to unique isomorphism.
+- *2-supercategories* (BE Theorems 4.9 and 5.5, Lemma 5.4). For strict targets, restriction along
+  the envelope is a superequivalence of hom supercategories. The associated-`Π`-2-supercategory
+  construction is compatible with 2-natural transformations. BE's global 2-adjunction and
+  2-equivalence are not used, because 2-natural transformations do not form a 2-category
+  (Conventions, Layer 3). This is the setting for super Kac–Moody 2-categories.
 - *Graded versions and Grothendieck rings* (BE §6, §1.5). Graded supercategories, `(Q, Π)`-envelopes,
   and super Karoubi envelopes. The split Grothendieck ring of a graded monoidal supercategory is an
   algebra over `ℤ_π[q, q⁻¹]`, where `ℤ_π = ℤ[π]/(π² − 1)`.
@@ -85,11 +90,16 @@ diagrams. Layer 6 builds module supercategories, symmetric products and localiza
 - **Superbimodules** (BE Example 1.2(iii), 1.5(i)): `(A, B)`-superbimodules with homomorphisms
   `f(avb) = (−1)^(|f||a|) a f(v) b`; the balanced tensor product over a superalgebra; `A-SMod-A` as
   a monoidal supercategory.
-- **Symmetric Frobenius superalgebras** over `k`: a supersymmetric nondegenerate trace, with `A` free
-  of finite rank with dual homogeneous bases. Construct the basis-independent Casimir tensor.
-  Two even homogeneous traces of the same degree differ by a degree-zero even central unit.
-- **Symmetric superalgebra.** Construct the symmetric algebra in supermodules using the Koszul
-  braiding, with its universal property for parity-preserving maps to supercommutative algebras.
+- **Symmetric Frobenius superalgebras** over `k`. Such an `A` is free of finite rank, possibly with
+  an integer grading. It carries a homogeneous supersymmetric trace whose pairing is **perfect**, so
+  `A` has dual homogeneous bases. Nondegeneracy is not enough over a ring. HeisenbergCategories uses
+  the case of an even trace of degree `−2d`. Construct the basis-independent Casimir tensor. Two even
+  homogeneous traces of the same degree differ by a degree-zero even central unit.
+- **Symmetric superalgebra.** Construct the symmetric algebra in supermodules as the quotient of the
+  tensor algebra by the Koszul commutators and the squares of odd elements. Give its universal
+  property for parity-preserving maps to supercommutative algebras, in which odd elements square to
+  zero. Away from characteristic two the squares follow from the commutators. In characteristic two
+  they do not: the quotient by the commutators alone is a polynomial algebra on odd generators.
   Allow an independent integer grading. Give scalar extension and its universal property, also
   for supermodules over a supercommutative base.
 
@@ -141,8 +151,13 @@ the `Π`-category of free `ℤ`-superspaces of finite rank and even maps (BE Exa
   superfunctors. `End(A)` is a strict monoidal supercategory (BE Example 1.5(ii)).
 - **Monoidal `Π`-supercategories and `Π`-categories** (BE Definitions 1.12–1.14).
 - **Theorem** (BE Definition 1.16, Theorem 1.15). The `Π`-envelope of a monoidal supercategory is
-  monoidal, with `f^b_a ⊗ g^d_c = (−1)^(a|g| + |f|d + ad + ac) (f ⊗ g)^(b+d)_(a+c)`. Monoidal
-  superfunctors extend uniquely along `J`, and the 2-categories `Π-SMon` and `Π-Mon` are equivalent.
+  monoidal, with `f^b_a ⊗ g^d_c = (−1)^(a|g| + |f|d + ad + ac) (f ⊗ g)^(b+d)_(a+c)`. For a monoidal
+  `Π`-supercategory target, restriction along `J` is an equivalence of categories of monoidal
+  superfunctors. That is the content of BE's 2-adjunction. So an extension along `J` exists and is
+  unique up to a unique monoidal isomorphism restricting to the identity, but it is not unique on
+  the nose. For example, on the envelope of the unit supercategory over `ℚ`, the identity and the
+  functor multiplying each homogeneous `f` by `(−1)^|f|` both extend the inclusion. The 2-categories
+  `Π-SMon` and `Π-Mon` are equivalent.
 
 *Needs:* Layer 1.
 
@@ -243,8 +258,9 @@ strong 2-natural transformation `𝕀 ⇒ 𝕀`. For `mn ≠ nm`, `m` followed b
 ## Layer 4: gradings, Karoubi envelopes and Grothendieck groups (MSC4)
 
 - **Graded supercategories** (BE §6), the graded product `⊠` and the monoidal category `GSCat`. The
-  `(Q, Π)`-envelope with grading shifts `Q^m` (Brundan–Savage–Webster, *Foundations of Frobenius
-  Heisenberg categories* (cited as BSW-F), Definitions 2.1–2.2), and the graded forms of Layers 1–3.
+  `(Q, Π)`-envelope with grading shifts `Q^m` (BE Definition 6.8; also Brundan–Savage–Webster,
+  *Foundations of Frobenius Heisenberg categories* (cited as BSW-F), Definitions 2.1–2.2), and the
+  graded forms of Layers 1–3.
 - **Super Karoubi envelopes** (BE §1.5, Example 1.17). `SKar(A) = Kar(A̲_π)`, the additive Karoubi
   envelope of the category of even morphisms of `A_π`; for graded `A`, `GSKar(A) = Kar(A̲_(q,π))`, the
   additive Karoubi envelope of the category of even degree-zero morphisms of `A_(q,π)` (BE §6). Both

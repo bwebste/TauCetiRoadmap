@@ -73,11 +73,13 @@ The layers, in build order:
 - **Layer 0** presents the affine and degenerate affine Hecke algebras and their cyclotomic
   quotients over a commutative ring, proves the PBW and cyclotomic bases, builds the combinatorics
   of multipartitions and tableaux, the Dipper–James–Mathas and Ariki–Mathas–Rui cellular bases and
-  Specht modules, and proves the eigenvalue lemma.
+  Specht modules, and proves the eigenvalue lemma. It also builds the cyclotomic tower with its
+  Mackey decomposition.
 - **Layer 1** builds the weight idempotents, intertwiners and Khovanov–Lauda generators, proves
   the Brundan–Kleshchev isomorphism and its general form for a finite set of eigenvalues, and
   derives the grading, base change, the blocks and the Morita reduction to `q`-connected
-  parameters.
+  parameters. It proves the completed affine form of the isomorphism, and with it
+  `1_J H^f_n ≅ R^Λ_n(Γ_J)` for any finite set `J` of eigenvalues, compatibly with the tower.
 - **Layer 2** develops graded cellular algebras in general, constructs the Hu–Mathas basis, the
   graded Specht modules and graded branching, and proves graded symmetry and the graded dimension
   formula.
@@ -306,8 +308,7 @@ Build the combinatorics, over a fixed level `ℓ`:
   (resp. `Q + m`) with `|m| < n` is the residue of a node in the first row or column of a
   component. The argument divides only by the units `X_r`, never by a difference of
   eigenvalues. Applied to the regular module, which is finite-dimensional by §0.3, it gives the
-  nilpotence assertion. As §§1.2–1.4, 1.8 and 1.9 use nothing else from §0.4, this makes them
-  independent of the cellular bases.
+  nilpotence assertion.
 - The content corollary (as reviewed in DM §2): symmetric polynomials in the `X_r` act on `S(λ)` by
   the scalar obtained by substituting the residues of the nodes of `λ`.
 
@@ -324,7 +325,8 @@ modules with `X₁ = Q₁`, resp. `Q₂`. `ℓ = 1`, `Q₁ = 1`, `n = 2`: the re
 Let `f ∈ k[X]` be monic of degree `ℓ`, with `f(0)` a unit in the non-degenerate case, over a
 commutative ring `k`. The generators of `H^f_n` satisfy the same relations in `H^f_(n+1)`, which
 gives the algebra map `ι_n : H^f_n → H^f_(n+1)` fixing the names `T_r`, `X_r` (resp. `s_r`, `x_r`).
-For `ℓ = 0` the algebras are `H^f_0 = k` and `H^f_n = 0` for `n ≥ 1`. For `ℓ ≥ 1` prove
+For `ℓ = 0` the algebras are `H^f_0 = k` and `H^f_n = 0` for `n ≥ 1`. Then every item below
+holds trivially except the injectivity of `ι_0`, which needs `ℓ ≥ 1`. Prove
 (`CyclotomicHeckeAlgebra.exists_tower`, `DegenerateCyclotomicHeckeAlgebra.exists_tower`):
 
 - `ι_n` carries the basis of §0.3 injectively to the basis elements with `a_(n+1) = 0` and
@@ -360,7 +362,7 @@ For `ℓ = 0` the algebras are `H^f_0 = k` and `H^f_n = 0` for `n ≥ 1`. For `�
   for `n ≥ 1`, and `Res_0 Ind_0 ≅ Id^(⊕ℓ)`.
 - `ι_n`, the bases and the decomposition commute with the base change isomorphisms of §0.3.
 
-*Needs:* §0.3; Mathlib `Module.Basis`, `TensorProduct`.
+*Needs:* §0.3; Mathlib `Module.Basis`; Tau Ceti `TauCeti.BalancedTensorProduct`.
 
 **Checks.** For `ℓ = 1`, `f = X − c` and `n = 1`, `H^f_2` has right `H^f_1`-basis `T₁, 1`, and
 `X₂ = c + c(1 − q⁻¹)T₁`, whose difference from `c` lies in the summand `H^f_1 T₁ H^f_1`. For `ℓ = 2`
@@ -640,7 +642,8 @@ section compares the affine algebras themselves, before any cyclotomic quotient.
 
   `1_J H^f_n ≅ R^Λ_n(Γ_J)`.
 
-  The hypothesis of §1.4 is exactly `1_J = 1`, and then this is the isomorphism of §1.4.
+  The hypothesis of §1.4 is exactly `1_J = 1`, and then for `b = 1 + y` this is the isomorphism of
+  §1.4.
 
 *Needs:* §§0.1–0.3, 1.1–1.4; KLRAlgebras §1.3, Layer 2, §6.2; Mathlib `AdicCompletion`,
 `PowerSeries`, `MvPowerSeries`, `Module.Flat`.
@@ -672,15 +675,23 @@ in the Check of §1.4.
   a larger finite set, with `Λ` extended by zero, changes neither side, so the isomorphisms for all
   `n` assemble over the union of the full orbits meeting the roots of `f`, in the algebras `R^Λ(ν)`
   of finite support.
+- **Arbitrary finite `J`.** Prove the same without the hypothesis of §1.4, for the isomorphisms
+  `1_J H^f_n ≅ R^Λ_n(Γ_J)` of §1.8.
+  - `1_J` is central, so `x ↦ 1_J ι_n(x)` is a unital algebra map `1_J H^f_n → 1_J H^f_(n+1)`.
+  - It is the cyclotomic quotient of the affine map above, so it corresponds to strand-adjoining.
+  - The functors below make sense on the `1_J` parts.
+  - The case `1_J = 1` is the statement above.
 - **`j`-induction and `j`-restriction.** Put `e(n; j) = Σ_(𝐢∈Jⁿ) e(𝐢, j) ∈ H^f_(n+1)`, the projector
   onto the generalized `j`-eigenspace of `X_(n+1)`. It commutes with `H^f_n`, and `Σ_j e(n; j) = 1`.
   Hence `Ind_n = ⊕_j F_j` and `Res_n = ⊕_j E_j`, with `F_j = H^f_(n+1) e(n; j) ⊗_(H^f_n) −` and
   `E_j = e(n; j) Res_n`. On the module categories of the `R^Λ(ν)` these are the functors of
-  KLRAlgebras §6.2 with the gradings forgotten. The nilpotent endomorphism `j⁻¹X_(n+1) − 1` (resp.
-  `x_(n+1) − j`) of `F_j` corresponds to `y_(n+1)`, and `Φ_(n+1)` on `Ind_(n+1) Ind_n` to `ψ_(n+1)`
-  multiplied by the units of §1.8. The adjunctions `(F_j, E_j)` are the summands of that of §0.5.
+  KLRAlgebras §6.2 with the gradings forgotten. The nilpotent endomorphism `j⁻¹X_(n+1) − 1` of
+  `F_j` corresponds to `b(y_(n+1)) − 1`, which is `y_(n+1)` for `b = 1 + y`. For another `b`, the KLR
+  dot is the compositional inverse of `b − 1` applied to `j⁻¹X_(n+1) − 1`. In the degenerate case
+  `x_(n+1) − j` corresponds to `y_(n+1)`. Further, `Φ_(n+1)` on `Ind_(n+1) Ind_n` corresponds to
+  `ψ_(n+1)` multiplied by the units of §1.8. The adjunctions `(F_j, E_j)` are the summands of that of §0.5.
 
-*Needs:* §§0.5, 1.3–1.4, 1.8; KLRAlgebras Layer 3, §6.2.
+*Needs:* §§0.5, 1.3–1.4, 1.8; KLRAlgebras Layer 3, §6.2; Tau Ceti `TauCeti.BalancedTensorProduct`.
 
 **Checks.** For `ℓ = 1`, `f = X − 1`, `q` of infinite order and `n = 1`, `ι₁` sends `e(1)` to
 `e(1, q) + e(1, q⁻¹)`, and `Ind_1` of the trivial module is the sum of the two one-dimensional
@@ -898,7 +909,8 @@ is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of si
   `d_(λμ) = 0` unless `λ ⪯ μ`, and `d_(λμ) ∈ qℤ[q]` for `λ ≺ μ` (GDN Theorem 3.9); for `λ ∉ RPar`, `S_λ`
   is a `qℤ[q]`-combination of `S_μ`, `μ ∈ RPar`, `μ ≺ λ`.
 
-*Needs:* §§3.1–3.3; KacMoodyPartII §§1.4, 5.3 and 5.5; GeometricKLRAlgebras §3.6; QuantumEnvelopingAlgebras
+*Needs:* §§3.1–3.3; FockSpacesAndUglovCanonicalBases §1.5, §4.3 (the twisted Fock space for `e > 0`);
+KacMoodyPartII §§1.4, 5.3 and 5.5; GeometricKLRAlgebras §3.6; QuantumEnvelopingAlgebras
 §1.2 (comultiplication).
 
 **Checks.** `ℓ = 1`, `e = 2`, `α = α₀ + α₁`, `def(α) = 1`. From §3.2 and §4.2,
@@ -1060,11 +1072,13 @@ Specht modules, cores and Nakayama's theorem; §1.6 and §§2.3, 3.6 recover the
 `RingCon.Quotient`, `Polynomial.aeval`, `Polynomial.Monic`, `Module.Basis`, `MonoidAlgebra`,
 `Equiv.Perm`, `Equiv.swap`, `CoxeterSystem.IsReduced`, `CoxeterSystem.wordProd`, `Nat.Partition`,
 `YoungDiagram`, `YoungDiagram.ofPartition`, `IsNilpotent`, `IsIdempotentElem`, `Matrix.of`,
-`TensorProduct`, `AdicCompletion`, `PowerSeries`, `MvPowerSeries`, `Module.Flat`.
+`AdicCompletion`, `PowerSeries`, `MvPowerSeries`, `Module.Flat`.
 
 ### From Tau Ceti
 
 - `TauCeti.permCoxeterSystem`: the Coxeter system of `S_n` (§§0.1–0.3).
+- `TauCeti.BalancedTensorProduct`: induction along the tower, a tensor product over the
+  noncommutative `H^f_n` (§§0.5, 1.9).
 - `TauCeti.TypeAHeckeAlgebra`, `TauCeti.TypeAHeckeAlgebra.T`,
   `TauCeti.TypeAHeckeAlgebra.jucysMurphy`, `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`: level one
   (§§0.3–0.4, §2.3).
