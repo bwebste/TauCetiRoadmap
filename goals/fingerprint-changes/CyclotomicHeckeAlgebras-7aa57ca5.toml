@@ -1,7 +1,7 @@
 [[section]]
 key = "CyclotomicHeckeAlgebras.0.4"
 from_fp = "8d0884defe78"
-to_fp = "c553f2364437"
+to_fp = "ea8b17d5d00a"
 fp_rule = 1
 kind = "editorial"
 note = "adds an alternative proof of the eigenvalue lemma by intertwiners, applied to the regular module; statements unchanged"
@@ -21,3 +21,11 @@ to_fp = "e8d32bd340ff"
 fp_rule = 1
 kind = "editorial"
 note = "adds an alternative proof by one map and a dimension count, and Checks; the Needs line keeps the same inputs; statement unchanged"
+
+[[section]]
+key = "CyclotomicHeckeAlgebras.3.4"
+from_fp = "bbd66b5985c3"
+to_fp = "51d4ff84de14"
+fp_rule = 1
+kind = "editorial"
+note = "adds FockSpacesAndUglovCanonicalBases §1.5 and §4.3 to the Needs line as the supplier of the twisted Fock space for e > 0; statement unchanged"

@@ -73,13 +73,11 @@ The layers, in build order:
 - **Layer 0** presents the affine and degenerate affine Hecke algebras and their cyclotomic
   quotients over a commutative ring, proves the PBW and cyclotomic bases, builds the combinatorics
   of multipartitions and tableaux, the Dipper–James–Mathas and Ariki–Mathas–Rui cellular bases and
-  Specht modules, and proves the eigenvalue lemma. It also builds the cyclotomic tower with its
-  Mackey decomposition.
+  Specht modules, and proves the eigenvalue lemma.
 - **Layer 1** builds the weight idempotents, intertwiners and Khovanov–Lauda generators, proves
   the Brundan–Kleshchev isomorphism and its general form for a finite set of eigenvalues, and
   derives the grading, base change, the blocks and the Morita reduction to `q`-connected
-  parameters. It proves the completed affine form of the isomorphism, and with it
-  `1_J H^f_n ≅ R^Λ_n(Γ_J)` for any finite set `J` of eigenvalues, compatibly with the tower.
+  parameters.
 - **Layer 2** develops graded cellular algebras in general, constructs the Hu–Mathas basis, the
   graded Specht modules and graded branching, and proves graded symmetry and the graded dimension
   formula.
