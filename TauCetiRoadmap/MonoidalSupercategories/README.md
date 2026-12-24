@@ -186,11 +186,12 @@ which differ since `2fg ≠ 0`.
   BE Lemma 4.7 gives the extension data, and BE Theorem 4.9 the equivalence of hom
   supercategories for strict targets, compatible with the composites and whiskerings above. The
   last sentence of Theorem 4.9, a global strict 2-adjunction, has the interchange problem of
-  the previous bullet and is not used. Extend the restriction map to supermodifications, as
-  BE Remark 4.10 proposes, with its componentwise inverse: keep the object components, and
-  check the modification square on shifted 1-morphisms by the conjugation that defines the
-  extended structure cells. Then restriction is a 2-superequivalence
-  `𝔥𝔬𝔪(𝔄, ν𝔅) → 𝔥𝔬𝔪(𝔄_π, 𝔅)`.
+  the previous bullet and is not used. Extend the extension map to supermodifications, as BE
+  Remark 4.10 proposes. Keep the object components, and check the modification square on shifted
+  1-morphisms by the conjugation that defines the extended structure cells. Moving a homogeneous
+  modification past the odd conjugating cell gives the same Koszul sign on both sides.
+  Restriction along `𝕁 : 𝔄 → 𝔄_π` inverts it componentwise. Then, for strict `𝔅`, extension is a
+  2-superequivalence `𝔥𝔬𝔪(𝔄, ν𝔅) → 𝔥𝔬𝔪(𝔄_π, 𝔅)`, with restriction as a quasi-inverse.
 - **`Π`-2-categories** (BE Definition 5.2) and the **associated `Π`-2-supercategory** (BE
   (5.4)–(5.5), Lemma 5.4; signs of Conventions). `E₂` sends `(𝔄, π, ζ)` to `(𝔄̲, π, β, ζζ)`, with `β`
   of BE Lemma 3.2, and acts on 2-superfunctors as printed in BE after (5.4). For a strict

@@ -298,17 +298,30 @@ In the quantum case the action also needs the central parameter.
   `s` of the residue on each coset `λ+Q` meeting the support. On each finitely generated object
   write `c=s²(1+N)` with `N` nilpotent and put `t=s·√(1+N)`, the binomial series truncated at a
   joint nilpotence bound. This is natural, also between different indecomposables, and commutes
-  with `E_i,F_i` because `c` does. A given `t_R` need not be of this form: the charge-zero action
-  with `E=F=0` admits `t_R=±1`, with the same Kac–Moody action. In characteristic two `t_R` need
-  not exist (Check).
+  with `E_i,F_i` because `c` does. Different `t_R` can give the same Kac–Moody action, and a
+  given `t_R` need not be of this form. For example, take the charge-zero action with `E=F=0`
+  on two copies of `Vec`, both of weight zero. Then `c=1`, and `t_R` may be `1` on one copy and
+  `−1` on the other. In characteristic two `t_R` need not exist (Check).
 
 **Theorem** (BSW-HKM Theorem 5.22). There is a unique Heisenberg action with this normalization,
 `E = ⊕_i E_i`, `F = ⊕_i F_i`, and the prescribed generator formulas. On the `i`-summand the
 Heisenberg dot is `i+y` or `i(1+y)` respectively. For a Schurian category the sums exist on each
 finitely generated object. On an arbitrary object, test their local finite-dimensionality by
 adjunction against finitely generated projectives and extend by filtered colimits.
-Verify the defining relations on the cyclic examples of §4.2 using the universal property, and
-prove the product formulas for the bubbles. The short presentation uses only upward dots and
+Verify the defining relations on cyclic examples, as in the proof of BSW-HKM Theorem 5.22. For a
+finitely generated indecomposable `V ∈ R_κ`:
+- Let `Z` be the centre of `End V`, a finite-dimensional commutative local algebra.
+- Let `μ_i(v) = v^(a_i)`, where `a_i` is the nilpotency degree of the dot on `E_iV`.
+- Put `ν_i = A_(V,i) μ_i`. It is monic by the Kac–Moody bubble–dot relations.
+- Form `m_V, n_V` from the `μ_i, ν_i` as in §4.1.
+
+The universal property of the Kac–Moody quotient gives a `Z`-linear functor `H_Z(μ|ν) → R`
+sending the vacuum to `V`. Compose it with the inverse of Theorem B for `H_Z(m_V|n_V)`. In the
+quantum case give the model the parameter `t = t_R(V)`. It lies in `Zˣ` and
+`t_R(V)² = c_V = m_V(0)/n_V(0)`, so it is an admissible parameter in every characteristic. As
+`t_R` commutes with `E_i,F_i`, it acts on each word applied to `V` as that word applied to
+`t_R(V)`, which is how `t` acts on the model. The relations hold in the model, hence on `V`.
+Then prove the product formulas for the bubbles. The short presentation uses only upward dots and
 crossings, rightward cups and caps and `t`. With these, the dot coordinates and `t_R` fixed, the
 generator formulas, the inverse of those of §2.2, do not depend on the normalization of the
 leftward adjunction. Take them from the projected crossing formulas displayed before BSW-up
@@ -425,9 +438,19 @@ In the shifted coordinates of §6.2 restricted means `1 ≤ λ_j−λ_(j+1) ≤ 
 
 Use `V,V*`, the tensor flip and the same upward dot and its mate on finite-dimensional
 `Dist(G_r)`-modules. Prove the charge-zero relations and compatibility with restriction from `G`.
-The spectrum is `ℤ/p`. The analogue of the two filtrations of §6.2 for `Z_r(λ̄)` allows every
-addition and removal having the indicated residue, using shifted coordinates modulo `p^r`
-(BSW-up Lemma 6.4). Deduce BSW-up Theorem 6.5, labelling simples by `X(T_r)`, not by a lift to
+The spectrum is `ℤ/p`. For the analogue of the two filtrations of §6.2, use three facts:
+- the tensor identity `V ⊗ Z_r(λ̄) ≅ Dist(G_r) ⊗_(Dist(B_r)) (V ⊗ k_λ̄)`;
+- exactness of induction from `Dist(B_r)`, as `Dist(G_r)` is free over it by the triangular PBW
+  basis;
+- the `B_r`-stable flag of `V` by weight vectors, taken in reverse order for `V*`.
+
+So `V ⊗ Z_r(λ̄)` has sections `Z_r(λ̄+δ_j)` and `V* ⊗ Z_r(λ̄)` has sections `Z_r(λ̄−δ_j)`, for
+every `j`, with no dominance condition. The elements `z₁, z₂` of §6.2 are built from the
+degree-one matrix units, so they lie in `Dist(G_r)`. They are central, and act on each
+`Z_r(ν̄)` by the shifted elementary symmetric scalars of its highest vector. The coproduct
+identity of §6.2 then gives the residue on each section: `λ_j` for an addition and `λ_j−1` for a
+removal, in shifted coordinates modulo `p^r`. This is BSW-up Lemma 6.4, with the removal condition
+reindexed as in §6.2. Deduce BSW-up Theorem 6.5, labelling simples by `X(T_r)`, not by a lift to
 `X(T)`: the crystal is the `n`-fold tensor product of the crystal on `ℤ/p^r` with the step rules
 of §6.2 interpreted cyclically. Take a restricted lift `λ` of `λ̄`. Then
 `E_iL_r(λ̄) ≅ res(E_iL(λ))`, which is nonzero exactly when `ε_i(λ)>0`, and it surjects onto
@@ -532,7 +555,7 @@ perfect basis. Section 3.1 transports the action between weight lattices. Sectio
 Sections 1.2–1.4 and 3.1 supply the Kac–Moody 2-category, Brundan's presentation theorem and
 2-representations. Section 4.1 identifies the split Grothendieck group of cyclotomic KLR
 projectives with the lowest-weight module. Use the weight cover and the finite colour intervals
-described in §6.4 for the derived affine and infinite-chain cases.
+described in §6.4 above for the derived affine and infinite-chain cases.
 
 ### From CyclotomicHeckeAlgebras
 
