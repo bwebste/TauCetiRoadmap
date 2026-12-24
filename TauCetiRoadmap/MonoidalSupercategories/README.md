@@ -5,7 +5,7 @@
 obeys the super interchange law, `(f ⊗ g) ∘ (h ⊗ k) = (−1)^(|g||h|) (f ∘ h) ⊗ (g ∘ k)`. So sliding an
 odd morphism past another changes a sign, and string diagrams are invariant only up to those signs.
 These categories carry every diagrammatic categorification with odd generators: Frobenius
-superalgebras in Heisenberg categories, Clifford algebras in isomeric categorification, odd nilHecke
+superalgebras in Frobenius Heisenberg categories, Clifford algebras in isomeric categorification, odd nilHecke
 algebras and odd Khovanov homology, and Lie superalgebras.
 
 The roadmap follows Brundan–Ellis, *Monoidal supercategories* (cited as BE), §§1–6. A
