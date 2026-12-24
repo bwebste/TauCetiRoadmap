@@ -1,6 +1,7 @@
 # Roadmap: Kac–Moody categorifications on locally finite and Schurian categories
 
-**Summary.** Let a symmetrizable Kac–Moody algebra act categorically over an algebraically
+**Summary.** Let a symmetrizable Kac–Moody algebra act categorically on a category over a field
+`k` in which every simple object has endomorphism algebra `k`, as happens over an algebraically
 closed field. In a locally finite abelian category every object has finite length and
 finite-dimensional endomorphism algebra. The theory also applies to a Schurian category of
 locally finite-dimensional modules, where an object can have infinite length. Suppose the
@@ -19,7 +20,7 @@ lowest weight `−μ` first and highest weight `ν` second. Tricolore diagrams e
 construction to finite mixed sequences.
 
 For homogeneous quiver Hecke parameters and symmetrizers invertible in the field, unfurling
-splits each colour according to the eigenvalues of its dot. The resulting action has nilpotent
+splits each colour according to the eigenvalues of its dot, assumed to lie in `k`. The resulting action has nilpotent
 dots on its generalized eigenspaces, so the same crystal results apply even when the original
 dots have several eigenvalues.
 
@@ -35,8 +36,15 @@ Layer 4 unfurls the action and uses it to prove the tricolore basis and tensor p
 
 ## Conventions
 
-- **Field.** `k` is an algebraically closed field, so `End(L) = k` for every irreducible `L` in the
-  categories below.
+- **Field.** `k` is a field, and every irreducible `L` in the categories below has `End(L) = k`.
+  This holds when `k` is algebraically closed.
+  - Brundan–Davidson and BSW-HKM assume `k` algebraically closed in order to have this form of
+    Schur's lemma (Brundan–Davidson §2.1, (L2); BSW-HKM §2.2). Prove the results here under the
+    hypothesis itself.
+  - Layer 4 also assumes that the dot eigenvalues lie in `k`.
+  - A finitely generated indecomposable `V` need not have `End(V)/rad End(V) = k`. For example,
+    over `ℝ` the Kronecker quiver has an indecomposable representation with endomorphism algebra
+    `ℂ`. Nothing below uses that property.
 - **Cartan data.** A Cartan datum is TwoKacMoodyAlgebras' `(I, A, X, α, h)`: an index set `I`,
   possibly infinite, with locally finite Cartan matrix; an abelian group `X`; `α : I → X`; and `h : I → (X →+ ℤ)` with
   `h_i(α_j) = a_ij`. The simple roots need not be linearly independent. The parameters `Q_ij` are
@@ -424,8 +432,9 @@ translation coordinates instead join `(1,0)` to `(2,−1)`.
 
 ### 4.2 Unfurling a categorical action
 
-In a locally finite abelian or Schurian action, decompose `E_i, F_i` into their
-generalized dot eigenfunctors `E_(i,u), F_(i,u)`. Construct them first on finitely
+Take a locally finite abelian or Schurian action in which, on each finitely generated object,
+every dot has all its eigenvalues in `k`. This is automatic when `k` is algebraically closed.
+Decompose `E_i, F_i` into their generalized dot eigenfunctors `E_(i,u), F_(i,u)`. Construct them first on finitely
 generated objects and extend using §0.1. For a simple `L ∈ R_λ` the refined coroot
 coordinates are `k_(i,u) = ord_u O_(L,i)` and sum to `h_i(λ)` over `u`. Keep `λ`
 alongside these integers so that an old weight invisible to all coroots is retained.
