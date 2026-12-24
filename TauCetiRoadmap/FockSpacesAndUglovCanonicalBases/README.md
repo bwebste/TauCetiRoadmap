@@ -1,17 +1,17 @@
 # Roadmap: higher-level Fock spaces, Uglov's canonical bases and level-rank duality
 
-**Summary.** Fix integers `n ≥ 2`, `l ≥ 1` and a multicharge `𝐬 = (s₁,…,s_l) ∈ ℤˡ`.
-The level-`l` Fock space has a basis indexed by `l`-tuples of partitions. It is an integrable
-representation of the quantum affine algebra of type `A^(1)_(n−1)`. Its generators add or remove
+**Summary.** Fix integers `n, l ≥ 1` and a multicharge `𝐬 = (s₁,…,s_l) ∈ ℤˡ`.
+The level-`l` Fock space has a basis indexed by `l`-tuples of partitions. For `n ≥ 2` it is an
+integrable representation of the quantum affine algebra of type `A^(1)_(n−1)`. Its generators add or remove
 boxes of a given residue. The empty multipartition generates an irreducible submodule with
 highest weight `Σ_b Λ_(s_b mod n)` for the derived algebra. The degree of its highest vector is
 `−Δ(𝐬 | n)` for the full affine algebra. The crystal of this submodule is the connected component
 of the empty multipartition in the good-node graph. At level one its vertices are the
 `n`-regular partitions.
 
-Uglov embeds these Fock spaces in a semi-infinite wedge. When `l ≥ 2` the derived quantum
-affine algebras associated to `sl_n` and `sl_l`, with parameters `q` and `p = −q⁻¹`, act there and
-commute with each other and with a Heisenberg algebra. At level one the Heisenberg action and the
+Uglov embeds these Fock spaces in a semi-infinite wedge. The derived quantum affine algebras
+associated to `sl_n` for `n ≥ 2` and to `sl_l` for `l ≥ 2`, with parameters `q` and `p = −q⁻¹`, act
+there and commute with each other and with a Heisenberg algebra. At level one the Heisenberg action and the
 first quantum affine action give the wedge decomposition. In every level the wedge bar defines
 two canonical bases of each Fock space. The positive basis restricts to Kashiwara's lower global
 basis on the irreducible submodule. The change-of-basis coefficients have finite parabolic
@@ -34,6 +34,14 @@ canonical bases. Layer 5 proves the inversion formula.
 
 - U denotes Uglov's *Canonical bases of higher-level `q`-deformed Fock spaces and Kazhdan–Lusztig
   polynomials*, with the numbering of [arXiv:math/9905196v1](https://arxiv.org/abs/math/9905196v1).
+- **Ranks.** `n, l ≥ 1`, symmetrically, as in U.
+  - Statements about `U_q(sl̂_n)` need `n ≥ 2`. These are the affine datum below, the signature
+    rule of §0.1, Layer 1, and the `sl̂_n` parts of §§3.3 and 4.1–4.3.
+  - At `n = 1` the quiver is a single vertex with a loop. There is no Kac–Moody algebra, and both
+    neighbours of a box have its residue.
+  - Statements about `U_p(sl̂_l)` need `l ≥ 2` in the same way.
+  - The wedges, bosons, bar involution and both canonical bases (Layers 2–5) exist for all
+    `n, l ≥ 1`. Layer 5 uses the cases `n = 1` and `l = 1`, as U's proofs do (U Lemma 5.9).
 - Work over `ℚ(q)`. Use U §3.5 and KacMoodyPartII's Kashiwara generators, with
   `Δ(e_i) = e_i ⊗ t_i⁻¹ + 1 ⊗ e_i` and `Δ(f_i) = f_i ⊗ 1 + t_i ⊗ f_i`. Extend the
   fundamental weights periodically. The full affine datum has weight basis `Λ₀,…,Λ_(n−1),δ`,
@@ -314,8 +322,8 @@ Write `Δ^±_(k,j)` for the coefficient of `u_j` in `G_k^±`. It vanishes across
 
 ### 3.3 Finite-wedge actions
 
-Construct U §3.5's affinized vector representation on the sum of the induced right modules and,
-for `l ≥ 2`, its `p = −q⁻¹` counterpart on the sum of the induced left modules. Propositions
+For `n ≥ 2` construct U §3.5's affinized vector representation on the sum of the induced right
+modules. For `l ≥ 2` construct its `p = −q⁻¹` counterpart on the sum of the induced left modules. Propositions
 3.28–3.29 give commutation with the **finite** Hecke algebra and hence the wedge actions.
 On the wedge the derived quantum affine actions and the symmetric Laurent centre commute
 pairwise (Proposition 3.30). Describe their compatibility with the wedge bar (Proposition 3.31).
@@ -331,9 +339,9 @@ sums the resulting wedges for `m ≠ 0`.
 For `s ∈ ℤ` take the direct limit of the finite wedges by the maps
 `v ↦ v ∧ u_(s−r) : Λʳ → Λ^(r+1)`. Its basis consists of the strictly decreasing sequences
 with tail `k_j=s−j+1` (U Proposition 4.1). Identify the charge-`𝐬` Fock space with the span of
-the corresponding charged basis vectors via `τ_l^s`. Use U §4.2's vacuum tail formulas
-(27)–(36) to construct the affine actions on the limit and identify the resulting action with
-§1.1. For `l ≥ 2` identify the dual charge-`𝐭` spaces under `τ_n^s` with level-`n` Fock
+the corresponding charged basis vectors via `τ_l^s`. For `n ≥ 2` use U §4.2's vacuum tail
+formulas (27)–(36) to construct the affine actions on the limit and identify the resulting action
+with §1.1. For `l ≥ 2` identify the dual charge-`𝐭` spaces under `τ_n^s` with level-`n` Fock
 modules for `U_p(sl̂_l)`.
 
 *Needs:* §§0.2, 1.1, 3.3; Mathlib `Module.DirectLimit`.
@@ -349,6 +357,8 @@ generate the direct summands of U Theorem 4.8, indexed by charges of total `s` w
 derived actions and the bosons. For `l ≥ 2` give also the dual indexing with `l,n` interchanged
 and identify the corresponding vacua as in (38) and Corollary 4.9. At `l=1` this is the
 Kashiwara–Miwa–Stern decomposition generated from `|∅,s⟩` by `U′_q(sl̂_n)` and the bosons.
+Dually, at `n=1` each summand is generated from its vacuum by `U′_p(sl̂_l)` and the bosons. At
+`n=l=1` the bosons alone generate it, which is the boson–fermion correspondence.
 
 For the exhaustion, prove the graded character identity of Frenkel (Theorem 1.6 in the reference
 below) equating the ordered-wedge count with the sum of products of the two highest-weight
@@ -366,8 +376,8 @@ Construct the stabilized bar and prove unitriangularity with respect to dominanc
 along `τ_l^s` (U §4.4, Lemma 4.10 and Proposition 4.11). It preserves each Fock space. It fixes
 the negative bosons under conjugation and satisfies `bar(B_m u)=q^(2m(n−l)) B_m bar(u)` for
 `m>0` (Proposition 4.12). Construct the unique bar-fixed lifts
-`G^±(λ,𝐬) ≡ |λ,𝐬⟩ mod q^(±1)L^±`. Prove the balanced-triple identification with the lower global
-basis for the positive sign, including its restriction to the vacuum submodule in §1.4. For
+`G^±(λ,𝐬) ≡ |λ,𝐬⟩ mod q^(±1)L^±`. For `n ≥ 2` prove the balanced-triple identification with the
+lower global basis for the positive sign, including its restriction to the vacuum submodule in §1.4. For
 `l ≥ 2` the negative basis, in the indexing `(λ_n,𝐭)` at fixed dual charge `𝐭`, is the lower
 global basis for `U_p(sl̂_l)` and restricts to its irreducible vacuum submodule.
 
