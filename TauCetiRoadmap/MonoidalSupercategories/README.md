@@ -109,7 +109,7 @@ diagrams. Layer 6 builds module supercategories, symmetric products and localiza
   (BE Corollary 3.3(i)), and the other formulas of BE Corollary 3.3.
 - **`Π`-envelope** (BE Definition 1.10, as printed). `A_π` has objects `Π^a λ` (`a ∈ ℤ/2`) and
   `Hom(Π^a λ, Π^b μ) = Π^(a+b) Hom(λ, μ)`: a homogeneous `f : λ → μ` gives `f^b_a : Π^a λ → Π^b μ` of
-  parity `|f| + a + b`, and `f^c_b ∘ g^b_a = (f ∘ g)^c_a`. `Π(Π^a λ) = Π^(a+1) λ` and
+  parity `|f| + a + b`, and for `g : λ → μ`, `f : μ → ν`, `f^c_b ∘ g^b_a = (f ∘ g)^c_a`. `Π(Π^a λ) = Π^(a+1) λ` and
   `ζ_(Π^a λ) = (1_λ)^a_(a+1)`, so `Π(f^b_a) = (−1)^(|f|+a+b) f^(b+1)_(a+1)` and `ζζ = −1`. **Lemma**
   (BE Lemma 4.1): `J : A → A_π` is a superequivalence if and only if `A` is `Π`-complete.
   **Theorem** (BE Theorem 4.3): extension along `J` is a superequivalence `ℋom(A, νB) ≃ ℋom(A_π, B)`,
@@ -154,30 +154,43 @@ which differ since `2fg ≠ 0`.
 ## Layer 3: 2-supercategories (MSC3)
 
 - **2-supercategories** (BE Definition 2.2): 2-superfunctors, 2-natural transformations,
-  supermodifications, and superequivalences in both formulations of Definition 2.2, with the super
-  Whitehead theorem relating them. `𝔖𝔅𝔦𝔪`, the 2-supercategory of superalgebras and superbimodules
+  supermodifications, and superequivalences in the two formulations given in the prose after
+  BE Definition 2.2, with the super Whitehead theorem relating them. `𝔖𝔅𝔦𝔪`, the 2-supercategory of superalgebras and superbimodules
   (BE §2).
 - **Data of a 2-natural transformation** (BE Definition 2.2(iii); oplax). For 2-superfunctors
   `ℝ, 𝕊 : 𝔄 → 𝔅`, `(X, x) : ℝ ⇒ 𝕊` consists of 1-morphisms `X_λ : ℝλ → 𝕊λ` and even supernatural
   transformations `x_(μ,λ) : X_μ (ℝ −) ⇒ (𝕊 −) X_λ` of superfunctors
   `ℋom_𝔄(λ, μ) → ℋom_𝔅(ℝλ, 𝕊μ)`. So `(x_(μ,λ))_F : X_μ (ℝF) ⇒ (𝕊F) X_λ` is even, and
   `(x_(μ,λ))_G ∘ X_μ (ℝφ) = (𝕊φ) X_λ ∘ (x_(μ,λ))_F` for `φ : F ⇒ G` of either parity. For `𝔅` strict
-  the axioms of BE Definition 2.2(iii) read
-  `(x_(ν,λ))_(GF) ∘ X_ν c_(G,F) = c_(G,F) X_λ ∘ (𝕊G)(x_(μ,λ))_F ∘ (x_(ν,μ))_G (ℝF)` and
-  `(x_(λ,λ))_(1_λ) ∘ X_λ i = i X_λ`; `(X, x)` is strong if every `x_(μ,λ)` is invertible. For `𝔅`
-  strict, `(X, x)` followed by `(Y, y) : 𝕊 ⇒ 𝕋` is
+  the axioms of BE Definition 2.2(iii) read, with `c^ℝ, i^ℝ` and `c^𝕊, i^𝕊` the compositors and
+  unitors of `ℝ` and `𝕊`,
+  `(x_(ν,λ))_(GF) ∘ X_ν c^ℝ_(G,F) = c^𝕊_(G,F) X_λ ∘ (𝕊G)(x_(μ,λ))_F ∘ (x_(ν,μ))_G (ℝF)` and
+  `(x_(λ,λ))_(1_λ) ∘ X_λ i^ℝ = i^𝕊 X_λ`; `(X, x)` is strong if every `x_(μ,λ)` is invertible. For
+  `𝔅` strict, `(X, x)` followed by `(Y, y) : 𝕊 ⇒ 𝕋` is
   `(Y_λ X_λ, (y_(μ,λ))_F X_λ ∘ Y_μ (x_(μ,λ))_F)`, and the whiskerings by 2-superfunctors
-  `ℙ : 𝔅 → ℭ` and `ℚ : 𝔇 → 𝔄` are `(ℙX_λ, c⁻¹_(𝕊F, X_λ) ∘ ℙ(x_(μ,λ))_F ∘ c_(X_μ, ℝF))` and
-  `(X_(ℚλ), (x_(ℚμ,ℚλ))_(ℚF))`; for non-strict `𝔅` insert its associators. These composites and
+  `ℙ : 𝔅 → ℭ` and `ℚ : 𝔇 → 𝔄` are `(ℙX_λ, (c^ℙ_(𝕊F, X_λ))⁻¹ ∘ ℙ(x_(μ,λ))_F ∘ c^ℙ_(X_μ, ℝF))` and
+  `(X_(ℚλ), (x_(ℚμ,ℚλ))_(ℚF))`. For weak `𝔅`, such as `𝔖𝔅𝔦𝔪`, state a separate target with the
+  associators and unitors inserted: the unit axiom reads
+  `(x_(λ,λ))_(1_λ) ∘ X_λ i^ℝ = i^𝕊 X_λ ∘ l_(X_λ)⁻¹ ∘ r_(X_λ)`, the identity transformation of `ℝ` has
+  cells `r_(ℝF)⁻¹ ∘ l_(ℝF)`, and vertical composition is associative and unital up to even
+  invertible supermodifications. These composites and
   whiskerings, with their identities, are the structure on 2-natural transformations that this
   roadmap uses. They do not make 2-supercategories, 2-superfunctors and 2-natural transformations
   a 2-category: the two composites of whiskerings that interchange would identify differ in
   general (Check).
 - **`Π`-2-supercategories** (BE Definition 3.1). The `Π`-envelope of a 2-supercategory (BE
-  Definition 4.4, Lemma 4.5), with horizontal composition
-  `y^d_b x^c_a = (−1)^(b|x| + |y|c + bc + ab) (yx)^(c+d)_(a+b)` (BE (4.4), as printed) and
-  `ζζ = −1`, and its universal property (BE Lemma 4.7, Theorem 4.9; Remark 4.10 as the
-  2-superequivalence `𝔥𝔬𝔪(𝔄, ν𝔅) → 𝔥𝔬𝔪(𝔄_π, 𝔅)`).
+  Definition 4.4 with (4.3)–(4.4)): vertical composition is that of Layer 1 applied homwise,
+  horizontal composition is `y^d_b x^c_a = (−1)^(b|x| + |y|c + bc + ab) (yx)^(c+d)_(a+b)`
+  (BE (4.4), as printed), and `ζζ = −1`. The interchange law is BE Lemma 4.5, and the canonical
+  embedding is a 2-superequivalence if and only if `𝔄` is `Π`-complete (BE Lemma 4.6). Its universal property:
+  BE Lemma 4.7 gives the extension data, and BE Theorem 4.9 the equivalence of hom
+  supercategories for strict targets, compatible with the composites and whiskerings above. The
+  last sentence of Theorem 4.9, a global strict 2-adjunction, has the interchange problem of
+  the previous bullet and is not used. Extend the restriction map to supermodifications, as
+  BE Remark 4.10 proposes, with its componentwise inverse: keep the object components, and
+  check the modification square on shifted 1-morphisms by the conjugation that defines the
+  extended structure cells. Then restriction is a 2-superequivalence
+  `𝔥𝔬𝔪(𝔄, ν𝔅) → 𝔥𝔬𝔪(𝔄_π, 𝔅)`.
 - **`Π`-2-categories** (BE Definition 5.2) and the **associated `Π`-2-supercategory** (BE
   (5.4)–(5.5), Lemma 5.4; signs of Conventions). `E₂` sends `(𝔄, π, ζ)` to `(𝔄̲, π, β, ζζ)`, with `β`
   of BE Lemma 3.2, and acts on 2-superfunctors as printed in BE after (5.4). For a strict
@@ -186,13 +199,21 @@ which differ since `2fg ≠ 0`.
   `Hom_𝔄̂(F, G)_1̄ = Hom_𝔄(F, π_μ G)`, and for odd `x̂ : F ⇒ G`, `ŷ : G ⇒ H` given by
   `x : F ⇒ π_μ G`, `y : G ⇒ π_μ H`, `ŷ ∘ x̂` is given by `−ξ_μ H ∘ π_μ y ∘ x`. For homogeneous
   `x̂ : F ⇒ H` and `ŷ : G ⇒ K`, with `F, H : λ → μ` and `G, K : μ → ν`, the horizontal composite
-  `ŷx̂ : GF ⇒ KH` is given by `yx` if `x̂` is even; by
+  `ŷx̂ : GF ⇒ KH` is given by `yx` if `x̂` is even (for odd `ŷ`, `yx : GF ⇒ π_ν KH` represents
+  the odd 2-cell); by
   `(β_(ν,μ))⁻¹_K H ∘ yx : GF ⇒ K π_μ H ⇒ π_ν KH` if `x̂` is odd (`x : F ⇒ π_μ H`) and `ŷ` even; and by
   `ξ_ν KH ∘ π_ν (β_(ν,μ))⁻¹_K H ∘ yx : GF ⇒ π_ν K π_μ H ⇒ π_ν² KH ⇒ KH` if both are odd
   (`y : G ⇒ π_ν K`). The odd `ζ̂_λ : π_λ ⇒ 1_λ` is given by `1_(π_λ)`, and `D₂` on `Π`-2-functors is
   as printed in BE after (5.5). **Lemma** (BE Lemma 5.4): `E₂D₂ = I`, and `𝕋_𝔄 : D₂E₂𝔄 → 𝔄`, the
   identity on objects and 1-morphisms with `x̂ ↦ x` (even) and `x̂ ↦ ζ_μ G ∘ x` (odd), is an
-  isomorphism of 2-supercategories with `ℝ𝕋_𝔄 = 𝕋_𝔅 (D₂E₂ℝ)`. So `Π-2-Cat ≃ Π-2-SCat`.
+  isomorphism of 2-supercategories with `ℝ𝕋_𝔄 = 𝕋_𝔅 (D₂E₂ℝ)`. For a `Π`-2-natural
+  transformation `u : ℝ ⇒ 𝕊`, the prewhiskering of `u` by `𝕋_𝔄` equals the postwhiskering of
+  `D₂E₂u` by `𝕋_𝔅`: both have the same components and even structure cells, since `𝕋` fixes
+  1-morphisms and even 2-morphisms. Here a `Π`-2-natural transformation also satisfies the
+  parity coherence of BE Definition 5.2(iii),
+  `(x_(λ,λ))_(π_λ) ∘ X_λ j^ℝ_λ ∘ (β_(𝕊λ,ℝλ))_(X_λ) = j^𝕊_λ X_λ : π_(𝕊λ) X_λ ⇒ (𝕊π_λ) X_λ`, with `j`
+  the parity structure of the `Π`-2-functors. These constructions are for strict `𝔄`; in the
+  weak case `ξ_μ H` reaches `H` only through the left unitor. So `Π-2-Cat ≃ Π-2-SCat`.
 - **Comparison theorems.** **Theorem** (BE Theorem 5.3): `𝔻₁ : Π-ℭ𝔞𝔱 → E₂(Π-𝔖ℭ𝔞𝔱)`, which is
   `D₁` on objects and 1-morphisms and sends a `Π`-natural transformation `y` to `ŷ`, `ŷ_λ = y_λ`,
   and `𝔼₁`, which is `E₁` and sends `x` to `x̲`, are strict `Π`-2-functors with `𝔼₁𝔻₁ = 𝕀` and
@@ -201,7 +222,8 @@ which differ since `2fg ≠ 0`.
   bijection from `Π`-2-natural transformations `ℝ ⇒ 𝕊` to 2-natural transformations `D₂ℝ ⇒ D₂𝕊`
   with inverse `𝔼₂`, and both preserve identities, composites and whiskerings. **Corollary** (BE
   Corollary 5.6, which prints `Π-2-𝔖ℭ𝔞𝔱` and `Π-2-ℭ𝔞𝔱̂`): `Π-𝔖ℭ𝔞𝔱` is 2-superequivalent to
-  `D₂(Π-ℭ𝔞𝔱)`.
+  `D₂(Π-ℭ𝔞𝔱)`. Apply `D₂` to BE Theorem 5.3 and use `𝕋` on the strict `Π`-2-supercategory of
+  `Π`-supercategories; this is the reading of BE's own proof.
 
 *Needs:* Layers 1–2.
 
@@ -225,7 +247,8 @@ strong 2-natural transformation `𝕀 ⇒ 𝕀`. For `mn ≠ nm`, `m` followed b
 - **Super Karoubi envelopes** (BE §1.5, Example 1.17). `SKar(A) = Kar(A̲_π)`, the additive Karoubi
   envelope of the category of even morphisms of `A_π`; for graded `A`, `GSKar(A) = Kar(A̲_(q,π))`, the
   additive Karoubi envelope of the category of even degree-zero morphisms of `A_(q,π)` (BE §6). Both
-  are additive and idempotent complete and inherit `Π`-, `Q`- and monoidal structures.
+  are additive and idempotent complete and carry the parity shift; `GSKar(A)` also carries `Q`;
+  both are monoidal when `A` is.
   `SKar(I) ≃ SVec_fd` over a field, monoidally.
   `SKar(A)` for a superalgebra `A` is equivalent to finitely generated projective right
   `A`-supermodules and even homomorphisms. For a small supercategory `𝒞` form its locally unital
@@ -234,18 +257,22 @@ strong 2-natural transformation `𝕀 ⇒ 𝕀`. For `mn ≠ nm`, `m` followed b
   graded projectives in the graded case (BSW-F (2.11)–(2.12)); here `Kar` of a supercategory is the
   completion of its additive envelope at homogeneous idempotents, with all morphisms (BSW-F §2).
 - **Grothendieck groups** (BE §§1.5, 6). Split `K₀` of `SKar(A)`, resp. `GSKar(A)`, so objects are
-  identified only along even (degree-zero) isomorphisms; `[X ⊕ Y] = [X] + [Y]`, `[ΠX] = π[X]` and
-  `[QX] = q[X]`, as a `ℤ_π`-module, resp. `ℤ_π[q, q⁻¹]`-module, and a ring for monoidal
-  supercategories. BSW-F §2 writes `K₀(Kar(𝒞_(q,π)))` for the split `K₀` of the even degree-zero
+  identified only along even (degree-zero) isomorphisms; `[X ⊕ Y] = [X] + [Y]`, `[ΠX] = π[X]`
+  and, in the graded case, `[QX] = q[X]`, as a `ℤ_π`-module, resp. `ℤ_π[q, q⁻¹]`-module. For
+  monoidal `A` it is a ring with `[X][Y] = [X ⊗ Y]`, biadditive. GrothendieckEulerForms supplies
+  the split group (§2.1) and the integer shift action (§2.6); the commuting parity involution
+  is built here. BSW-F §2 writes `K₀(Kar(𝒞_(q,π)))` for the split `K₀` of the even degree-zero
   subcategory of its supercategory `Kar(𝒞_(q,π))`; that subcategory is `GSKar(𝒞)`. Krull–Schmidt for
   Hom-finite supercategories with parity.
 
 *Needs:* Layers 1–3; GrothendieckEulerForms §§2.1, 2.6.
 
-**Check.** Over a field, `K₀(SKar(I)) = ℤ_π` with `[k^(m|n)] = m + nπ`, and
-`K₀(GSKar(I)) = ℤ_π[q, q⁻¹]` with `[Q^m Π^a k] = q^m π^a`. Classes up to all isomorphisms of `I_(q,π)`
-would give `π = q = 1`, since `Πk ≅ k` only by odd isomorphisms and `Qk ≅ k` only by isomorphisms
-of nonzero degree.
+**Check.** Over a field, `K₀(SKar(I)) = ℤ_π` with `[k^(m|n)] = m + nπ`, and, for the purely even
+degree-zero graded unit `I`, `K₀(GSKar(I)) = ℤ_π[q, q⁻¹]` with `[Q^m Π^a k] = q^m π^a`: the
+multiplicities of the one-dimensional objects indexed by (degree, parity) are independent. If
+instead classes were taken in the additive Karoubi completion of the full graded supercategory
+`I_(q,π)`, along all homogeneous isomorphisms, then `π = q = 1`, since `Πk ≅ k` there by an odd
+isomorphism and `Qk ≅ k` by one of nonzero degree.
 
 ## Layer 5: presentations and string diagrams (MSC5)
 
@@ -263,7 +290,7 @@ of nonzero degree.
   extensions of presentations; cyclicity of generators.
 
 *Needs:* Layers 2–4; TwoKacMoodyAlgebras §§0.2–0.3; DiagrammaticCoherence §§0.1–0.3, 2.1, 4.1, 5.1;
-MatesDoubleCategories §M3.
+MatesDoubleCategories §M3.3.
 
 ## Layer 6: module supercategories, symmetric products and localization (MSC6)
 
@@ -327,12 +354,13 @@ and 5.1 the planar, rigid and pivotal coherence theorems, which Layer 5 extends 
 
 ### From MatesDoubleCategories
 
-§M3 supplies mates in an arbitrary bicategory, used for the biadjunctions and pivotal structures
-of Layer 5.
+§M3.3 supplies mates in an arbitrary bicategory and their compatibility with pasting. Pivotal
+structures and cyclicity are targets of Layer 5.
 
 ### From GrothendieckEulerForms
 
-§2.1 supplies split Grothendieck groups and §2.6 their graded form, used in Layer 4.
+§2.1 supplies split Grothendieck groups and §2.6 the integer shift action, used in Layer 4; the
+parity involution is built there.
 
 ### Existing formalizations
 
