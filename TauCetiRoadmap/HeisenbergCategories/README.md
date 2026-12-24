@@ -13,14 +13,15 @@ trace they are the Heisenberg categories themselves, built from degenerate and q
 Hecke algebras; the roadmap calls this the *ordinary* case.
 
 In both versions the inversion presentation determines the left cups and caps uniquely and
-gives a strictly pivotal category. Over an integral domain, each morphism space is free over
-the bubbles on its right. A basis consists of reduced lifts of matchings with one basis token
+gives a strictly pivotal category. Over an integral domain over which the cocenter of `A` is
+free, with `2` invertible if the cocenter has odd elements, each morphism space is free over the
+bubbles on its right. A basis consists of reduced lifts of matchings with one basis token
 and a dot power on each strand. The bubble algebra is the symmetric superalgebra on polynomial
 copies of the cocenter of `A` in the degenerate case, and two tensor factors of that algebra in
 the quantum case. For `A=k` these bases hold over every commutative ring by scalar extension.
 Categorical comultiplication combines actions on two cyclotomic wreath product towers.
-Over a finite-dimensional supercommutative algebra over an algebraically closed field, with
-separated cyclotomic spectra and compatible tower parameters, evaluation at the vacuum
+Over a finite-dimensional supercommutative algebra over a field, with cyclotomic spectra separated
+over its algebraic closure and compatible tower parameters, evaluation at the vacuum
 identifies the completed quotient with projectives over the tensor products of the towers.
 In the ordinary case all mixed morphism spaces in the quotient are finite free for arbitrary
 monic cyclotomic parameters over a commutative ring, with the specified units and square root
@@ -28,7 +29,9 @@ in the quantum case.
 
 For `A=k` over a characteristic-zero field, the final target identifies the split
 Grothendieck ring of the Karoubi envelope of the degenerate category with the integral
-Heisenberg double, proving Khovanov's conjecture.
+Heisenberg double. It does the same for the specialization `Heis_κ(δ)`, which proves the
+conjectures of Khovanov and of Mackaay–Savage. A further target treats `A` purely even and split
+semisimple.
 
 MonoidalSupercategories supplies the signed diagram calculus, envelopes and localized products.
 CyclotomicHeckeAlgebras supplies the ordinary affine and cyclotomic Hecke algebras.
@@ -98,7 +101,7 @@ and its coproduct.
   v1 prints `−z⁻¹tr(ab)` for the raw contraction in (4.7) and `z tr(ab)` in (4.16). Its own
   proof gives `−z⁻²tr(ab)` and `tr(ab)`, and (4.12), (4.14) misplace the factor `w^κ`.
 - **Module actions and completions.** Use right supermodules. A left action is a monoidal
-  superfunctor to superendofunctors with `EF` acting as first `F`, then `E`. In the ordinary
+  superfunctor to superendofunctors with `EF` acting as first `F`, then `E`. In the non-super
   one-object bicategory use `CategoryTheory.EndMonoidal` and the tensor-reversed version of
   Mathlib's `CategoryTheory.endofunctorMonoidalCategory`. Write `Kar` for the idempotent
   completion of the additive envelope. In a supercategory split even idempotents, of degree
@@ -225,7 +228,7 @@ commuting coefficients prove the inverse-series determinant of BSW-HKM (2.1). If
   opposite **supercategory** with the same tensor order and Frobenius algebra. The
   diagram sign is `(−1)^(c+l+binom(o,2))` for `c` crossings and `l` left cups and caps.
 - For `A=k` recover the relations of B-H Theorem 1.3 (i)–(vi), the reflection of B-H
-  Lemma 2.1 and the ordinary pivotal structure in `TauCeti.PivotalCategory`. Prove the
+  Lemma 2.1 and the non-super pivotal structure in `TauCeti.PivotalCategory`. Prove the
   relations of BSW-up (3.12)–(3.17): `ccw(u) cw(u)=−1`, the bubble slides with
   `R(u,x)=1−(u−x)⁻²`, the curl relations and the alternating quadratic relations. BSW-HKM
   (3.11)–(3.18) and Lemma 3.1 state them for `−cw`, with `𝔒(u)𝔒′(u)=1`.
@@ -271,7 +274,7 @@ and alternating braid relations of §§4–5 and strict pivotality (4.36).
 Use both expansions, at infinity and at zero, in (4.12)–(4.16). Horizontal reflection gives
 `Ω_κ : Heis_κ(A;z,t) → Heis_(−κ)(A;z,t⁻¹)^op` (Theorem 4.2). It interchanges the objects
 and sends tokens to their downward mates. Use the images in (4.3) including the sign
-`(−1)^(c+l+binom(o,2))` with the crossing and ordinary left cup/cap count specified there.
+`(−1)^(c+l+binom(o,2))` with the crossing and undecorated left cup/cap count specified there.
 Composing the two reflections gives the identity.
 
 At `A=k` recover BSW-qH §§2–4 and its reflection (3.3). Prove BSW-up (8.9)–(8.12) and its
@@ -312,14 +315,14 @@ zero the undotted circle of (3.22) has value `(t−t⁻¹) tr(a)/z`.
   BSW-K₀ Theorem 5.4, (5.32)–(5.33), and the product of bubble series (5.35). There the
   clockwise series is `−cw`, so in the Conventions' normalization `ccw ↦ ccw_l ccw_m` and
   `cw ↦ −cw_l cw_m`.
-- In the quantum case factor `t=uv` with `u,v` units. Construct the localized affine
+- In the quantum case factor `t=t₁t₂` with `t₁,t₂` units. Construct the localized affine
   intertwiner presentation and its comultiplication (BSW-qF Theorems 7.1–7.2 and
   Corollary 7.3). Extend (7.21)–(7.22) to the unique monoidal superfunctor
-  `Heis_κ(A;z,t) → Add(Heis_l(A;z,u) ⊙̂ Heis_m(A;z,v))`, with (7.27)–(7.32) on adjunctions
+  `Heis_κ(A;z,t) → Add(Heis_l(A;z,t₁) ⊙̂ Heis_m(A;z,t₂))`, with (7.27)–(7.32) on adjunctions
   and labelled bubble series (Theorem 7.5). For `A=k` and a chosen `z=q−q⁻¹` factor the
   mixed crossing coefficient and place one factor on each crossing as in BSW-qF Remark 7.4.
   This gives the ordinary BSW-qH Theorem 8.9 formulas (8.14)–(8.17), with the leading-one
-  bubble series multiplying by (8.21)–(8.22). For `t=uv`, the series of the source are the
+  bubble series multiplying by (8.21)–(8.22). For `t=t₁t₂`, the series of the source are the
   products of those of the two factors, multiplied by `z`, `−z`, `−z` and `z` for
   `ccw⁺, cw⁺, ccw⁻, cw⁻` respectively. The general formula places the unfactored
   coefficient on one crossing and uses only `z`.
@@ -341,19 +344,24 @@ biadjointness, the actions on modules and their restriction to projectives. At l
 induction and restriction vanish.
 
 For the quantum towers take scalar units `u,v` with `f(0)=u²·1` and `g(0)=v²·1` as
-in BSW-qF (6.1). The two parameters are `u` and `v⁻¹` and their product is `t=u/v`.
+in BSW-qF (6.1). The parameters `t₁, t₂` of §3.1 are `u` and `v⁻¹`, so `t=u/v`.
 For `A=k` this is the ordinary Hecke induction–restriction action (B-H (23)–(24),
 BSW-K₀ (6.4), BSW-qH (6.6) and Theorems 6.2–6.3).
 
-For the general product take `R` finite-dimensional and supercommutative over an
-algebraically closed field `K` extending the ground field (BSW-F §6, BSW-qF §8).
-For a monic central polynomial `p` let `Ξ_p` be the union of the roots of `χ_L(p)` over
-the central characters of simple `A_R`-supermodules. Use left multiplication on
+For the general product take `R` finite-dimensional and supercommutative over a field `K` with a
+ring map `k → K`. BSW-F §6 and BSW-qF §8 take `K` algebraically closed, so that central
+characters and eigenvalues lie in `K`. Here, define `Ξ_p` and `Γ_R` after extending scalars to
+`K̄`, and impose the separation there. The elements that the localization inverts are then
+invertible over `K`, since they are invertible over `K̄`. So the product action and the
+identification below are defined over `K`. Deduce them from the case `K̄`: Hom spaces between
+finitely generated projectives commute with flat base change. For a monic central polynomial `p`
+let `Ξ_p` be the union of the roots of `χ_L(p)` over the central characters of simple
+`A_(R ⊗ K̄)`-supermodules. Use left multiplication on
 `A_R ⊗_R A_R` to define the following two groups.
 
-- In the degenerate case `Γ_R ⊂ (K,+)` is generated by the eigenvalues of `c₁`.
+- In the degenerate case `Γ_R ⊂ (K̄,+)` is generated by the eigenvalues of `c₁`.
   Require `(Ξ_f+Γ_R) ∩ (Ξ_g+Γ_R)=∅` (BSW-F Definition 6.4).
-- In the quantum case `Γ_R ⊂ Kˣ` is generated by `μ/(μ−η)=μ²` where `η` runs over
+- In the quantum case `Γ_R ⊂ K̄ˣ` is generated by `μ/(μ−η)=μ²` where `η` runs over
   the eigenvalues of `z c₁` and `μ²−ημ−1=0`. Require
   `(Γ_R Ξ_f) ∩ (Γ_R Ξ_g)=∅` (BSW-qF (8.16), Lemma 8.5).
 
@@ -391,7 +399,19 @@ one token from `B` and a dot power at the terminus of each strand, fixing an ord
 odd tokens. Use nonnegative powers in the degenerate case and arbitrary integers in the
 quantum case.
 
-- Over an **integral domain** prove that these diagrams are a basis of `Hom(X,Y)` as a
+- **Hypotheses.** Take `k` an integral domain such that the cocenter `C(A)` is a free `k`-module,
+  with `2 ∈ kˣ` if `C(A)` has a nonzero odd part. These hold over every field except one of
+  characteristic two with odd cocenter, and for `A=k` over every domain. The proof of
+  independence passes to the algebraic closure of the fraction field, where torsion in
+  `Sym(A)` is invisible. BSW-F Remark 10.8 asserts the domain case without proof, and the
+  hypotheses are needed for that proof:
+  - The trace being perfect does not make `C(A)` free. Over `ℤ`, the Lipschitz quaternions
+    `ℤ⟨1,i,j,k⟩` with trace the real part have Gram matrix `diag(1,−1,−1,−1)`, but
+    `[A,A] = 2ℤi+2ℤj+2ℤk`. So `C(A) = ℤ ⊕ (ℤ/2)³`, and `e₁(i)` is 2-torsion in `Sym(A)`.
+  - In characteristic two the Koszul sign rule does not make an odd bubble square to zero.
+    The step of BSW-F Theorem 7.2 and BSW-qF Theorem 9.2 that treats the odd parameters as
+    spanning a finite-dimensional algebra then fails (MonoidalSupercategories Layer 0).
+- Under these hypotheses prove that these diagrams are a basis of `Hom(X,Y)` as a
   free right module over `Sym(A)` in the degenerate case (BSW-F Theorem 7.2, Remark 10.8)
   and over `Sym(A) ⊗_k Sym(A)` in the quantum case (BSW-qF Theorem 9.2). The action
   is `φ·p=φ⊗β(p)`. Define `β` on the free generators `e_n(h)`, `n>0`, and deduce the images
@@ -423,7 +443,11 @@ quantum case.
   (at most one cup or cap per strand and a distinguished dot position) with the basis
   of BSW-K₀ Theorem 6.4 and Corollary 6.5. The counterclockwise bubbles of indices
   `r≥−κ` freely generate `Sym_k`. In the quantum case identify the two factors of
-  `Sym_k ⊗_k Sym_k` by BSW-qH (3.7)–(3.9), Theorem 10.1 and Corollary 10.2.
+  `Sym_k ⊗_k Sym_k` by BSW-qH (3.7)–(3.9), Theorem 10.1 and Corollary 10.2. Mirroring the
+  identification with Khovanov's and Mackaay–Savage's categories in §1.2, identify Licata–Savage's
+  deformed Heisenberg category `H(q²)` with the monoidal subcategory of `Heis_(−1)(z,−z⁻¹)` without
+  negative dot powers. It has the same presentation with `tz=−1`, but the dot is not inverted
+  (BSW-qH introduction, with `T = qτ`). Faithfulness of the inclusion follows from the basis above.
   The all-up isomorphism is
   `AH_n ⊗_k End(1) ≅ End(E^⊗n)` in both cases.
 
@@ -515,7 +539,7 @@ conditions printed after BSW-qF (8.13), and the label `W^f` on the second tower 
 are replaced by these. When `g=1` separation is automatic and only the `f`-tower survives (BSW-F Remark
 6.10, BSW-qF Remark 8.8). The completion here includes parity shifts.
 
-For **`A=k`**, use the ordinary additive Karoubi envelope and the full range of commutative
+For **`A=k`**, use the additive Karoubi envelope without parity shifts and the full range of commutative
 rings `Z` and parameters in §4.1.
 
 - **Vacuum and all-up endomorphisms.** For every `Z` and the data of §4.1, prove
@@ -585,7 +609,9 @@ rings `Z` and parameters in §4.1.
   additive Karoubi envelope. Different powers have zero Hom by charge, and evaluation on
   `E^d` gives the regular module with its full endomorphism algebra (use the anti-involution
   fixing dots and crossings for left modules).
-  When `m=n=1` only the vacuum remains.
+  When `m=n=1` only the vacuum remains. Dually, for `m=1` the reflection `Ω` above gives
+  `Kar H_Z(1|n) ≃ ⊕_(d≥0) H^n_d(Z)-pmod`, with `F` induction and `E` restriction, and quantum
+  parameter `t⁻¹`.
 - **Separated products.** For split `f,g` over a field with the separation and parameters
   of §3.2, evaluation on `(H^f_0,H^g_0)` induces `Kar H_k(f|g) ≃ V(f|g)` as module categories
   (BSW-qH Theorem 9.5). In the degenerate case apply the same argument using BSW-K₀ Lemma 6.3
@@ -604,15 +630,16 @@ symmetric-group projectives. In rank two the images of `x_1,x_2` are `0,(12)` in
 
 ## Layer 5: the ordinary Grothendieck ring (HC5)
 
-Take `A=k`, so `d=0`, over a characteristic-zero field `k`. The targets are the following
-integral statements about the ordinary degenerate category.
+Work over a characteristic-zero field `k`. Except in the last item take `A=k`, so `d=0`. The
+targets are the following integral statements about the ordinary degenerate category. Write `D_κ`
+for the Heisenberg double, to distinguish the ring from the category `Heis_κ`.
 
 - **The Heisenberg double** (BSW-K₀ §1). Extend `⟨p_m,p_n⟩_κ = δ_(m,n) nκ` to a Hopf pairing
   over `ℚ`. Show that it is integral on `Sym_ℤ`: the pairing of the two generating series of
   complete symmetric functions is `(1−uv)^(−κ)`, which has integral coefficients, and the
-  complete symmetric functions generate over `ℤ`. Form `Heis_κ := Sym_ℤ #_κ Sym_ℤ` with
+  complete symmetric functions generate over `ℤ`. Form `D_κ := Sym_ℤ #_κ Sym_ℤ` with
   `f^−=f ⊗ 1` and `f^+=1 ⊗ f`. Prove the presentation by `h_n^+,e_n^−` in BSW-K₀ (1.6),
-  the basis `{s_μ^− s_λ^+}` and `ℚ ⊗ Heis_κ ≅ U(𝔥)/(c−κ)`.
+  the basis `{s_μ^− s_λ^+}` and `ℚ ⊗ D_κ ≅ U(𝔥)/(c−κ)`.
 - **Grothendieck groups of algebras** (BSW-K₀ Theorems 2.2 and 4.1). For a ring `R` and
   idempotent `e`, assume the quotient map to `S=R/ReR` has a unital ring section. Prove the
   split exact sequence `0 → K₀(eRe) → K₀(R) → K₀(S) → 0` (in the source's left-module
@@ -621,10 +648,11 @@ integral statements about the ordinary degenerate category.
   `k`-linear section into the corner `(1−e)R(1−e)`. Adjoining an external unit gives
   a unital section between the unitizations of `S` and `R`, whose extra `K₀(k)` factors
   map isomorphically. The induction step of BSW-K₀ Theorem 7.1 uses this version. Follow
-  steps (2)–(4) of that proof: fix the charge `d`, keep only the sorted words with every
+  steps (2)–(4) of that proof: fix the difference `j` between the numbers of upward and downward
+letters, keep only the sorted words with every
   downward letter left of every upward one, and let `R` be their truncation to length at
-  most `2n+|d|`. Exactly one word `F^(n₂)E^(n₁)` of maximal length remains
-  (`n₁−n₂=d`, `n₁+n₂=2n+|d|`), and `e` is the sum of the idempotents of the shorter ones.
+  most `2n+|j|`. Exactly one word `F^(n₂)E^(n₁)` of maximal length remains
+  (`n₁−n₂=j`, `n₁+n₂=2n+|j|`), and `e` is the sum of the idempotents of the shorter ones.
   Without sorting there can be several, already the two words of charge zero and length
   two. Define the lift on that word by the commuting maps of the two affine Hecke algebras
   on its upward and downward strand groups and the inclusion of right bubbles. Its image
@@ -641,14 +669,23 @@ integral statements about the ordinary degenerate category.
   `S_λ^−=(S_λ^+)^*`. The split Grothendieck group of `Kar Heis_κ` is free on
   `[S_μ^− ⊗ S_λ^+]` for `κ ≥ 0` and on `[S_μ^+ ⊗ S_λ^−]` for `κ ≤ 0`. Prove that
   `[X]=0` implies `X=0` and that `γ_κ(s_λ^±)=[S_λ^±]` defines a ring isomorphism
-  `Heis_κ → K₀(Kar Heis_κ)`.
+  `D_κ → K₀(Kar Heis_κ)`. The same arguments give the ring isomorphism `D_κ → K₀(Kar Heis_κ(δ))`
+  for the specialization `Heis_κ(δ)` of §1.2 (BSW-K₀ §1, after Theorem 1.1). At `κ=−1`, `δ=0` this is
+  Khovanov's Conjecture 1, and for `κ<0`, `δ∈ℤ` it is Mackaay–Savage's Conjecture 4.5.
 - **Categorified commutation and coproduct** (BSW-K₀ Theorems 1.2 and 1.3). Construct the
   distinguished direct-sum isomorphisms of Theorem 1.2 on the one-row and one-column summands
   lifting (1.6). Use the images of these summands in BSW-K₀ (5.36) to prove
   `[Δ_(l|m)] γ_κ = ε_(l|m)(γ_l ⊗ γ_m) δ_(l|m)`, with `δ` from (1.7) and `ε` induced by
   the two colour inclusions into the localized product.
+- **Purely even split semisimple `A`** (BSW-F Theorem 10.5 when `d=0`, and its proof). Let `A` be
+  purely even, split semisimple and concentrated in degree zero, with `N` simple modules.
+  - By §3.4, `Kar Heis_κ(A)` is the Karoubi envelope of the symmetric product of `N` copies of the
+    ordinary category (Gandhi Corollary 4.10).
+  - Deduce `K₀(Kar Heis_κ(A)) ≅ D_κ^(⊗N)`, compatibly with the colour inclusions, from the
+    `Categorification` item applied to each colour.
+  - This case does not use BSW-F Lemma 10.1 (see Scope and ownership).
 
-*Needs:* §§1.2, 3.1–3.3; SchurWeyl Layers 2–3, §§7.5–7.7; SymmetricFunctions §2.1;
+*Needs:* §§1.2, 3.1–3.4; SchurWeyl Layers 2–3, §§7.5–7.7; SymmetricFunctions §2.1;
 GrothendieckEulerForms §2.1.
 
 **Check.** For `κ=−1`, (1.6) gives `h_1^+ e_1^− = e_1^− h_1^+ − 1`. This is
@@ -671,7 +708,8 @@ ordinary degenerate category.
 CyclotomicHeckeAlgebras owns the ordinary affine and cyclotomic Hecke algebras.
 HeisenbergKacMoodyCategorification owns the Kac–Moody action built from an ordinary
 Heisenberg action. The graded Grothendieck ring of the degenerate Frobenius Heisenberg
-category for general `A` (BSW-F Theorems 10.5–10.6) lies outside the scope: the published proof
+category for general `A` with `d>0` (BSW-F Theorems 10.5–10.6) lies outside the scope. The case
+`d=0` is the last target of Layer 5. For `d>0` the published proof
 assumes, in Lemma 10.1, that the degree-zero bubbles are `k`, and this fails for the even dual
 numbers, where `End(1)₀=k[e₁(1)]`. Quantum Grothendieck-ring categorification is conjectural even
 for `A=k` and lies outside the scope, as does thickened Heisenberg categorification in positive

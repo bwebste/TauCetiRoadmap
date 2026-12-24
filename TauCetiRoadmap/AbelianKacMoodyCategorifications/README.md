@@ -19,7 +19,8 @@ At trivial deformation its additive Karoubi envelope categorifies the tensor pro
 lowest weight `−μ` first and highest weight `ν` second. Tricolore diagrams extend this
 construction to finite mixed sequences.
 
-For homogeneous quiver Hecke parameters and symmetrizers invertible in the field, unfurling
+For homogeneous quiver Hecke parameters with symmetrizers invertible in the field, and for
+inhomogeneous parameters with suitable coordinates, unfurling
 splits each colour according to the eigenvalues of its dot, assumed to lie in `k`. The resulting action has nilpotent
 dots on its generalized eigenspaces, so the same crystal results apply even when the original
 dots have several eigenvalues.
@@ -48,8 +49,12 @@ Layer 4 unfurls the action and uses it to prove the tricolore basis and tensor p
 - **Cartan data.** A Cartan datum is TwoKacMoodyAlgebras' `(I, A, X, α, h)`: an index set `I`,
   possibly infinite, with locally finite Cartan matrix; an abelian group `X`; `α : I → X`; and `h : I → (X →+ ℤ)` with
   `h_i(α_j) = a_ij`. The simple roots need not be linearly independent. The parameters `Q_ij` are
-  homogeneous in the sense of KLRAlgebras, except for the specified power-series substitutions
-  in Layer 4. Use TwoKacMoodyAlgebras’ Rouquier presentation of `𝒰`. The abelian actions are
+  those of KLRAlgebras, with leading coefficients in `kˣ`.
+  - Layers 1–2 and §4.2 use no homogeneity.
+  - §§3.1–3.3, §4.3 and the first case of §4.1 assume the parameters homogeneous in the sense of
+    KLRAlgebras, as do Webster's nondegeneracy and unfurling results.
+  - The second case of §4.1 treats inhomogeneous parameters.
+  - Layer 4 also makes power-series substitutions. Use TwoKacMoodyAlgebras’ Rouquier presentation of `𝒰`. The abelian actions are
   ungraded. For tricolore diagrams keep the grading, degree-zero morphisms and all shifts.
 - **Type `A` data** (Brundan–Savage–Webster, *Heisenberg and Kac–Moody categorification*, cited as
   BSW-HKM, §3.3; its sign normalization `σ_i(λ)` is not used). `I` is a set with a fixed-point-free bijection `i ↦ i⁺`, with inverse `i ↦ i⁻`,
@@ -94,7 +99,12 @@ Follow Brundan–Stroppel, *Semi-infinite highest weight categories*, §2, and B
   category in which every object has finite length and Hom spaces are finite-dimensional. A
   *Schurian* category is one equivalent to `A-mod^lfd` for a locally finite-dimensional locally
   unital `A`. An *essentially finite abelian* category is equivalent to `A-mod^fd` for an
-  essentially finite-dimensional `A`.
+  essentially finite-dimensional `A`. Brundan–Davidson use other names:
+  - their *locally Schurian* category is `Mod-A` for a finite-dimensional category `A`;
+  - their *Schurian* category is that of Brundan–Losev–Webster, the essentially finite abelian
+    category here.
+
+  Use their results restricted to `A-mod^lfd`.
 - **Theorems.** For a locally finite abelian category construct a coalgebra `C` and a
   `k`-linear equivalence with `TauCeti.FGComoduleCat k C` (Takeuchi's theorem,
   Etingof–Gelaki–Nikshych–Ostrik Theorem 1.9.15). In a
@@ -121,7 +131,8 @@ so the projective is locally finite-dimensional and has infinite length.
   adjoints. It is exact, sends finitely generated objects to finitely generated objects, and induces
   an endomorphism of `G₀` or `K₀`. **Lemma** (Brundan–Davidson Lemma 2.12; BSW-HKM Lemma 2.1): if
   `η : F ⇒ G` is a natural transformation of sweet endofunctors of a Schurian category with `η_L`
-  invertible for every irreducible `L`, then `η` is invertible.
+  invertible for every irreducible `L`, then `η` is invertible. The same holds in a locally finite
+  abelian category: sweet functors are exact, so induct on length with the five lemma.
 - **Tensoring with vector spaces** (BSW-HKM (2.3)). For finitely generated `V`, a left adjoint
   `V ⊗ − : Vec^fd → R` to `Hom(V, −)`, given by a choice of basis.
 - **Blocks.** Decompose a locally finite abelian or Schurian category into its indecomposable factors. Identify blocks by the equivalence relation on simples generated
@@ -304,7 +315,7 @@ fraction field.
 
 Data (BSW-HKM §5.2; Webster, *Canonical bases and higher representation theory* (cited as CB),
 Proposition 5.6; Brundan–Davidson §4.2): a finite-dimensional commutative local `k`-algebra `Z` with maximal ideal
-`J`; dominant `μ, ν ∈ X⁺`; monic `μ_i(u) ∈ u^⟨h_i,μ⟩ + J[u]` and `ν_i(u) ∈ u^⟨h_i,ν⟩ + J[u]`.
+`J` and residue field `Z/J = k`; dominant `μ, ν ∈ X⁺`; monic `μ_i(u) ∈ u^⟨h_i,μ⟩ + J[u]` and `ν_i(u) ∈ u^⟨h_i,ν⟩ + J[u]`.
 For total functors and the finite-level rank formula assume finite coroot support of `μ,ν`.
 Put `κ = ν − μ` and expand `O_i(u) = ν_i(u)/μ_i(u)` at infinity.
 
@@ -348,6 +359,11 @@ Put `κ = ν − μ` and expand `O_i(u) = ν_i(u)/μ_i(u)` at infinity.
   categorification, with `E_i, F_i` given by tensoring with bimodules (Brundan–Davidson
   Construction 4.26). `P = 1_∅ H_Z(μ|ν)` is projective indecomposable with `End(P) = Z`, and the
   `GP = 1_G H_Z(μ|ν)` form a projective generating family.
+  - The head of `P` has endomorphism algebra `Z/J`. This is why the data require `Z/J = k`.
+  - `J` acts by zero on simple objects, so the simples are those of `H_k(μ|ν)`.
+  - Over an algebraically closed field they satisfy the Conventions. Over another field, apply
+    Layer 2 to this category only once its simple objects are known to have endomorphism
+    algebra `k`.
 - **Universal property.** For a Schurian (or locally finite) `Z`-linear categorification `R` and
   `V ∈ R_κ`, evaluation at `1_κ` gives the 2-Yoneda equivalence for strong morphisms
   `R(κ) ⊗ Z → R`; the morphism for `V` sends `G` to `G V`. It
@@ -389,8 +405,11 @@ with the finitely generated projectives of `H_k(μ|ν)`.
 ### 4.1 Spectral data and completed quiver Hecke algebras
 
 Use Webster, *Unfurling Khovanov–Lauda–Rouquier algebras* (Unf). For each colour take a
-possibly infinite set `U_i ⊆ k`. It is complete if for `i ≠ j`, `u ∈ U_i` and
-`Q_ij(u,v)=0` one has `v ∈ U_j`. Factor `Q_ij(x,y)=P_ij(x,y)P_ji(y,x)`.
+possibly infinite set `U_i ⊆ k`. It is complete if for `i ≠ j`, `u ∈ U_i` and every `v ∈ k̄`
+with `Q_ij(u,v)=0` one has `v ∈ U_j`, so in particular `v ∈ k`. Roots in `k` alone do not suffice
+over a field that is not algebraically closed. For example, over `ℝ` take `Q₁₂ = x² − y`,
+`U₂ = {−1}` and `U₁ = ∅`. This is closed under real roots, but `Q_21(−1, v) = v² + 1` has the roots
+`±i`, which lie outside `U₁`. Factor `Q_ij(x,y)=P_ij(x,y)P_ji(y,x)`.
 Use the following two sets of hypotheses.
 
 - For homogeneous parameters assume each `d_i` is invertible in `k`. On nonzero eigenvalues
@@ -427,7 +446,7 @@ Mathlib power series and inverse limits.
 
 **Check.** In type `B₂` take `Q₁₂(x,y)=x²−y`, with `char k ≠ 2`. Above `v=1` the two
 neighbours are `u=1,−1`; at `(0,0)` the two one-variable vanishing orders are `2` and
-`1`, giving the original double bond. For the inhomogeneous polynomial `x−y−1`,
+`1`, giving the original double bond. In type `A₂`, for the inhomogeneous polynomial `x−y−1`,
 translation coordinates instead join `(1,0)` to `(2,−1)`.
 
 ### 4.2 Unfurling a categorical action
@@ -442,8 +461,10 @@ The target weight group consists of these compatible pairs (finite support in ea
 fibre, and globally for actions of finite colour support on finitely generated objects).
 The simple root at `(j,v)` shifts the old weight by `α_j` and the coordinates by the
 corresponding column of the unfurled Cartan matrix. Prove completeness of the actual
-spectrum and the block decomposition with those refined weights, by the change of orders
-in the bubble-slide identities (Unf, Lemma 4.6, Definitions 4.8–4.9 and Lemmas 4.10–4.11).
+spectrum, in the sense of §4.1 with roots in `k̄`, and the block decomposition with those refined
+weights, by the change of orders in the bubble-slide identities (Unf, Lemma 4.6, Definitions
+4.8–4.9 and Lemmas 4.10–4.11). Run the argument after extending scalars to `k̄`. It makes each root
+`v` an eigenvalue of a dot, so `v ∈ k` by the hypothesis above.
 
 Prove the unfurled categorical action. Use adjointness on each eigenfunctor, the completed
 comparison for the KLR action, and the rank-one inversion theorem on each eigenvalue
