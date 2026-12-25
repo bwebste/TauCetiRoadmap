@@ -312,21 +312,7 @@ Keep the original weight label, testing only the coroots of the finite Levi.
 Brundan–Davidson's "normal crystal" (Definition 4.30) is the rank-one notion of §2.1, not
 Kashiwara's, so their Theorem 4.31 does not supply this step.
 
-**Stembridge's simply laced axioms** (Stembridge, *A local characterization of simply-laced
-crystals*, axioms (P3)–(P4)). Let `B` be a normal crystal (KacMoodyPartII §3.4), `i ≠ j` with
-`a_ij = a_ji = −1`, and `b ∈ B` with `f̃_j b ≠ 0`. Prove that `(ε_i(f̃_j b), φ_i(f̃_j b))` is
-either `(ε_i(b) − 1, φ_i(b))` or `(ε_i(b), φ_i(b) + 1)`. Since `φ_i − ε_i` rises by one along
-`f̃_j`, this amounts to `ε_i(f̃_j b) ≤ ε_i(b)` and `φ_i(f̃_j b) ≥ φ_i(b)`. By normality it
-suffices to treat `J = {i, j}`, of type `A₂`. There each component of `B` is some `B(λ)`, hence a
-component of a tensor power of `B(ω₁)` (KacMoodyPartII §3.4). Check the two inequalities on
-`B(ω₁)` and prove that Kashiwara's tensor rule (KacMoodyPartII §0.3) preserves them. In
-particular they hold for the normal crystals of irreducibles above.
-
 *Needs:* §§0.1–0.2, 2.1; KacMoodyPartII §§0.3, 3.2–3.4.
-
-**Check.** In `B(ω₁)` of `A₂` (KacMoodyPartII §3.4 Check), along `u ↦ f̃₁u` the pair
-`(ε₂, φ₂)` goes from `(0, 0)` to `(0, 1)`, and along `f̃₁u ↦ f̃₂f̃₁u` the pair `(ε₁, φ₁)` goes from
-`(1, 0)` to `(0, 0)`. Both alternatives occur.
 
 ### 2.3 Grassmannian endomorphism algebras
 
@@ -821,8 +807,7 @@ perfect basis; change of weight data; generalized cyclotomic quotients of `𝒰`
 property; the mixed-sequence categories `X^λ`; and the unfurling of non-nilpotent categorifications,
 including the completed-KLR isomorphism of Webster's *Unfurling* paper. It also owns the
 comparison of graded and ungraded modules over finite-dimensional graded algebras with change of
-field, relative projective covers, Stembridge's simply laced axioms for normal crystals, deformed
-nilHecke quotients and the new-dot formula, and the highest-weight form of the cyclotomic
+field, relative projective covers, deformed nilHecke quotients and the new-dot formula, and the highest-weight form of the cyclotomic
 categorification with its bubble formula.
 
 TwoKacMoodyAlgebras owns `𝒰`, nondegeneracy, 2-representations, biadjointness,
@@ -865,9 +850,7 @@ cyclotomic algebras and integral representations of §§6.1–6.2.
 
 Section 0.3 gives the abstract crystal and string conventions. Sections 1.2 and 1.4
 give the extremal module in highest-weight form and its contravariant form. Sections
-3.2–3.4 give the highest-weight crystal and the finite-Levi criterion for normality, and
-§3.4's normal crystals and tensor product decompositions in type `A₂` give Stembridge's axioms
-in §2.2. Sections 7.3
+3.2–3.4 give the highest-weight crystal and the finite-Levi criterion for normality. Sections 7.3
 and 7.5–7.6 give the lowest-weight modules `^ωV(μ)`, the quasi-R-matrix and the bar involution of
 `^ωV(μ) ⊗ V(ν)`, for §4.3 with `v = q⁻¹`.
 
@@ -942,8 +925,6 @@ deformed nilHecke identity for the cyclotomic KLR algebras of type `A^(1)_(p−1
 - S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, Invent. Math. 190 (2012), 699–742,
   [arXiv:1102.4677](https://arxiv.org/abs/1102.4677), Theorems 5.1–5.2.
-- J. R. Stembridge, *A local characterization of simply-laced crystals*, Trans. Amer. Math. Soc.
-  355 (2003), 4807–4823, axioms (P3)–(P4). [DOI](https://doi.org/10.1090/S0002-9947-03-03042-3)
 - R. Gordon and E. L. Green, *Graded Artin algebras*, J. Algebra 76 (1982), 111–137.
 - C. Năstăsescu and F. Van Oystaeyen, *Methods of graded rings*, Lecture Notes in Math. 1836,
   Springer (2004).
