@@ -1176,6 +1176,14 @@ the cyclotomic quotient), and its Conventions on infinite vertex sets, for §4.1
 canonical basis of `𝐟` is KacMoodyPartII's global basis, in every symmetric type), for §3.4. GeometricKLRAlgebras
 does not consume this roadmap.
 
+### Existing formalizations
+
+The `BrundanKleshchev` library of [KleshchevMartinLean](https://github.com/bwebste/KleshchevMartinLean),
+built on Ellis's categorification-lean and lie-lean, proves the level-one case `Λ = Λ_0` of §1.3
+for every `e ≥ 2`: `⊕_(ht α = n) R^(Λ_0)_α` is isomorphic to `k𝔖_n` when `char k = e` and to the
+Hecke algebra at a primitive `e`-th root of unity (`BrundanKleshchev.brundanKleshchev_symmetricGroup`,
+`BrundanKleshchev.brundanKleshchev_hecke`).
+
 ## References
 
 - J. Brundan and A. Kleshchev, *Blocks of cyclotomic Hecke algebras and Khovanov–Lauda algebras*,
