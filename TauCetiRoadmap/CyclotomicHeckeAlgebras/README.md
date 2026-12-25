@@ -245,7 +245,7 @@ TypeAHeckeAlgebras §1.1 (the basis); Mathlib `Polynomial.Monic`, `Polynomial.ae
 `T₁ + 1` and by `q⁻¹` on `T₁ − q`. `ℓ = 2`, `n = 1`: `H^f_1 = k[X₁]/(f)` has rank `2`; `ℓ = 2`, `n = 2`:
 rank `2² · 2! = 8`, with basis `X₁^(a₁) X₂^(a₂) T_w`, `a_r ∈ {0, 1}`.
 
-### 0.4 Cellular bases, Specht modules and the eigenvalue lemma
+### 0.4 Cellular bases and Specht modules
 
 Build the combinatorics, over a fixed level `ℓ`:
 
@@ -280,33 +280,6 @@ Build the combinatorics, over a fixed level `ℓ`:
   indexed by standard tableaux ordered by dominance of tableaux, `X_r` (resp. `x_r`) acts
   triangularly with diagonal entries `res_𝔱(r)`: the family `X_r` is a Jucys–Murphy family for the
   cellular basis in the sense of `TauCeti.CellularBasis.IsJucysMurphyFamily`.
-- **The eigenvalue lemma** (`CyclotomicHeckeAlgebra.isNilpotent_aeval_prod`,
-  `DegenerateCyclotomicHeckeAlgebra.isNilpotent_aeval_prod`). Over a field, every eigenvalue of `X_r`
-  on a finite-dimensional `H^f_n`-module is a residue `q^(b−a) Q_m` (resp. `Q_m + b − a`) of a node
-  of an `ℓ`-multipartition of `n` with `|b − a| < n`; hence, if a finite set `J` contains `q^m Q` (resp.
-  `Q + m`) for every root `Q` of `f` and every `|m| < n`, then `∏_(j∈J) (X_r − j)` is nilpotent in
-  `H^f_n`. Proof: every simple module is a quotient of a cell module (TemperleyLieb §5.1 and Tau
-  Ceti's `TauCeti.CellularBasis` simple-module theory), on which `X_r` is triangular with the
-  displayed diagonal; apply this to the composition factors of the regular module. In the
-  non-degenerate case a root `0` of `f` is first discarded: `X₁` is a unit, so `f = Xᵃ g` gives
-  `H^f_n = H^g_n`. In BK's setting
-  (`Q_m = q^(k_m)`, resp. `Q_m = k_m`) every eigenvalue lies in `q^I`, resp. in `I` (Brundan–Kleshchev
-  §§3.1, 4.1, citing Grojnowski; this is the special case).
-  **Alternative proof, without the cellular basis.** `H^f_n` is finite-dimensional by the spanning
-  half of §0.3, and nilpotence may be checked over an algebraic closure of the field. There, prove
-  by induction on `r` that every eigenvalue of `X_r` on a finite-dimensional `H^f_n`-module is
-  `q^m Q` with `f(Q) = 0` and `|m| < r`. For `r = 1` this is `f(X₁) = 0`. For the step, let `b` be
-  an eigenvalue of `X_(r+1)`, choose a common eigenvector `w` of the commuting `X_r` and `X_(r+1)`
-  with eigenvalues `a` and `b`, and put `Θ_r = (1 − X_(r+1)X_r⁻¹)T_r + (q − 1)X_(r+1)X_r⁻¹`. Then
-  `Θ_r X_(r+1) = X_r Θ_r` and `Θ_r² = (1 − qX_(r+1)X_r⁻¹)(1 − qX_r X_(r+1)⁻¹)` (Brundan–Kleshchev
-  (4.10)–(4.12)). If `Θ_r w ≠ 0`, it is an eigenvector of `X_r` with eigenvalue `b`; if
-  `Θ_r w = 0`, then `Θ_r² w = 0` gives `b = q^(±1) a`. In the degenerate case use
-  `θ_r = s_r(x_r − x_(r+1)) + 1`, with `θ_r x_(r+1) = x_r θ_r` and `θ_r² = 1 − (x_r − x_(r+1))²`
-  (Brundan–Kleshchev (3.10)–(3.12)), so that `b = a ± 1` when `θ_r w = 0`. The scalar `q^m Q`
-  (resp. `Q + m`) with `|m| < n` is the residue of a node in the first row or column of a
-  component. The argument divides only by the units `X_r`, never by a difference of
-  eigenvalues. Applied to the regular module, which is finite-dimensional by §0.3, it gives the
-  nilpotence assertion.
 - The content corollary (as reviewed in DM §2): symmetric polynomials in the `X_r` act on `S(λ)` by
   the scalar obtained by substituting the residues of the nodes of `λ`.
 
@@ -316,8 +289,7 @@ Build the combinatorics, over a fixed level `ℓ`:
 
 **Checks.** `ℓ = 2`, `n = 1`: the two cells `((1), ∅)` and `(∅, (1))` give the one-dimensional
 modules with `X₁ = Q₁`, resp. `Q₂`. `ℓ = 1`, `Q₁ = 1`, `n = 2`: the residues of `(2)` are `1, q` and of
-`(1,1)` are `1, q⁻¹`, matching the eigenvalues of `X₂` in §0.3. The eigenvalue lemma needs
-`|m| < n` and not less: for `ℓ = 1`, `n = 3`, `X₃` has eigenvalue `q²` on the trivial module.
+`(1,1)` are `1, q⁻¹`, matching the eigenvalues of `X₂` in §0.3.
 
 ### 0.5 The cyclotomic tower
 Let `f ∈ k[X]` be monic of degree `ℓ`, with `f(0)` a unit in the non-degenerate case, over a
@@ -365,6 +337,47 @@ holds trivially except the injectivity of `ι_0`, which needs `ℓ ≥ 1`. Prove
 **Checks.** For `ℓ = 1`, `f = X − c` and `n = 1`, `H^f_2` has right `H^f_1`-basis `T₁, 1`, and
 `X₂ = c + c(1 − q⁻¹)T₁`, whose difference from `c` lies in the summand `H^f_1 T₁ H^f_1`. For `ℓ = 2`
 the ranks in the case `n = 1` are `4 + 2 · 2 = 8`, that of `H^f_2`.
+
+### 0.6 The eigenvalue lemma
+
+**The eigenvalue lemma** (`CyclotomicHeckeAlgebra.isNilpotent_aeval_prod`,
+`DegenerateCyclotomicHeckeAlgebra.isNilpotent_aeval_prod`). Over a field, for `f` monic, every
+eigenvalue of `X_r` (resp. `x_r`) on a finite-dimensional `H^f_n`-module, in an algebraic closure,
+is `q^m Q` (resp. `Q + m`) for a root `Q` of `f` and an integer `m` with `|m| < n`; hence, if a
+finite set `J` contains `q^m Q` (resp. `Q + m`) for every root `Q` of `f` and every `|m| < n`, then
+`∏_(j∈J) (X_r − j)` is nilpotent in `H^f_n`. When `f = ∏_m (X − Q_m)` splits, these scalars are the
+residues `q^(b−a) Q_m` (resp. `Q_m + b − a`) of the nodes of the `ℓ`-multipartitions of `n` in the
+sense of §0.4: every such node has `|b − a| < n`, and `q^m Q_c` (resp. `Q_c + m`) with `|m| < n` is
+the residue of a node in the first row or column of component `c`. In BK's setting
+(`Q_m = q^(k_m)`, resp. `Q_m = k_m`) every eigenvalue lies in `q^I`, resp. in `I` (Brundan–Kleshchev
+§§3.1, 4.1, citing Grojnowski; this is the special case).
+
+**Proof.** In the non-degenerate case a root `0` of `f` is first discarded: `X₁` is a unit, so
+`f = Xᵃ g` gives `H^f_n = H^g_n`. Then `H^f_n` is finite-dimensional by the spanning half of §0.3,
+and nilpotence may be checked over an algebraic closure of the field (base change, §0.3). There,
+prove by induction on `r` that every eigenvalue of `X_r` on a finite-dimensional `H^f_n`-module is
+`q^m Q` with `f(Q) = 0` and `|m| < r`. For `r = 1` this is `f(X₁) = 0`. For the step, let `b` be
+an eigenvalue of `X_(r+1)`, choose a common eigenvector `w` of the commuting `X_r` and `X_(r+1)`
+with eigenvalues `a` and `b`, and put `Θ_r = (1 − X_(r+1)X_r⁻¹)T_r + (q − 1)X_(r+1)X_r⁻¹`. Then
+`Θ_r X_(r+1) = X_r Θ_r` and `Θ_r² = (1 − qX_(r+1)X_r⁻¹)(1 − qX_r X_(r+1)⁻¹)` (Brundan–Kleshchev
+(4.10)–(4.12)). If `Θ_r w ≠ 0`, it is an eigenvector of `X_r` with eigenvalue `b`; if
+`Θ_r w = 0`, then `Θ_r² w = 0` gives `b = q^(±1) a`. In the degenerate case use
+`θ_r = s_r(x_r − x_(r+1)) + 1`, with `θ_r x_(r+1) = x_r θ_r` and `θ_r² = 1 − (x_r − x_(r+1))²`
+(Brundan–Kleshchev (3.10)–(3.12)), so that `b = a ± 1` when `θ_r w = 0`. The argument divides
+only by the units `X_r`, never by a difference of eigenvalues. Applied to the regular module, which
+is finite-dimensional by §0.3, it gives the nilpotence assertion.
+
+*Needs:* §§0.1–0.3; Mathlib `IsNilpotent`, `AlgebraicClosure`.
+
+A second proof goes through the cellular basis of §0.4: over a splitting field, every simple module
+is a quotient of a cell module (TemperleyLieb §5.1 and Tau Ceti's `TauCeti.CellularBasis`
+simple-module theory), on which `X_r` is triangular with diagonal entries the residues `res_𝔱(r)`;
+apply this to the composition factors of the regular module, after discarding a root `0` of `f` as
+above.
+
+**Checks.** The lemma needs `|m| < n` and not less: for `ℓ = 1`, `f = X − 1`, `n = 3`, `X₃` has
+eigenvalue `q²` on the trivial module (`T_r ↦ q`). For `f = X − 1` and `n = 2` the eigenvalues
+`q` and `q⁻¹` of `X₂` (§0.3) are `q^(±1)` times the eigenvalue `1` of `X₁`, as in the induction step.
 
 ## Layer 1: the Brundan–Kleshchev isomorphism (CH1)
 
@@ -434,7 +447,7 @@ then evaluate it at the nilpotent `y_r ∈ H^f_n`. After evaluation, `(y_a − y
 and cannot be cancelled. For `i_r = i_(r+1)`, prove `ψ_r² e(𝐢) = 0` without the idempotent
 `(T_r + 1)/(1 + q)` (resp. `(s_r + 1)/2`), which does not exist for `e = 2`.
 
-*Needs:* §0.3, §0.4 (eigenvalue lemma); Mathlib `IsNilpotent`, `IsIdempotentElem`.
+*Needs:* §0.3, §0.6; Mathlib `IsNilpotent`, `IsIdempotentElem`.
 
 **Checks.** `ℓ = 1`, `f = X − 1`, `n = 2`, `q` of infinite order, `J = {1, q, q⁻¹}`: `e(1, q)` projects to
 `T₁ + 1`, `e(1, q⁻¹)` to `T₁ − q`, and `e(1, 1) = 0`.
@@ -497,15 +510,15 @@ let `J` be finite (in `Fˣ`, with `q ≠ 1`, in the non-degenerate case), `Λ : 
 `R^Λ_n(J_q) ≅ H^f_n` (resp. `R^Λ_n(J_1) ≅ H^f_n`), with `e(𝐢) ↦ e(𝐢)` of §1.2 and
 `y_r e(𝐢) ↦ (i_r⁻¹ X_r − 1) e(𝐢)` (resp. `(x_r − i_r) e(𝐢)`). Rouquier deduces this from the
 equivalence between nilpotent `H_n(Γ)`-modules and `H_n`-modules supported on `Γⁿ`
-(Theorems 3.16 and 3.19); the cyclotomic relation on the KLR side is `y₁^(Λ_(i₁)) e(𝐢) = 0`. By the
-eigenvalue lemma of §0.4, the hypothesis holds whenever `J` contains `q^m j` (resp. `j + m`) for
-every `j` with `Λ_j ≠ 0` and every `|m| < n`. For `J` a finite subset of `q^I` (resp. of `I`) that
+(Theorems 3.16 and 3.19, proved in completed form in §1.8); the cyclotomic relation on the KLR side
+is `y₁^(Λ_(i₁)) e(𝐢) = 0`. By the eigenvalue lemma of §0.6, the hypothesis holds whenever `J`
+contains `q^m j` (resp. `j + m`) for every `j` with `Λ_j ≠ 0` and every `|m| < n`. For `J` a finite subset of `q^I` (resp. of `I`) that
 satisfies the hypothesis, this section and §1.3 give two isomorphisms, normalizing `y_r` as
 `q^(−i_r) X_r − 1` (Rouquier) and as `1 − q^(−i_r) X_r` (Brundan–Kleshchev); record both. Layers 2–4
 use Brundan–Kleshchev's, as GDN, BKW and HM do. For `J` meeting several `q`-orbits (resp. `ℤ`-orbits)
 only this section applies, and its proof is Rouquier's.
 
-*Needs:* §§1.1–1.3; Tau Ceti `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra`,
+*Needs:* §0.6, §§1.1–1.3, 1.8; Tau Ceti `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra`,
 `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.mkAlgHom`, `TauCeti.KLR.QuiverHeckeAlgebra.e`,
 `TauCeti.KLR.QuiverHeckeAlgebra.y`.
 
@@ -579,7 +592,8 @@ categories).
 ### 1.8 The completed affine isomorphism
 Let `F` be a field and `J` a finite set of scalars as in §1.1, in `Fˣ` with `q ≠ 1` in the
 non-degenerate case. No condition of closure under `j ↦ qj` or `j ↦ j + 1` is imposed on `J`. This
-section compares the affine algebras themselves, before any cyclotomic quotient.
+section compares the affine algebras themselves, before any cyclotomic quotient; §1.10 passes to
+the quotients.
 
 - **The Hecke side.** Let `P = F[X₁^(±1), …, Xₙ^(±1)]` (resp. `F[x₁, …, xₙ]`), let `Z = P^(S_n)`,
   central in the affine algebra `H_n` of §§0.1–0.2, and let `𝔪_J ⊂ Z` be the ideal of the elements
@@ -600,7 +614,13 @@ section compares the affine algebras themselves, before any cyclotomic quotient.
   `γ_b(e(𝐢)) = e(𝐢)`, `γ_b(X_r e(𝐢)) = i_r b(y_r) e(𝐢)`,
   `γ_b(Φ_r e(𝐢)) = A_r^𝐢(y_r, y_(r+1)) ψ_r e(𝐢)`.
 
-  Here `Φ_r` is the intertwiner of §1.2 and `A_r^𝐢` is an invertible power series. It multiplies
+  Here `Φ_r` is the intertwiner of Brundan–Kleshchev §4.2, defined in `Ĥ_n(J)` itself:
+  `Φ_r = T_r + Σ_(𝐢: i_r ≠ i_(r+1)) (1 − q)(1 − X_r X_(r+1)⁻¹)⁻¹ e(𝐢) + Σ_(𝐢: i_r = i_(r+1)) e(𝐢)`,
+  and in the degenerate case `φ_r = s_r + Σ_(𝐢: i_r ≠ i_(r+1)) (x_r − x_(r+1))⁻¹ e(𝐢) +
+  Σ_(𝐢: i_r = i_(r+1)) e(𝐢)` (§3.2 there). The inverses exist in `P̂`, as
+  `1 − X_r X_(r+1)⁻¹ = (X_(r+1) − X_r) X_(r+1)⁻¹` and, on `e(𝐢)` with `i_r ≠ i_(r+1)`,
+  `X_(r+1) − X_r` (resp. `x_r − x_(r+1)`) is a nonzero scalar plus an element of the maximal ideal
+  of `F[[X₁ − i₁, …, Xₙ − iₙ]]`. `A_r^𝐢` is an invertible power series. It multiplies
   on the left: as `ψ_r e(𝐢) = e(s_r𝐢) ψ_r`, it is evaluated on the target block `e(s_r𝐢)`, where
   `X_r` and `X_(r+1)` take the values `j b(y_r)` and `i b(y_(r+1))`. For `𝐢` with
   `(i_r, i_(r+1)) = (i, j)` put `N = (j b(y_r) − qi b(y_(r+1)))/(i b(y_(r+1)) − j b(y_r))`, and let
@@ -627,31 +647,20 @@ section compares the affine algebras themselves, before any cyclotomic quotient.
   the first pair of formulas to `A_r^𝐢` times the second. Each `A_r^𝐢` is a unit because
   `b(u) − b(v)` is a unit times `u − v` and because `q ≠ 1`. So the two images in the endomorphisms
   of this space coincide.
-- **Normalizations.** `b(y) = 1 + y` is the coordinate `i⁻¹X − 1` of §1.4. The coordinate `1 − i⁻¹X`
-  of §1.3 is obtained from it by the automorphism of `R̂_n(Γ_J)` with `y_r ↦ −y_r` and
-  `ψ_r e(𝐢) ↦ −ψ_r e(𝐢)` when `i_r = i_(r+1)`, or when `i_r → i_(r+1)` is the only arrow between the
-  two vertices, every other `ψ_r e(𝐢)` being fixed. This is the rescaling of KLRAlgebras §1.3 with
-  all `μᵢ = −1`.
-- **Cyclotomic quotients without the spectral hypothesis.** Let `Λ : J → ℕ` and
-  `f = g ∏_(j∈J) (X − j)^(Λ_j)` with `g` monic and nonzero at every `j ∈ J`. The ideal of `Ĥ_n(J)`
-  generated by `f(X₁)` corresponds to the one generated by the `y₁^(Λ_(i₁)) e(𝐢)`, because
-  `f(X₁)e(𝐢)` is a unit times `y₁^(Λ_(i₁)) e(𝐢)`. With `1_J = Σ_(𝐢∈Jⁿ) e(𝐢)`, a central idempotent
-  of `H^f_n`, this gives
+- **Normalizations.** `b(y) = 1 + y` is Rouquier's coordinate `i⁻¹X − 1`, which §1.4 uses.
+  Brundan–Kleshchev's coordinate `1 − i⁻¹X`, which §1.3 uses, is obtained from it by the
+  automorphism of `R̂_n(Γ_J)` with `y_r ↦ −y_r` and `ψ_r e(𝐢) ↦ −ψ_r e(𝐢)` when `i_r = i_(r+1)`, or
+  when `i_r → i_(r+1)` is the only arrow between the two vertices, every other `ψ_r e(𝐢)` being
+  fixed. This is the rescaling of KLRAlgebras §1.3 with all `μᵢ = −1`.
 
-  `1_J H^f_n ≅ R^Λ_n(Γ_J)`.
-
-  The hypothesis of §1.4 is exactly `1_J = 1`, and then for `b = 1 + y` this is the isomorphism of
-  §1.4.
-
-*Needs:* §§0.1–0.3, 1.1–1.4; KLRAlgebras §1.3, Layer 2, §6.2; Mathlib `AdicCompletion`,
-`PowerSeries`, `MvPowerSeries`, `Module.Flat`.
+*Needs:* §§0.1–0.2, 1.1; KLRAlgebras §1.3, Layer 2; Mathlib `AdicCompletion`, `PowerSeries`,
+`MvPowerSeries`, `Module.Flat`.
 
 **Checks.** For `n = 1` both sides are `∏_(j∈J) F[[y]]`. For `n = 2`, `b = 1 + y` and `𝐢 = (1, q)`
 with `q² ≠ 1`, squaring the displayed action of `Φ₁` gives
 `(X₁ − qX₂)(X₂ − qX₁)/((X₂ − X₁)(X₁ − X₂)) e(1, q)`, whose second factor is `q(y₂ − y₁)`, a unit
 times `Q_(1,q)(y₁, y₂) = y₂ − y₁`. For `J = {1}`, `n = 2`, `q² ≠ 1`, the completion is that of the
-nilHecke algebra on two strands. With `f = X − 1` one has `1_J = 0` in `H^f_2`, matching `R^Λ_2 = 0`
-in the Check of §1.4.
+nilHecke algebra on two strands.
 
 ### 1.9 Compatibility with the tower
 
@@ -673,12 +682,6 @@ in the Check of §1.4.
   a larger finite set, with `Λ` extended by zero, changes neither side, so the isomorphisms for all
   `n` assemble over the union of the full orbits meeting the roots of `f`, in the algebras `R^Λ(ν)`
   of finite support.
-- **Arbitrary finite `J`.** Prove the same without the hypothesis of §1.4, for the isomorphisms
-  `1_J H^f_n ≅ R^Λ_n(Γ_J)` of §1.8.
-  - `1_J` is central, so `x ↦ 1_J ι_n(x)` is a unital algebra map `1_J H^f_n → 1_J H^f_(n+1)`.
-  - It is the cyclotomic quotient of the affine map above, so it corresponds to strand-adjoining.
-  - The functors below make sense on the `1_J` parts.
-  - The case `1_J = 1` is the statement above.
 - **`j`-induction and `j`-restriction.** Put `e(n; j) = Σ_(𝐢∈Jⁿ) e(𝐢, j) ∈ H^f_(n+1)`, the projector
   onto the generalized `j`-eigenspace of `X_(n+1)`. It commutes with `H^f_n`, and `Σ_j e(n; j) = 1`.
   Hence `Ind_n = ⊕_j F_j` and `Res_n = ⊕_j E_j`, with `F_j = H^f_(n+1) e(n; j) ⊗_(H^f_n) −` and
@@ -689,12 +692,42 @@ in the Check of §1.4.
   `x_(n+1) − j` corresponds to `y_(n+1)`. Further, `Φ_(n+1)` on `Ind_(n+1) Ind_n` corresponds to
   `ψ_(n+1)` multiplied by the units of §1.8. The adjunctions `(F_j, E_j)` are the summands of that of §0.5.
 
-*Needs:* §§0.5, 1.3–1.4, 1.8; KLRAlgebras Layer 3, §6.2; Tau Ceti `TauCeti.BalancedTensorProduct`.
+*Needs:* §§0.5–0.6, 1.3–1.4, 1.8; KLRAlgebras Layer 3, §6.2; Tau Ceti `TauCeti.BalancedTensorProduct`.
 
 **Checks.** For `ℓ = 1`, `f = X − 1`, `q` of infinite order and `n = 1`, `ι₁` sends `e(1)` to
 `e(1, q) + e(1, q⁻¹)`, and `Ind_1` of the trivial module is the sum of the two one-dimensional
 modules of §1.2, in the images of `F_q` and `F_(q⁻¹)`. For `n = 0`, `F_j F ≅ F[y]/(y^(Λ_j))`, and
 the sum over `j` has dimension `ℓ`.
+
+### 1.10 Cyclotomic quotients without the spectral hypothesis
+
+Let `F`, `J`, `Γ_J`, `b` and `γ_b` be as in §1.8, let `Λ : J → ℕ`, and let
+`f = g ∏_(j∈J) (X − j)^(Λ_j)` with `g` monic and nonzero at every `j ∈ J`. Nothing is assumed about
+the eigenvalues of the `X_r` on `H^f_n`.
+
+- **The isomorphism.** The ideal of `Ĥ_n(J)` generated by `f(X₁)` corresponds under `γ_b` to the
+  one generated by the `y₁^(Λ_(i₁)) e(𝐢)`, because `f(X₁)e(𝐢)` is a unit times `y₁^(Λ_(i₁)) e(𝐢)`.
+  As `H^f_n` (§0.3) and `R^Λ_n(Γ_J)` (KLRAlgebras §6.2) are finite-dimensional, the two quotients
+  are uncompleted: `Ĥ_n(J)/⟨f(X₁)⟩ = Ẑ ⊗_Z H^f_n` is the summand `1_J H^f_n` of `H^f_n`, with
+  `1_J = Σ_(𝐢∈Jⁿ) e(𝐢)` a central idempotent of `H^f_n`, and the other quotient is `R^Λ_n(Γ_J)`.
+  This gives
+
+  `1_J H^f_n ≅ R^Λ_n(Γ_J)`.
+
+  The hypothesis of §1.4 is exactly `1_J = 1`, and then for `b = 1 + y` this is the isomorphism of
+  §1.4.
+- **Compatibility with the tower.** The statements of §1.9 hold without the hypothesis of §1.4, for
+  these isomorphisms.
+  - `1_J` is central, so `x ↦ 1_J ι_n(x)` is a unital algebra map `1_J H^f_n → 1_J H^f_(n+1)`.
+  - It is the cyclotomic quotient of the affine map of §1.9, so it corresponds to strand-adjoining.
+  - The functors `E_j`, `F_j` of §1.9 make sense on the `1_J` parts.
+  - The case `1_J = 1` is §1.9.
+
+*Needs:* §0.3, §§1.4, 1.8–1.9; KLRAlgebras §6.2.
+
+**Checks.** For `J = {1}`, `Λ₁ = 1`, `f = X − 1`, `n = 2` and `q² ≠ 1`, `1_J = e(1, 1) = 0` in
+`H^f_2`, since the eigenvalues of `X₂` are `q` and `q⁻¹`; this matches `R^Λ_2 = 0` in the Check of
+§1.4.
 
 ## Layer 2: graded cellular structure and graded Specht modules (CH2)
 

@@ -31,7 +31,9 @@ HeisenbergKacMoodyCategorification uses the bubble series, the crystal and the u
 property of the quotient. TensorProductAlgebrasAndKnotHomology uses the mixed categorifications.
 
 Layer 0 develops the two kinds of abelian categories. Layer 1 constructs the action on
-Grothendieck groups and the bubble series. Layer 2 proves the structure theorems for simples.
+Grothendieck groups and the bubble series. Layer 2 proves the structure theorems for simples,
+and computes the crystal by the tensor product rule when the category has a compatible highest
+weight structure.
 Layer 3 treats changes of weight data and presents the universal and mixed categories.
 Layer 4 unfurls the action and uses it to prove the tricolore basis and tensor product theorems.
 
@@ -282,6 +284,47 @@ degree for an ungraded action. Prove the corresponding identification for `F_i^(
 
 **Check.** For `ε_i(L) = 2`, the dot on `E_i L` corresponds to a degree-two generator
 of the cohomology `k[x]/(x²)` of the complex projective line.
+
+### 2.4 Highest-weight categorifications and the tensor product rule
+
+Let `R` be a locally finite abelian category that is a lower finite highest weight category
+(Brundan–Stroppel, Definition 3.50): every finite lower set of its weight poset cuts out a Serre
+subcategory that is a finite highest weight category. Fix one colour `i` and its
+`sl₂`-categorification `E = E_i`, `F = F_i`. Define a **highest weight
+`sl₂`-categorification** as Losev does (*Highest weight `sl₂`-categorifications I: crystals*,
+§4.1). The data are a function `c` from weights to `ℤ`, a partition of the weights into classes
+`Λ_a`, bijections `σ_a : {+,−}^(n_a) → Λ_a` and functions `d_a` from `{1,…,n_a}` to `ℤ`. The
+axioms are:
+- **(HWC0)** `E` and `F` preserve the objects with standard filtrations;
+- **(HWC1)** `λ < μ` implies `c(λ) > c(μ)`;
+- **(HWC2)** in the Grothendieck group, `[EΔ(σ_a(t))]` is the sum of `[Δ(σ_a(t′))]` over the
+  `t′` obtained from `t` by changing one `+` to `−`, and dually for `F`;
+- **(HWC3)** changing entry `j` from `+` to `−` raises `c` by `d_a(j)`, and the reverse lowers it
+  by `d_a(j)`;
+- **(HWC4)** `d_a(1) < ⋯ < d_a(n_a)`.
+
+Prove Losev's Theorem 5.1: each `{L(λ) : λ ∈ Λ_a}` is a subcrystal of the crystal of §2.1, and
+`t ↦ L(σ_a(t))` is an isomorphism from the crystal on `{+,−}^(n_a)` given by the following rule.
+Reading left to right, cancel each `−` with the nearest uncancelled `+` to its right, ignoring
+entries already cancelled. Then `ε` and `φ` count the surviving `+` and `−`. `ẽ` changes the
+rightmost surviving `+` to `−`, and `f̃` changes the leftmost surviving `−` to `+`. Losev assumes
+an artinian highest weight category. His proof uses only:
+- the rank-one theory of §2.1;
+- standard filtrations of `EΔ` and `FΔ`, ordered by the weight order;
+- vanishing of `Extⁿ(Δ(λ), L)` for suitable `L`;
+- the long exact sequences and the biadjunction of `E` and `F` on `Ext`.
+
+Compute every `Ext` group in a finite lower-set truncation containing the objects involved.
+Truncation does not change it (Brundan–Stroppel Theorem 3.59(5)), and it is computed in
+`Ind(R)` for `R` itself.
+
+*Needs:* §2.1; StratifiedAlgebras §§S2.2–S2.3 (finite highest weight categories and their `Ext`
+orthogonality).
+
+**Check.** For `n_a = 2` the word `−+` cancels, so `ε = φ = 0`. The word `+−` has
+`ε = φ = 1`, with `ẽ(+−) = −−` and `f̃(+−) = ++`. The word `++` has `ε = 2`, with
+`ẽ(++) = +−`. So the crystal is a string of length three and an isolated point, as for the tensor
+square of the two-dimensional `sl₂`-module.
 
 ## Layer 3: generalized cyclotomic quotients and change of weight data (AKM3)
 
@@ -658,7 +701,9 @@ Proposition 3.2 and Theorem 6.1), and knot invariants.
 
 The finiteness conditions, coalgebra model and locally unital models of §0.1 are stated only as far
 as the actions need them. Highest-weight and stratified structures on these categories, their
-standard and tilting objects and Ringel duality lie outside this roadmap.
+standard and tilting objects and Ringel duality lie outside this roadmap. Section 2.4 uses only
+the definition of a lower finite highest weight category and the `Ext` orthogonality of standard
+objects, to compute crystals by Losev's tensor product rule.
 
 ## Exact supplier contracts
 
@@ -721,11 +766,13 @@ Section 1.2 supplies the Chevalley coproduct used in the graded tensor product.
 - J. Brundan and N. Davidson, *Categorical actions and crystals*, Contemp. Math. 683 (2017), 105–147.
   [DOI](https://doi.org/10.1090/conm/683/13724), [arXiv:1603.08938v2](https://arxiv.org/abs/1603.08938v2) for numbering
 - J. Brundan and C. Stroppel, *Semi-infinite highest weight categories*, Mem. Amer. Math. Soc. 293
-  (2024), [arXiv:1808.08022](https://arxiv.org/abs/1808.08022), §2.
+  (2024), [arXiv:1808.08022](https://arxiv.org/abs/1808.08022), §2, Definition 3.50 and Theorem 3.59.
 - A. Berenstein and D. Kazhdan, *Geometric and unipotent crystals II*, Contemp. Math. 433 (2007),
   13–88. [arXiv:math/0601391v4](https://arxiv.org/abs/math/0601391v4) for numbering
 - B. Webster, *Canonical bases and higher representation theory*, Compos. Math. 151 (2015), 121–166,
   using the proof reference for Proposition 4.5 in [arXiv:1209.0051v5](https://arxiv.org/abs/1209.0051v5).
+- I. Losev, *Highest weight `sl₂`-categorifications I: crystals*, Math. Z. 274 (2013), 1231–1247,
+  [arXiv:1201.4493v2](https://arxiv.org/abs/1201.4493v2), §4.1 and Theorem 5.1.
 - I. Losev and B. Webster, *On uniqueness of tensor products of irreducible categorifications*,
   Selecta Math. 21 (2015), 345–377. [Journal article](https://doi.org/10.1007/s00029-014-0172-8) · [Revised crystal conventions, arXiv:1303.1336v3](https://arxiv.org/abs/1303.1336v3)
 - B. Webster, *Unfurling Khovanov–Lauda–Rouquier algebras*,

@@ -7121,6 +7121,52 @@ distributions; 10A–10C; Tau Ceti's binary forms and matrix-monoid extension cr
   is polynomial exactly when `λ≥0`; for `n=0`, `k[End(0)]=k=k[GL₀]` and every rational module is
   polynomial.
 
+#### 10E. Frobenius kernels, Frobenius twists and Steinberg's tensor product theorem
+
+Let `G` be a split connected reductive group over a field `k` of characteristic `p>0` whose
+derived group is simply connected, with the pinned `𝔽_p`-form of §9C, split maximal torus `T`,
+positive Borel `B⁺` and simple modules `L(λ)`, `λ∈X⁺`, of 10B. For `r≥1` let `F^r : G→G` be the
+`r`-th Frobenius endomorphism of the pinned form and `G_r=ker F^r`, an infinitesimal normal
+subgroup scheme with the distribution algebra `Dist(G_r)` of §9C. Prove that rational
+`G_r`-modules are the same as `Dist(G_r)`-modules (Jantzen 2003, Part I, §§8–9). Put
+`X_r(T)={λ∈X : 0≤⟨λ,α^∨⟩<p^r for every simple root α}`, the `p^r`-restricted weights. Since the
+derived group is simply connected, the fundamental weights of the derived group lift to `X`, so every
+`λ∈X⁺` is `λ⁰+p^rμ` with `λ⁰∈X_r(T)` and `μ∈X⁺`. The decomposition is unique up to moving a
+character of `G/[G,G]` from `p^rμ` to `λ⁰`.
+
+- **Frobenius twists.** For a rational `G`-module `M` let `M^[r]` be `M` with `G` acting through
+  `F^r`. Its weights are `p^r` times those of `M`, and `G_r` acts on it trivially. Prove that
+  `M↦M^[r]` is an equivalence from rational `G`-modules onto the rational `G`-modules on which
+  `G_r` acts trivially, with inverse the `r`-fold contraction of 10A.1 (Jantzen 2003, Part I,
+  §9). In particular `L(μ)^[r]` is simple with highest weight `p^rμ`.
+- **Restricted simple modules (Curtis).** For `λ∈X_r(T)` prove that `L(λ)` stays simple on
+  restriction to `G_r` and that `End_(G_r)(L(λ))=k` (Jantzen 2003, Part II, 3.15). Work over an
+  algebraic closure first, and descend by the absolute simplicity of `L(λ)` in 10B.
+- **Steinberg's tensor product theorem.** For `λ⁰∈X_r(T)` and `μ∈X⁺` prove
+  `L(λ⁰+p^rμ) ≅ L(λ⁰)⊗L(μ)^[r]` (Jantzen 2003, Part II, 3.16–3.17). The right side has the
+  highest weight `λ⁰+p^rμ` with a one-dimensional weight space, so it suffices to prove it simple.
+  As a `G_r`-module it is `L(λ⁰)^(⊕ dim L(μ))`. For a nonzero `G`-submodule `N`, the space
+  `Hom_(G_r)(L(λ⁰),N)` is a `G`-module on which `G_r` acts trivially, because `G_r` is normal.
+  Evaluation `L(λ⁰)⊗Hom_(G_r)(L(λ⁰),N)→N` is an isomorphism, because `N` is `L(λ⁰)`-isotypic over
+  `G_r` and `End_(G_r)(L(λ⁰))=k`. The space `Hom_(G_r)(L(λ⁰),N)` is a nonzero submodule of
+  `Hom_(G_r)(L(λ⁰),L(λ⁰)⊗L(μ)^[r]) ≅ L(μ)^[r]`, which is simple, so `N` is everything. Iterating
+  with `r=1` gives `L(λ) ≅ ⊗_j L(λ^j)^[j]` for `λ=Σ_j p^jλ^j` with `λ^j∈X_1(T)`.
+- **Restriction to `G_r`.** Deduce that the restriction of `L(λ⁰+p^rμ)` to `G_r` is the direct
+  sum of `dim L(μ)` copies of the simple module `L(λ⁰)`. So it is completely reducible, and
+  simple exactly when `L(μ)` is one-dimensional, that is when `⟨μ,α^∨⟩=0` for every simple root
+  `α`.
+
+*Needs:* Layer 1's rational modules; §9C's Frobenius map and Frobenius-kernel distributions;
+§10A's weights and §10A.1's contraction; §10B's simple modules and their absolute simplicity.
+
+**Checks.**
+- `SL₂` at `p=2`, `r=1`: `X_1(T)={0,1}`. `L(2) ≅ L(1)^[1]` has weights `±2` and dimension `2`,
+  and its restriction to `G_1` is two copies of the trivial module. `L(3) ≅ L(1)⊗L(1)^[1]` has
+  dimension `4`, which agrees with the digit formula `(1+1)(1+1)` of 10C. Its restriction to
+  `G_1` is two copies of `L(1)`.
+- `GL_n` with `r≥1`: `det^(p^r) = (det)^[r]` is a one-dimensional module on which `G_r` acts
+  trivially. Here `λ⁰=0` and `μ=(1,…,1)`, so the restriction is simple although `μ≠0`.
+
 ### Examples
 
 **Checks.**

@@ -157,7 +157,7 @@ TwoKacMoodyAlgebras.
   including for the cyclotomic quotient `H^f_n(Z)`. For split `f` over a field use the
   supplier's bound on dot spectra.
 
-*Needs:* §0.1; MonoidalSupercategories Layers 0, 6; CyclotomicHeckeAlgebras §§0.1–0.5;
+*Needs:* §0.1; MonoidalSupercategories Layers 0, 6; CyclotomicHeckeAlgebras §§0.1–0.3, 0.5–0.6;
 Mathlib faithfully flat base change.
 
 **Check.** For `A=k[ε]/(ε²)` with `ε` even and `tr(1)=0, tr(ε)=1`, the rank-two dot slide is
@@ -737,7 +737,7 @@ monoidal structures and the split Grothendieck ring.
 ### From CyclotomicHeckeAlgebras
 
 §§0.1–0.3 supply the affine and cyclotomic presentations, their ordered bases over coefficient
-rings and base change. §0.4 supplies the spectral bound by shifts of the cyclotomic roots over a
+rings and base change. §0.6 supplies the spectral bound by shifts of the cyclotomic roots over a
 splitting field. §0.5 supplies the strand-adjoining maps, the induction and restriction bimodules
 and the cyclotomic Mackey decomposition.
 

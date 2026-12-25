@@ -20,7 +20,8 @@ central charge and finitely many colours act on each finitely generated object. 
 normalization requires a compatible central square root.
 
 For symmetric groups and cyclotomic Hecke algebras this gives the branching crystal on simple
-modules, with induction raising a lowest-weight vector. For rational representations of `GL_n` in
+modules, with induction raising a lowest-weight vector. For symmetric groups the Schur functor
+identifies it with Kleshchev's modular branching rule on James's labels. For rational representations of `GL_n` in
 every characteristic and, in positive characteristic, for its Frobenius kernels, the simple-module crystals are described by
 tensor products of explicit crystals on the integers and on the integers modulo `p^r`.
 
@@ -406,22 +407,44 @@ field splits the symmetric groups (SymmetricGroupBlocks §1.3).
 With the tower rank retained, prove `ℂ ⊗ G₀ ≅ V(−Λ_0)`. In characteristic zero count the simples by
 split semisimplicity and the conjugacy classes of each cycle type. In characteristic `p>0` use
 the count by `p`-regular partitions. Compare these counts with the rank dimensions of the level-one
-model (BSW-up §5). The Berenstein–Kazhdan comparison of perfect bases, with the vacua identified,
-gives the lowest-weight crystal `B(−Λ_0)`. On partitions the residue of a box in row `r` and column
-`c` is `c−r`. In characteristic zero this is Young's lattice
-with content-labelled edges. In characteristic `p>0` use the level-one Fock crystal on
-`p`-regular partitions. Induction adds a box and raises the categorical weight, so it is
+model (BSW-up §5). On partitions the residue of a box in row `r` and column `c` is `c−r`.
+
+Compute the crystal on James's labels from §6.2. This is Kleshchev's modular branching rule.
+- **The Schur functor.** Take `N>d` and the exact Schur functor `M ↦ eM` from polynomial
+  `GL_N`-modules of degree `d` to `kS_d`-modules (ModularSchurWeyl Layers 1–2). It sends `L(λ)` to
+  James's simple module `D_λ` (SymmetricGroupBlocks §1.5) when `λ` is `p`-restricted, and to zero
+  otherwise. In characteristic zero every `λ` counts as restricted.
+- **Induction.** Prove `e(V⊗M) ≅ Ind_(S_d)^(S_(d+1)) eM`. The weight spaces of `V⊗M` that make up
+  `e(V⊗M)` are permuted transitively by the permutation matrices, and the stabilizer of
+  `v_(d+1)⊗eM` is `S_d`. On this summand `Ω` acts as `Σ_(a≤d) (a,d+1) = x_(d+1)`. Both sides are
+  elements of the Schur algebra, and they agree on its faithful module `V^(⊗d)`. So the functor
+  intertwines `E_i` of §6.2 with `i`-induction.
+- **Heads.** Let a module have simple head `L` with `eL ≠ 0`. It is a quotient of the projective
+  cover of `L`, which is a summand of `S(N,d+1)e`, so its image has simple head `eL`.
+- **Restricted shapes.** In the crystal of §6.2, `ẽ_i` keeps polynomial `p`-restricted shapes
+  `p`-restricted. Suppose the addition in row `j` made row `j` exceed row `j+1` by `p`. Then
+  `λ_(j+1) ≡ λ_j ≡ i` in the shifted coordinates, and the `+` in position `j+1` would survive to
+  the right of position `j`.
+- **Conclusion.** The head of the `i`-induction of `D_λ` is `D_(ẽ_iλ)`, computed by the rule of
+  §6.2 on the shifted coordinates of `λ`. Transport this to `p`-regular labels by
+  `D^μ ≅ D_(μ′) ⊗ sgn` (SymmetricGroupBlocks §1.5). The sign twist negates residues. Check that
+  transposition and the sign twist carry the rule of §6.2 to the good-node rule of
+  FockSpacesAndUglovCanonicalBases §1.2. In characteristic zero the result is Young's lattice with
+  content-labelled edges, as in §1.3 there.
+
+So the crystal is the level-one Fock crystal on James's labels, and its vacuum identification
+in FockSpacesAndUglovCanonicalBases §§1.2–1.3 gives the lowest-weight crystal `B(−Λ_0)`, with no
+comparison of perfect bases. Induction adds a box and raises the categorical weight, so it is
 `ẽ_i` on simples and `f̃_i` in Fock space. Restriction exchanges the other two operators.
 
 At fixed `d`, identify the nonzero weight categories with the blocks using residue contents and
 Nakayama's theorem. Across all ranks, keep `d` with the derived affine weight, or equivalently
 use BSW-up §5's lift by the null root. In characteristic `p`, adding a rim `p`-hook changes the
-rank by `p` while leaving the derived weight unchanged. The labels obtained here are those of
-the crystal isomorphism. Their agreement with James's labelling of the simple modules is the
-modular branching rule, which this roadmap does not prove.
+rank by `p` while leaving the derived weight unchanged.
 
-*Needs:* §§2.2–2.3; AbelianKacMoodyCategorifications §§2.1–2.2, §3.1; SymmetricGroupBlocks
-§§1.2–1.3, §§2.1–2.2, §2.4; FockSpacesAndUglovCanonicalBases §§1.2–1.3.
+*Needs:* §§2.2–2.3, §6.2; AbelianKacMoodyCategorifications §§2.1–2.2, §3.1; SymmetricGroupBlocks
+§§1.2–1.3, §1.5, §§2.1–2.2, §2.4; ModularSchurWeyl Layers 1–2; FockSpacesAndUglovCanonicalBases
+§§1.2–1.3.
 
 **Check.** In characteristic two the only `2`-regular partition of `2` is `(2)`. It gives the
 unique simple `kS_2`-module. Its rank distinguishes its block from the rank-zero block although
@@ -462,16 +485,34 @@ the spectrum is `ℤ/p`. BSW-up Lemmas 6.1 and 6.4 write `F_i` but state the rem
 characteristic three at weight `0`, raw `Ω=0` and the downward dot is `−1`, so the removal lies
 in `F_(−1)`, while the printed condition gives `0`.
 
-Compute the heads and socles of these functors on the simples `L(λ)` to identify their actual
-labels with the tensor product rule (BSW-up Theorem 6.3, Remark 6.2). On `ℤ` one has
+Prove that the crystal of AbelianKacMoodyCategorifications §§2.1–2.2 on the simples `L(λ)` is
+given by the tensor product rule (BSW-up Theorem 6.3, Remark 6.2). On `ℤ` one has
 `ẽ_i(j)=j+1` when `j≡i` and `f̃_i(j)=j−1` when `j−1≡i`. Use Kashiwara's tensor rule in the order
 `λ_1 ⊗ ⋯ ⊗ λ_n`. Reading left to right, enter `+` for `λ_j≡i` and `−` for `λ_j−1≡i`,
 omit the other entries and cancel consecutive `−+` pairs. The rightmost surviving `+` raises its
 coordinate and the leftmost surviving `−` lowers its coordinate. The dominant tuples form a union
 of connected components.
 
-*Needs:* §2.2; AbelianKacMoodyCategorifications §§2.1–2.2; KacMoodyPartII §0.3; ReductiveGroups
-§9C, §10A, §10B.
+BSW-up deduces Theorem 6.3 from Kleshchev's branching rules. Prove it instead by Losev's theorem
+(AbelianKacMoodyCategorifications §2.4), as BSW-up Remark 6.6 suggests:
+- **Highest weight structure.** `Rep(G)` is a lower finite highest weight category for the
+  dominance order, with standard objects `Δ(λ)`. The value of `Σ_j λ_j` separates blocks. After
+  twisting by a power of `det`, a finite lower set of dominant weights with one such value
+  consists of polynomial weights of one degree `r`, and these form a lower set. The polynomial
+  modules of degree `r` are the modules over the Schur algebra `S(n,r)` (ModularSchurWeyl Layer
+  0). It is split quasi-hereditary with the Weyl modules as standard objects (StratifiedAlgebras
+  §S8.2), and a lower-set truncation of a finite highest weight category is again one.
+- **Losev's data** (Losev §4.2), for one residue `i`: `c(λ) = Σ_j jλ_j`. Two dominant weights lie
+  in one class when, in each coordinate, they agree or one has `λ_j ≡ i` and the other `λ_j+1`.
+  Mark the coordinates that vary within the class `j_1 < ⋯ < j_m`, with `+` when `λ_j ≡ i` and
+  `−` when `λ_j−1 ≡ i`, and put `d(l) = j_l`. The Weyl filtrations above give (HWC0) and (HWC2).
+  (HWC1), (HWC3) and (HWC4) are immediate.
+- **The rule.** The coordinates that carry a sign in the rule above but do not vary in their class
+  come in adjacent pairs `−+`, with `λ_(j−1) = λ_j+1` and `λ_j ≡ i`: moving either coordinate
+  would break dominance. Such pairs cancel, so on each class Losev's rule is the rule above.
+
+*Needs:* §2.2; AbelianKacMoodyCategorifications §§2.1–2.2, §2.4; KacMoodyPartII §0.3;
+ReductiveGroups §9C, §10A, §10B, §10D; ModularSchurWeyl Layer 0; StratifiedAlgebras §S8.2.
 
 **Check.** For `GL_1` in characteristic five, `E_0 k_0=k_1` and adjunction gives `F_0 k_1=k_0`.
 The raw Casimir on `V*⊗k_1` is `−1` while the downward dot is `−(−1)−1=0`.
@@ -489,7 +530,8 @@ agree modulo `2X(T)`. Instead, take a restricted lift `λ`, so that `L_r(λ̄) �
 Extending scalars to `k̄` gives `L(λ)` again, whose restriction stays simple. So
 `End(L_r(λ̄)) ⊗_k k̄ = k̄`. For every dominant `λ` the restriction of `L(λ)` to `G_r` is
 completely reducible, and it is irreducible exactly when `λ` is `p^r`-restricted, and then
-isomorphic to `L_r(λ̄)` (Jantzen II.3.15 with the Steinberg tensor product theorem, II.3.17).
+isomorphic to `L_r(λ̄)` (ReductiveGroups §10E: Jantzen II.3.15 and Steinberg's tensor product
+theorem, II.3.17).
 In the shifted coordinates of §6.2 restricted means `1 ≤ λ_j−λ_(j+1) ≤ p^r`.
 
 Use `V,V*`, the tensor flip and the same upward dot and its mate on finite-dimensional
@@ -522,7 +564,7 @@ shifted differences in `{1,…,p^r}` working back from a lift of the last coordi
 dominant `λ=λ⁰+p^rμ` with `λ⁰` restricted and `μ` of last coordinate zero, Steinberg gives
 `res L(λ)` as `dim L(μ)` copies of `L_r(λ̄)`, irreducible exactly when `μ=0`.
 
-*Needs:* §6.2; AbelianKacMoodyCategorifications §2.1; ReductiveGroups §9C, §10B.
+*Needs:* §6.2; AbelianKacMoodyCategorifications §2.1; ReductiveGroups §9C, §10B, §10E.
 
 ### 6.4 Cyclotomic Hecke algebras
 
@@ -530,7 +572,7 @@ Let `m(u)∈k[u]` be monic of degree `ℓ` and split over `k`, so the spectrum l
 quantum case require `m(0)≠0`, take the Hecke parameter `ξ=q²`, and choose `t ∈ kˣ` with `t²=m(0)`.
 This needs `m(0)` to be a square in `k`. Neither square root is needed for the residue functors
 or for the branching statements below. For any Hecke parameter `ξ ∈ kˣ ∖ {1}` and split `m` with
-`m(0) ≠ 0`, these follow from CyclotomicHeckeAlgebras §§1.8–1.9 and
+`m(0) ≠ 0`, these follow from CyclotomicHeckeAlgebras §§1.8–1.10 and
 AbelianKacMoodyCategorifications Layer 2 directly. The square roots matter only for the
 Heisenberg action itself. The simple modules have endomorphism algebra `k`, since `H_d^m` is
 cellular (CyclotomicHeckeAlgebras §0.4). Equip `⊕_(d≥0) H_d^m-mod^fd` with the Heisenberg action
@@ -556,8 +598,8 @@ CyclotomicHeckeAlgebras §1.9 and Layer 3 use the highest-weight convention: ind
 restriction is `E_j`, and `K₀ ≅ V(Λ)`. Here induction is `E`, and the vacuum has lowest weight `−μ`.
 Translate by exchanging `E_j` with `F_j`, and `V(Λ)` for `Λ = μ` with `V(−μ)`, by the Chevalley
 involution. Matching the crystal labels here with the Specht-head labels `D(λ)` of
-CyclotomicHeckeAlgebras §3.6 is the cyclotomic branching rule. As in §6.1, this roadmap does not
-prove it.
+CyclotomicHeckeAlgebras §3.6 is the cyclotomic branching rule. Unlike the level-one rule of §6.1,
+which follows from §6.2 through the Schur functor, it is not proved here.
 
 For each orbit choose an origin `a` and an ordered list of integral charges `s_j` for its roots,
 with repetitions. Thus the roots are `a+s_j` or `a q^(2s_j)`. For a finite orbit use the
@@ -569,7 +611,7 @@ and restriction to removing it, as in §6.1. This identifies the heads and socle
 branching. The labelling depends on the chosen charges through its multipartition realization.
 
 *Needs:* §§4.2–4.3; HeisenbergCategories §3.2, §4.2; AbelianKacMoodyCategorifications §§2.1–2.2, §3.1;
-TwoKacMoodyAlgebras §4.1; CyclotomicHeckeAlgebras §§0.4–0.5, 1.7, 1.9;
+TwoKacMoodyAlgebras §4.1; CyclotomicHeckeAlgebras §§0.4–0.6, 1.7, 1.9–1.10;
 FockSpacesAndUglovCanonicalBases §§1.2–1.3.
 
 **Checks.** For `m=u(u−1)` in the degenerate case in characteristic zero, the one-strand algebra
@@ -580,9 +622,8 @@ bipartition has only one good `0`-arrow at charge `(0,0)`.
 ## Downstream consumers
 
 - **A planned roadmap on branching and block equivalences**, described in SymmetricGroupBlocks,
-  would compare the action of §6.1 with the cyclotomic KLR action on the symmetric-group tower,
-  compare its crystal labels with James's simple modules, and apply Scopes and RoCK criteria
-  there. The categorifications of §§6.2–6.4 are possible inputs for similar applications.
+  would compare the action of §6.1 with the cyclotomic KLR action on the symmetric-group tower
+  and apply Scopes and RoCK criteria there. The categorifications of §§6.2–6.4 are possible inputs for similar applications.
 
 ## Scope and ownership
 
@@ -595,8 +636,8 @@ HeisenbergCategories owns the Heisenberg and Frobenius Heisenberg categories and
 AbelianKacMoodyCategorifications owns the abelian theory of Kac–Moody categorifications, their
 crystals and their generalized cyclotomic quotients. CyclotomicHeckeAlgebras owns the
 cyclotomic isomorphism and its completed affine form. SymmetricGroupBlocks owns the classical
-modular theory of symmetric groups; branching and block equivalences are left to the planned
-roadmap it describes. Category `O` for
+modular theory of symmetric groups. This roadmap proves the modular branching rule in its crystal
+form (§6.1); block equivalences are left to the planned roadmap SymmetricGroupBlocks describes. Category `O` for
 `gl_n` and `gl_(m|n)`, `U_q(gl_n)` at roots of unity, reduced enveloping algebras `u_χ(gl_n)` with
 nonzero `p`-character, rational
 Cherednik algebras, and the Deligne categories `Rep GL_d` as generalized cyclotomic quotients are
@@ -618,7 +659,8 @@ algebras, and the comparison of the ordinary cyclotomic projective tower with th
 Sections 0.1–0.2 supply the two finiteness regimes, blocks and the criterion for a transformation
 of sweet functors to be invertible. Sections 1.1–1.2 give the action, its type `A` normalization
 and its bubble series. Sections 2.1–2.2 give the simple strings, their normal crystal and the
-perfect basis. Section 3.1 transports the action between weight lattices. Section 3.2 constructs
+perfect basis. Section 2.4 computes the crystal of a highest weight categorification by the
+tensor product rule (Losev). Section 3.1 transports the action between weight lattices. Section 3.2 constructs
 `H_Z(μ|ν)` with its universal property and the upper bound on upward-word corners.
 
 ### From TwoKacMoodyAlgebras
@@ -633,7 +675,8 @@ described in §6.4 above for the derived affine and infinite-chain cases.
 Section 1.1 gives the quiver parameters and §1.8 the completed affine isomorphism with its dot and
 crossing formulas. Sections 1.3–1.4 give the field-valued cyclotomic isomorphism. Sections 0.5 and
 1.9 give the tower embeddings and the residue induction and restriction functors, and §1.7 the
-componentwise Morita equivalence.
+componentwise Morita equivalence. Section 0.6 bounds the dot spectrum, and §1.10 gives
+`1_J H^f_n ≅ R^Λ_n(Γ_J)` and the tower for every finite `J`.
 
 ### From KLRAlgebras
 
@@ -641,7 +684,8 @@ Section 1.3 gives the crossing rescaling used to reverse the sign of a single-ed
 
 ### From SymmetricGroupBlocks
 
-Sections 1.2–1.3 give the James labels and count of simples. Sections 2.1–2.2 and 2.4 give the
+Sections 1.2–1.3 give the James labels and count of simples, and §1.5 the restricted labels
+`D_λ` with `D^μ ≅ D_(μ′) ⊗ sgn`. Sections 2.1–2.2 and 2.4 give the
 additive Jucys–Murphy elements, the core block idempotents and residue weights at fixed rank.
 
 ### From FockSpacesAndUglovCanonicalBases
@@ -657,7 +701,17 @@ Section 0.3 gives the abstract crystal tensor product with Kashiwara's tie conve
 
 Section 9C gives `Dist(GL_n)` and the triangular bases for the Frobenius kernel distributions.
 Sections 10A–10B give rational representations, integral torus weights and Weyl modules with
-their simple heads.
+their simple heads, and §10D the polynomial criterion. Section 10E gives Frobenius twists, the
+restriction of restricted simple modules to `G_r` and Steinberg's tensor product theorem.
+
+### From ModularSchurWeyl
+
+Layer 0 identifies polynomial `GL_n`-modules of degree `r` with `S(n,r)`-modules. Layers 1–2 give
+the exact Schur functor and its values `D_λ` or `0` on the simple modules.
+
+### From StratifiedAlgebras
+
+Section S8.2 makes `S(n,r)` split quasi-hereditary with the Weyl modules as standard objects.
 
 ## References
 
@@ -683,6 +737,8 @@ their simple heads.
   to crystal bases*, Contemp. Math. 433 (2007), 13–88.
 - A. Kleshchev, *Branching rules for modular representations of symmetric groups III*, J. London
   Math. Soc. 54 (1996), 25–38.
+- I. Losev, *Highest weight `sl₂`-categorifications I: crystals*, Math. Z. 274 (2013), 1231–1247,
+  [arXiv:1201.4493v2](https://arxiv.org/abs/1201.4493v2), §4.2 and Theorem 5.1.
 - J. C. Jantzen, *Representations of algebraic groups*, 2nd ed., Part II, Chapters 3 and 9.
 - J. Brundan, *Centers of degenerate cyclotomic Hecke algebras and parabolic category O*,
   Represent. Theory 12 (2008), 236–259, Lemma 5.1.
