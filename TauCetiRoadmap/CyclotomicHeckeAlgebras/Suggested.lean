@@ -63,7 +63,7 @@ Not statable at the pins:
 * the Jucys–Murphy triangularity of the cellular bases (README §0.4):
   `TauCeti.CellularBasis.IsJucysMurphyFamily` needs a partial order on the standard tableaux of
   each shape, the dominance order of tableaux of README §0.4, which Mathlib and Tau Ceti lack;
-* the completed affine isomorphism and its corollary `1_J H^f_n ≅ R^Λ_n(Γ_J)` (README §1.8), and
+* the completed affine isomorphism and its corollary `1_J H^f_n ≅ R^Λ_n(Γ_J)` (README §§1.8, 1.10), and
   the functors `E_j`, `F_j` (README §1.9): the completion of a noncommutative algebra at an ideal
   of its centre and the weight idempotents `e(𝐢)` are not declarations of Mathlib or Tau Ceti;
 * the blocks (README §1.6): they lack the idempotents `e_α` of README §1.6 as declarations of
@@ -323,7 +323,7 @@ theorem exists_algEquiv_typeAHeckeAlgebra (q : kˣ) (c : kˣ) :
         ∀ r, φ (X r) = (c : k) • TypeAHeckeAlgebra.jucysMurphy q r := sorry
 
 /-- The eigenvalue lemma: if a finite set of scalars contains `q^m c` for every root `c`
-of `f` and every `|m| < n`, then `∏_j (X_r − c_j)` is nilpotent in `H^f_n` (README §0.4). -/
+of `f` and every `|m| < n`, then `∏_j (X_r − c_j)` is nilpotent in `H^f_n` (README §0.6). -/
 theorem isNilpotent_aeval_prod {k : Type*} [Field k] {q : kˣ} {J : Type*} [Fintype J]
     (c : J ↪ k) (Λ : J → ℕ)
     (hclosed : ∀ j, Λ j ≠ 0 → ∀ m : ℤ, |m| < n → ∃ j', c j' = (q : k) ^ m * c j)
@@ -410,7 +410,7 @@ theorem exists_algEquiv_monoidAlgebra (c : k) :
         ∑ t ∈ Finset.univ.filter (· < r), MonoidAlgebra.of k _ (Equiv.swap t r) := sorry
 
 /-- The eigenvalue lemma in the degenerate case: if a finite set of scalars contains `c + m` for
-every root `c` of `f` and every `|m| < n`, then `∏_j (x_r − c_j)` is nilpotent (README §0.4). -/
+every root `c` of `f` and every `|m| < n`, then `∏_j (x_r − c_j)` is nilpotent (README §0.6). -/
 theorem isNilpotent_aeval_prod {k : Type*} [Field k] {J : Type*} [Fintype J]
     (c : J ↪ k) (Λ : J → ℕ)
     (hclosed : ∀ j, Λ j ≠ 0 → ∀ m : ℤ, |m| < n → ∃ j', c j' = c j + m)
