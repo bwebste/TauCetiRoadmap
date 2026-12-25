@@ -85,12 +85,6 @@ Layer 4 unfurls the action and uses it to prove the tricolore basis and tensor p
   equivalently the corresponding condition for `F_i V`. On an arbitrary Schurian object
   both colour support and nilpotence are tested locally.
 
-**Check** (type `A` data). On a finite cycle `I₀` every column of `(a_ij)_(i,j∈I₀)` sums to
-zero, so `Σ_(i∈I₀) ⟨h_i, λ + α_j⟩ = Σ_(i∈I₀) ⟨h_i, λ⟩` for `j ∈ I₀`. For the cyclotomic
-categorification of §3.2 with `μ = Λ_0`, `ν = 0` on `I = ℤ/pℤ`, every irreducible `L` of weight
-`−Λ_0 + β` therefore has `Σ_i (φ_i(L) − ε_i(L)) = −1` by §1.2. In the highest-weight form of
-§3.2 the sum is `+1`.
-
 ## Layer 0: locally finite abelian and Schurian categories (AKM0)
 
 ### 0.1 Categories and locally unital algebras
@@ -146,16 +140,27 @@ so the projective is locally finite-dimensional and has infinite length.
 - **Blocks.** Decompose a locally finite abelian or Schurian category into its indecomposable factors. Identify blocks by the equivalence relation on simples generated
   by occurrence in a common indecomposable finitely generated object. Show that simples with
   distinct characters of the categorical centre belong to distinct factors.
-- **Graded and ungraded modules** (over any field `k`; this item and the next do not use the
-  hypothesis `End(L) = k` of Conventions). Let `A` be a finite-dimensional `ℤ`-graded
-  `k`-algebra, with graded modules and shifts `M⟨d⟩` as in KLRAlgebras, and `M`, `N`
+
+*Needs:* §0.1; GrothendieckEulerForms §§2.1, 2.3; Mathlib
+[`ObjectProperty.IsSerreClass`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Abelian/SerreClass/Basic.html#CategoryTheory.ObjectProperty.IsSerreClass)
+and adjunctions.
+
+### 0.3 Graded modules and change of field
+
+This section works over any field `k` and does not use the hypothesis `End(L) = k` of
+Conventions.
+
+- **Graded and ungraded modules.** Let `A` be a finite-dimensional `ℤ`-graded `k`-algebra,
+  with graded modules and shifts `M⟨d⟩_n = M_(n−d)` as in KLRAlgebras Conventions, and `M`, `N`
   finite-dimensional graded modules. Prove: (i) a graded simple module is simple; (ii) every
   simple module admits a grading, unique up to isomorphism and shift; (iii) forgetting the
   grading gives `Hom_A(M, N) ≅ ⊕_d Hom_gr(M, N⟨d⟩)` and
   `Ext¹_A(M, N) ≅ ⊕_d Ext¹_gr(M, N⟨d⟩)`, finite sums (Gordon–Green, *Graded Artin algebras*;
-  Năstăsescu–Van Oystaeyen, *Methods of graded rings*). A homogeneous element of nonzero degree
-  is nilpotent, so the Jacobson radical is a graded ideal. Then (i)–(ii) follow on the graded
-  semisimple quotient, and (iii) from a resolution by finitely generated graded free modules.
+  Năstăsescu–Van Oystaeyen, *Methods of graded rings*). The Jacobson radical is a graded ideal:
+  over an infinite field it is stable under the automorphisms `a ↦ t^(deg a) a`, `t ∈ kˣ`, and
+  over a finite field `J(A) = A ∩ J(k̄ ⊗ A)` because `k` is perfect. Then (i)–(ii) follow on the
+  graded semisimple quotient, and (iii) from a resolution by finitely generated graded free
+  modules.
 - **Change of field.** For a field extension `K/k`, a finite-dimensional `k`-algebra `A` and
   finite-dimensional modules `M`, `N`, flat base change gives
   `K ⊗_k Ext¹_A(M, N) ≅ Ext¹_(K⊗A)(K ⊗ M, K ⊗ N)`. Hence, if `D` is simple with `End_A(D) = k`
@@ -163,9 +168,7 @@ so the projective is locally finite-dimensional and has infinite length.
   `Ext¹_A(D, D) = 0`. This carries vanishing results proved over an algebraically closed field
   to `k`.
 
-*Needs:* §0.1; GrothendieckEulerForms §§2.1, 2.3; Mathlib
-[`ObjectProperty.IsSerreClass`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Abelian/SerreClass/Basic.html#CategoryTheory.ObjectProperty.IsSerreClass),
-adjunctions, `Ext` in abelian categories and flat base change; Tau Ceti `TauCeti.GradedModuleCat`.
+*Needs:* Mathlib `Ext` in abelian categories and flat base change; Tau Ceti `TauCeti.GradedModuleCat`.
 
 **Check.** For `A = k[T]/(T²)` with `deg T = 2`, the regular module is a nonsplit extension
 `0 → k⟨2⟩ → A → k → 0`, and `Ext¹_A(k, k) = k` is the single summand `Ext¹_gr(k, k⟨2⟩)`.
@@ -204,10 +207,9 @@ but not simple.
   `f(u)` is monic with `f(y)` killing `E_i V`, then `O_(V,i)(u) f(u)` is a monic polynomial of
   degree `deg f + ⟨h_i, λ⟩` killing `F_i V`. Prove the dual assertion with the inverse series.
   With `f = 1` when `E_i V = 0`, or the constant `1` in the dual assertion when `F_i V = 0`,
-  this is the truncation
-  lemma of Brundan–Savage–Webster, *Kleshchev–Martin conjecture for cyclotomic KLR algebras of
-  affine type A* (cited as BSW-KM), Lemma 4.1; on the cyclotomic modules of §3.2 it is used in
-  the dual form. In general
+  this is the truncation lemma of Brundan–Savage–Webster, *Kleshchev–Martin conjecture for
+  cyclotomic KLR algebras of affine type A* (cited as BSW-KM), Lemma 4.1; on the cyclotomic
+  modules of §3.2 it is used in the dual form. In general
   `O_(V,i)(u) ∈ u^⟨h_i,λ⟩ + u^(⟨h_i,λ⟩−1) Z(End V)[[u⁻¹]]`. For irreducible `L`,
   `O_(L,i)(u) = n_(L,i)(u)/m_(L,i)(u)`, the ratio of the minimal polynomials of the dots on `F_i L`
   and `E_i L` (Webster, *Unfurling KLR algebras*, Lemma 4.3). If the categorification is nilpotent,
@@ -328,7 +330,8 @@ The deformed form at `m = q`, for objects that need not be irreducible (BSW-KM �
   `f ∈ Z[u]` monic of degree `q`, and `NH_q^f = (Z ⊗_k NH_q)/⟨f(x₁)⟩`, the quotient of the
   nilHecke algebra of KLRAlgebras §0.3 by the two-sided ideal generated by `f(x₁)`. Prove
   `∏_(a=1)^q (u − x_a) = f(u)` in `NH_q^f[u]`. The ideal is stable under conjugation by the
-  `s_r` and under the Demazure operators `∂_r` of KLRAlgebras §0.1 on polynomials in the dots.
+  elements `s_r = 1 − (x_r − x_(r+1))∂_r`, which act on polynomials as the transpositions, and
+  under the Demazure operators `∂_r` of KLRAlgebras §0.1 on polynomials in the dots.
   Moreover `∏_a (u − x_a)^(−1) = ∂_(q−1)⋯∂_1 (u − x_1)^(−1)`, so for `r ≥ 1` the coefficient of
   `u^(−r)` in `f(u)∏_a (u − x_a)^(−1)` is `∂_(q−1)⋯∂_1 (x_1^(r−1) f(x_1))`, which lies in the
   ideal. Deduce `NH_q^f ≅ Mat_(q!)(Z)` from `NH_q ≅ Mat_(q!)(Λ_q)`. For the universal monic `f`
@@ -343,10 +346,11 @@ The deformed form at `m = q`, for objects that need not be irreducible (BSW-KM �
   the new strands, so the action of `Z ⊗ NH_q` on `F_i^q V` factors through `NH_q^f` for
   `f = O_(V,i)`. Apply the previous item and pass to the summand `F_i^(q) V`, using that
   symmetric polynomials are central in `NH_q`. Prove the mirror statement: if `F_i V = 0` and
-  `q = −⟨h_i, λ⟩`, then `∏_(a=1)^q (u − x_a) = E_i^(q)(O_(V,i)(u)^(−1))` on `E_i^(q) V`. The
-  cyclotomic modules of §3.2 use the mirror statement.
+  `q = −⟨h_i, λ⟩`, then `∏_(a=1)^q (u − x_a) = E_i^(q)(O_(V,i)(u)^(−1))` on `E_i^(q) V`, the `x_a` being the dots
+  of `E_i^q`. The cyclotomic modules of §3.2 use the mirror statement; there the `x_a` act by
+  right multiplication by `y_(n+a)`.
 
-*Needs:* §§1.1–1.2, 2.1; KLRAlgebras §§0.1, 0.3; TwoKacMoodyAlgebras §1.6;
+*Needs:* §§1.1–1.2, 2.1; KLRAlgebras §§0.1, 0.3; TwoKacMoodyAlgebras §§1.6, 4.2;
 TensorProductCombinatorics §6.4.
 
 **Checks.**
@@ -491,18 +495,12 @@ Put `κ = ν − μ` and expand `O_i(u) = ν_i(u)/μ_i(u)` at infinity.
   categories are those of the cyclotomic algebras `R^Λ(β)`, in weight `−Λ + β`, with `E_i`
   induction, `F_i` restriction, and the dots and crossings of `E_i^m` acting by right
   multiplication by `y_(n+a)`, `ψ_(n+a)` (TwoKacMoodyAlgebras §4.1). Keep the root content `β`:
-  for the type `A` data of Conventions the weight `−Λ + β` does not determine it. Kang–Kashiwara,
-  KLRAlgebras §6.2 and BSW-KM use the relabelling `λ ↦ −λ`, `E_i ↔ F_i` of TwoKacMoodyAlgebras
+  for the type `A` data of Conventions the weight `−Λ + β` does not determine it. Kang–Kashiwara
+  and KLRAlgebras §6.2 use the relabelling `λ ↦ −λ`, `E_i ↔ F_i` of TwoKacMoodyAlgebras
   Conventions, which keeps the dots, crossings and adjunction data: `R^Λ(β)` in weight `Λ − β`,
-  `F_i` induction and `E_i` restriction. A statement of §§1.2–2.4 is read in this form through
-  the dictionary `λ ↦ −λ`, `E_i ↔ F_i`, `ε_i ↔ φ_i`, `ẽ_i ↔ f̃_i`,
-  `O_(V,i)(u) ↦ O_(V,i)(u)^(−1)`, `B(−Λ) ↔ B(Λ)`, where `B(−Λ)` is `B(Λ)` with weights negated,
-  `ẽ_i ↔ f̃_i` and `ε_i ↔ φ_i`. The dictionary exchanges each assertion of §1.2 with its dual.
-  Thus BSW-KM's `ε_i(D) = max{m : E_i^m D ≠ 0}` and `φ_i(D) = max{m : F_i^m D ≠ 0}` (its §2.5,
-  `E_i` the restriction) are `φ_i(D)` and `ε_i(D)` of §2.1 (string lengths), and its
-  anticlockwise bubble generating function, in
-  `u^(⟨h_i, Λ−β⟩) + u^(⟨h_i, Λ−β⟩ − 1)Z(End V)[[u⁻¹]]`, is `O_(V,i)(u)^(−1)`. The dots carry no
-  sign under the dictionary.
+  `F_i` induction and `E_i` restriction. BSW-KM uses the same form, but its presentation (its
+  §2.3) is that of KLRAlgebras §1.1 with `ψ_a ↦ −ψ_a`: the dots agree and the crossings change
+  sign.
 - **Bubbles on cyclotomic modules** (BSW-KM Lemma 4.2, which plays the role of the Jucys–Murphy
   identity of Boehmler, Lemma 3.1). Use the type `A` data of Conventions and the
   categorification of the previous item. For `V` in weight `λ = −Λ + β` put `t = u⁻¹` and let
@@ -520,6 +518,16 @@ Put `κ = ν − μ` and expand `O_i(u) = ν_i(u)/μ_i(u)` at infinity.
   BSW-KM defines that series in a cyclic normalization with signs `σ_j` (its (2.18)); being
   monic, it does not depend on them, and in the normalization of Conventions it carries no sign.
 
+In the highest-weight form a statement of §§1.2–2.4 is read through the dictionary `λ ↦ −λ`,
+`E_i ↔ F_i`, `ε_i ↔ φ_i`, `ẽ_i ↔ f̃_i`, `O_(V,i)(u) ↦ O_(V,i)(u)^(−1)`, `B(−Λ) ↔ B(Λ)`, where
+`B(Λ)` is the crystal of KacMoodyPartII §3.2 and `B(−Λ)` is `B(Λ)` with its weights negated and
+the roles of `ẽ_i, f̃_i` and of `ε_i, φ_i` exchanged. The dictionary exchanges each assertion of
+§1.2 with its dual. Thus BSW-KM's `ε_i(D) = max{m : E_i^m D ≠ 0}` and
+`φ_i(D) = max{m : F_i^m D ≠ 0}` (its §2.5, `E_i` the restriction) are `φ_i(D)` and `ε_i(D)` of
+§2.1, and its anticlockwise bubble generating function, in
+`u^(⟨h_i, Λ−β⟩) + u^(⟨h_i, Λ−β⟩ − 1)Z(End V)[[u⁻¹]]`, is `O_(V,i)(u)^(−1)`. The dots carry no
+sign under the dictionary.
+
 *Needs:* §§0.1–0.2, 1.1–1.2, 3.1; TwoKacMoodyAlgebras §§3.1, 4.1–4.2;
 KLRAlgebras §§1.1, 1.3, 6.2; CyclotomicHeckeAlgebras §§0.3, 1.1, 1.3–1.4, 1.7.
 
@@ -534,6 +542,10 @@ KLRAlgebras §§1.1, 1.3, 6.2; CyclotomicHeckeAlgebras §§0.3, 1.1, 1.3–1.4, 
   killing the dot on `E_1 V`. Indeed in `R^Λ(α_0 + α_1)`, `e(1,0) = 0` and
   `ψ_1² e(0,1) = (y_1 − y_2)e(0,1)` force `y_2 = y_1`. With the opposite sign of the dots the
   formula would give `u + y`, which does not kill it when `2 ≠ 0` in `k`.
+- Type `A` data on `I = ℤ/pℤ`: every column of `(a_ij)` sums to zero, so
+  `Σ_i ⟨h_i, λ + α_j⟩ = Σ_i ⟨h_i, λ⟩`. For `μ = Λ_0`, `ν = 0`, every irreducible `L` of weight
+  `−Λ_0 + β` therefore has `Σ_i (φ_i(L) − ε_i(L)) = −1` by §1.2, and `+1` in the highest-weight
+  form.
 
 ### 3.3 Mixed highest- and lowest-weight sequences
 
@@ -795,7 +807,7 @@ highest-weight vector. In weight zero `Ψ` fixes `ξ ⊗ η` and sends `Eξ ⊗ 
 - **Self-extensions of simple modules.** The proof of the Main Theorem of BSW-KM (simple modules
   of the cyclotomic KLR algebras of type `A^(1)_(p−1)`, `p ≥ 3`, with `⟨h_i, Λ⟩ ≤ 1` for all
   `i` have no self-extensions over any field; hence the Kleshchev–Martin conjecture for `k𝔖_n`,
-  `char k ≠ 2`) uses §0.2 (graded and ungraded modules), §1.2 (truncation), §2.1 (relative
+  `char k ≠ 2`) uses §0.3 (graded and ungraded modules), §1.2 (truncation), §2.1 (relative
   projective covers), §2.3 (deformed nilHecke quotients and new dots) and §3.2 (highest-weight
   form and bubbles on cyclotomic modules).
 
@@ -879,7 +891,7 @@ Section 1.2 supplies the Chevalley coproduct used in the graded tensor product.
 
 ### From Mathlib and Tau Ceti
 
-Section 0.2 uses Mathlib's `Ext` groups in abelian categories and flat base change, and Tau
+Section 0.3 uses Mathlib's `Ext` groups in abelian categories and flat base change, and Tau
 Ceti's `TauCeti.GradedModuleCat` for graded modules.
 
 ### Existing formalizations
@@ -887,9 +899,10 @@ Ceti's `TauCeti.GradedModuleCat` for graded modules.
 [categorification-lean](https://github.com/apellis/categorification-lean) has KLR-module crystals
 (`KLR/Crystal/`) in the Lauda–Vazirani style. Compare its socle and head arguments with Layer 2.
 [KleshchevMartinLean](https://github.com/bwebste/KleshchevMartinLean), the formalization of
-BSW-KM built on categorification-lean, proves the truncation lemma, the bubble formula and the
-deformed nilHecke identity for the cyclotomic KLR algebras of type `A^(1)_(p−1)`
-(BSW-KM Lemmas 4.1–4.3; `KleshchevMartin/Bubbles/`), the cases used by §§1.2, 2.3 and 3.2.
+BSW-KM built on categorification-lean, proves in `KleshchevMartin/Bubbles/` the truncation lemma
+and the bubble formula for the cyclotomic KLR algebras of type `A^(1)_(p−1)`, `p ≥ 3` (BSW-KM
+Lemmas 4.1–4.2), the deformed nilHecke identity over any commutative ring (Lemma 4.3) and the
+new-dot formula (Corollary 4.4): the cases of §§1.2, 2.3 and 3.2 that BSW-KM uses.
 
 ## References
 

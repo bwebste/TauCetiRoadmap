@@ -1179,10 +1179,11 @@ does not consume this roadmap.
 ### Existing formalizations
 
 The `BrundanKleshchev` library of [KleshchevMartinLean](https://github.com/bwebste/KleshchevMartinLean),
-built on Ellis's categorification-lean and lie-lean, proves the level-one case `Λ = Λ_0` of §1.3
-for every `e ≥ 2`: `⊕_(ht α = n) R^(Λ_0)_α` is isomorphic to `k𝔖_n` when `char k = e` and to the
-Hecke algebra at a primitive `e`-th root of unity (`BrundanKleshchev.brundanKleshchev_symmetricGroup`,
-`BrundanKleshchev.brundanKleshchev_hecke`).
+built on Ellis's categorification-lean and lie-lean, proves at level one (`Λ = Λ_0`, every `e ≥ 2`),
+by the map and dimension count of §1.3's alternative proof, that `⊕_(ht α = n) R^(Λ_0)_α` is
+isomorphic as an algebra to `k𝔖_n` when `char k = e` and to the Hecke algebra at a primitive `e`-th
+root of unity (`BrundanKleshchev.brundanKleshchev_symmetricGroup`,
+`BrundanKleshchev.brundanKleshchev_hecke`; the statements assert that an isomorphism exists).
 
 ## References
 
