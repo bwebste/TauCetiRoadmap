@@ -20,8 +20,8 @@ central charge and finitely many colours act on each finitely generated object. 
 normalization requires a compatible central square root.
 
 For symmetric groups and cyclotomic Hecke algebras this gives the branching crystal on simple
-modules, with induction raising a lowest-weight vector. For symmetric groups the Schur functor
-identifies it with Kleshchev's modular branching rule on James's labels. For rational representations of `GL_n` in
+modules, with induction raising a lowest-weight vector, up to isomorphism. For symmetric groups the
+Schur functor identifies it with Kleshchev's modular branching rule on James's labels. For rational representations of `GL_n` in
 every characteristic and, in positive characteristic, for its Frobenius kernels, the simple-module crystals are described by
 tensor products of explicit crystals on the integers and on the integers modulo `p^r`.
 
@@ -29,7 +29,7 @@ HeisenbergCategories supplies the Heisenberg presentations and quotients.
 TwoKacMoodyAlgebras supplies the Kac–Moody 2-category, and AbelianKacMoodyCategorifications
 supplies its abelian actions, crystals and universal quotients. CyclotomicHeckeAlgebras
 supplies the affine and cyclotomic comparisons on strands. FockSpacesAndUglovCanonicalBases
-provides the multipartition model for the branching crystals.
+provides the partition model for the symmetric-group crystal.
 
 Layer 0 lifts polynomial factorizations. Layer 1 splits the functors and weights. Layer 2 constructs
 the induced action (Theorem A). Layer 3 computes the second adjunction and bubble series. Layer 4
@@ -571,7 +571,7 @@ dominant `λ=λ⁰+p^rμ` with `λ⁰` restricted and `μ` of last coordinate ze
 Let `m(u)∈k[u]` be monic of degree `ℓ` and split over `k`, so the spectrum lies in `k`. In the
 quantum case require `m(0)≠0`, take the Hecke parameter `ξ=q²`, and choose `t ∈ kˣ` with `t²=m(0)`.
 This needs `m(0)` to be a square in `k`. Neither square root is needed for the residue functors
-or for the branching statements below. For any Hecke parameter `ξ ∈ kˣ ∖ {1}` and split `m` with
+or for the crystal below. For any Hecke parameter `ξ ∈ kˣ ∖ {1}` and split `m` with
 `m(0) ≠ 0`, these follow from CyclotomicHeckeAlgebras §§1.8–1.10 and
 AbelianKacMoodyCategorifications Layer 2 directly. The square roots matter only for the
 Heisenberg action itself. The simple modules have endomorphism algebra `k`, since `H_d^m` is
@@ -585,39 +585,37 @@ conventions by the anti-involution fixing the Hecke generators. For `ℓ=0` only
 
 The spectrum is the union of the full shift-orbits of the roots. For `a∈I` let `m_a` be the root
 multiplicity and put `μ=Σ_a m_a Λ_a`. By §§4.2–4.3 the vacuum has weight `−μ` and the residue
-functors agree with cyclotomic KLR induction and restriction. Prove that the simples carry
-`B(−μ)`. Keep the strand-content grading, so that the degree-zero category is `k-mod^fd`. Use
+functors agree with cyclotomic KLR induction and restriction. Prove that the simple classes form
+a perfect basis of `V(−μ)`, so that their crystal is determined up to isomorphism. Keep the
+strand-content grading, so that the degree-zero category is `k-mod^fd`. Use
 cyclotomic categorification on projectives, identifying shifts at grading parameter one via
 the graded lifts of indecomposable projectives. Use the degreewise pairing
 `([P],[L]) ↦ dim Hom(P,L)` to identify `ℂ ⊗ G₀` with the contravariant restricted dual of
 `V(−μ)`, hence with `V(−μ)`. For an infinite chain, take the union of the finite intervals of
-colours containing the charge and the words being compared. Identify the simple and crystal bases
-by the perfect-basis theorem at the common vacuum.
+colours containing the charge and the words being compared. The simple classes form a perfect
+basis (AbelianKacMoodyCategorifications §2.2), and comparison of perfect bases with the same
+lowest vector (Berenstein–Kazhdan Theorem 5.37) shows that the crystal depends, up to
+isomorphism, only on `V(−μ)` with its lowest vector.
 
 CyclotomicHeckeAlgebras §1.9 and Layer 3 use the highest-weight convention: induction is `F_j`,
 restriction is `E_j`, and `K₀ ≅ V(Λ)`. Here induction is `E`, and the vacuum has lowest weight `−μ`.
 Translate by exchanging `E_j` with `F_j`, and `V(Λ)` for `Λ = μ` with `V(−μ)`, by the Chevalley
-involution. Matching the crystal labels here with the Specht-head labels `D(λ)` of
-CyclotomicHeckeAlgebras §3.6 is the cyclotomic branching rule. Unlike the level-one rule of §6.1,
-which follows from §6.2 through the Schur functor, it is not proved here.
+involution.
 
-For each orbit choose an origin `a` and an ordered list of integral charges `s_j` for its roots,
-with repetitions. Thus the roots are `a+s_j` or `a q^(2s_j)`. For a finite orbit use the
-empty-multipartition component for these charges modulo the orbit length, retaining the chosen
-integer lifts for the good-node order. For an infinite orbit use the integer-content crystal.
-For several orbits take the Cartesian product of the components, with each colour acting in its
-own factor. The vacuum-preserving label sends categorical induction to adding the Fock good node
-and restriction to removing it, as in §6.1. This identifies the heads and socles for residue
-branching. The labelling depends on the chosen charges through its multipartition realization.
+This section proves the crystal only up to isomorphism. Naming it `B(−μ)`, or labelling it by the
+empty-multipartition component of a Fock crystal for chosen integral charges of the roots, needs
+one perfect basis of `V(−μ)` whose crystal is known. An example is the `q = 1` specialization of
+the upper global basis of CyclotomicHeckeAlgebras §3.4. Matching the labels with the Specht heads
+`D(λ)` of CyclotomicHeckeAlgebras §3.6 is then the cyclotomic branching rule. Neither is proved
+here. At level one, §6.1 obtains both from §6.2 through the Schur functor.
 
 *Needs:* §§4.2–4.3; HeisenbergCategories §3.2, §4.2; AbelianKacMoodyCategorifications §§2.1–2.2, §3.1;
-TwoKacMoodyAlgebras §4.1; CyclotomicHeckeAlgebras §§0.4–0.6, 1.7, 1.9–1.10;
-FockSpacesAndUglovCanonicalBases §§1.2–1.3.
+TwoKacMoodyAlgebras §4.1; CyclotomicHeckeAlgebras §§0.4–0.6, 1.7, 1.9–1.10.
 
 **Checks.** For `m=u(u−1)` in the degenerate case in characteristic zero, the one-strand algebra
-is `k×k`. Its two simples have colours `0,1`, matching the two distinct first moves at charge
-`(0,1)`. For `m=u²` the one-strand algebra instead has one simple, of colour zero, and the empty
-bipartition has only one good `0`-arrow at charge `(0,0)`.
+is `k×k`. Its two simples have colours `0` and `1`, matching the two colours that act
+nontrivially on the lowest vector of `V(−Λ_0−Λ_1)`. For `m=u²` the one-strand algebra instead has one simple, of
+colour zero, as in `V(−2Λ_0)`, where only the colour `0` acts nontrivially on the lowest vector.
 
 ## Downstream consumers
 
