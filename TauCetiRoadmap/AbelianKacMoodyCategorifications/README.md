@@ -603,14 +603,26 @@ eigenspaces. On the unfurled side this gives the
 product, over the lifted contents, of their nilpotent-dot completions. Intertwine the
 completed polynomial actions to identify these algebras on idempotents, dots and
 crossings, and construct the inverse (Unf, Definitions 6.1, 6.3–6.4 and Proposition 6.5).
+In the middle case of Unf (6.15) (`i_k = i_(k+1)`, `u_k ≠ u_(k+1)`) the idempotent is on the
+wrong side: `φ = (y_(k+1)−y_k)ψ_k + 1` satisfies `φε_𝐣 = ε_(s_k𝐣)φ`, so the inverse sends
+`e_𝐣ψ_k` to `ε_𝐣φ`, not to `φε_𝐣`.
 This works for arbitrary spectra. For **complete** spectra put
 `p_i(t) = ∏_u (t−u)^(m_(i,u))` with only finitely many nonzero multiplicities at each `i`.
 Prove that the ordinary cyclotomic quotients correspond. The first-dot relation and KLR
 relations confine all strand eigenvalues to the completed set, and on a first-strand
 eigenidempotent the relation `p_i(y₁)=0` is a unit times the new dot to power `m_(i,u)`.
 
+For complete spectra, also extend `γ` to a 2-functor `ρ : 𝒰(𝔤) → 𝒰̂(𝔤̃)` sending `λ` to the
+sum of the unfurled weights over it, `E_i` to `⊕_u E_(i,u)` and `F_i` to `⊕_u F_(i,u)`
+(Unf Lemma 3.12). Here `𝒰̂(𝔤̃)` completes the 2-morphism spaces in the cofinite topology
+(Unf Definition 3.6), so it acts on every action with finitely many colours on each object
+(Unf Lemma 3.5). Completeness is exactly what makes the weights match:
+`Σ_(u′∈U_j) h_(i,u)(α_(j,u′)) = h_i(α_j)`. Check (KM1) and (KM3) colour by colour from the
+rank-one case, which holds for an arbitrary subset of `k` (Unf Lemma 3.10), and (KM2) by `γ`
+(Unf Lemma 6.2).
+
 *Needs:* §3.2; KLRAlgebras §1.1; KLRAlgebras Layer 2; KLRAlgebras §6.2;
-Mathlib power series and inverse limits.
+TwoKacMoodyAlgebras §§1.2–1.5; Mathlib power series and inverse limits.
 
 **Check.** In type `B₂` take `Q₁₂(x,y)=x²−y`, with `char k ≠ 2`. Above `v=1` the two
 neighbours are `u=1,−1`; at `(0,0)` the two one-variable vanishing orders are `2` and
@@ -676,8 +688,10 @@ the base field. Write `K̄` for the current one. The test is ungraded, as in §3
   constants, adjoin them to `F` first; the parameters stay independent. So strands from
   different coloured factors lie in different components of the unfurled diagram. The
   induced mixed category of §3.3 over `K̄` is then equivalent to the tensor product of the
-  single-factor categories (Unf Lemmas 5.9–5.10, with the functor of Unf Lemma 6.7 as
-  quasi-inverse, using §4.2). The universal-functor step in the proof of Lemma 5.10 uses
+  single-factor categories (Unf Lemmas 5.9–5.10, with the functor `Ξ` of Unf Lemma 6.7 as
+  quasi-inverse). On black diagrams `Ξ` is the action of `𝔤` on the unfurled category pulled
+  back along `ρ` of §4.1. The proof of Lemma 6.7 cites Theorem 4.12 here, which goes the other
+  way, from an action of `𝔤` to one of `𝔤̃`. The universal-functor step in the proof of Lemma 5.10 uses
   Webster, *Knot invariants and higher representation theory*, Proposition 3.25 for the
   highest-weight quotient and Corollary 3.27 for the fully faithful equivariant functor, with
   the componentwise highest/lowest involution. At the signed extremal object the
@@ -783,7 +797,7 @@ the base field. Write `K̄` for the current one. The test is ungraded, as in §3
   properties for the map induced by diagram reflection, on the empty word and on the
   divided-power words.
 
-*Needs:* §§3.1, 3.3, 4.2; GrothendieckEulerForms §§2.1, 2.6, 6.3, 6.6;
+*Needs:* §§3.1, 3.3, 4.1–4.2; GrothendieckEulerForms §§2.1, 2.6, 6.3, 6.6;
 QuantumEnvelopingAlgebras §1.2; KacMoodyPartII §§1.2, 1.4, 7.3, 7.5–7.6.
 
 **Check.** With no coloured strands the unrestricted diagrams still have the bubble algebra
